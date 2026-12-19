@@ -1,0 +1,37 @@
+Key,SourceString,es-PE
+map.cs_sanisidro.name,San Isidro,San Isidro
+map.cs_sanisidro.loading,"Cargando San Isidro… ¡oe, pituco, alista tu fierro!","Cargando San Isidro… ¡oe, pituco, alista tu fierro!"
+map.cs_sanisidro.zone.olivar,Bosque El Olivar,Bosque El Olivar
+map.cs_sanisidro.zone.country,Country Club,Country Club
+map.cs_sanisidro.zone.delfines,Hotel Los Delfines,Hotel Los Delfines
+map.cs_sanisidro.zone.dasso,Miguel Dasso,Miguel Dasso
+map.cs_sanisidro.zone.conquistadores,Los Conquistadores,Los Conquistadores
+map.cs_sanisidro.zone.camino_real,Camino Real,Camino Real
+map.cs_sanisidro.zone.westin,Westin,Westin
+map.cs_sanisidro.zone.begonias,Las Begonias,Las Begonias
+map.cs_sanisidro.zone.javier_prado,Javier Prado,Javier Prado
+map.cs_sanisidro.zone.via_expresa,Vía Expresa,Vía Expresa
+map.cs_sanisidro.zone.arequipa,Avenida Arequipa,Avenida Arequipa
+map.cs_sanisidro.zone.golf,Lima Golf Club,Lima Golf Club
+map.cs_sanisidro.zone.malecon,Malecón Paul Harris,Malecón Paul Harris
+map.cs_sanisidro.zone.costa_verde,Costa Verde,Costa Verde
+map.cs_sanisidro.zone.kennedy,"Parque Kennedy (Miraflores)","Parque Kennedy (Miraflores)"
+map.cs_sanisidro.callout.olivar,"¡Están en el Olivar, causa!","¡Están en el Olivar, causa!"
+map.cs_sanisidro.callout.dasso,¡Pelea en los bares de Dasso!,¡Pelea en los bares de Dasso!
+map.cs_sanisidro.callout.hotel,¡Francotirador en el hotel!,¡Francotirador en el hotel!
+map.cs_sanisidro.callout.javier_prado,"¡Combi en Javier Prado, cuidado!","¡Combi en Javier Prado, cuidado!"
+map.cs_sanisidro.callout.kennedy,¡Bajan al Kennedy en Miraflores!,¡Bajan al Kennedy en Miraflores!
+map.cs_sanisidro.callout.playa,¡Están en la arena!,¡Están en la arena!
+map.cs_sanisidro.vendor.anticuchos,"¡Anticuchos, anticuchos!","¡Anticuchos, anticuchos!"
+map.cs_sanisidro.vendor.emoliente,¡Emoliente calientito!,¡Emoliente calientito!
+map.cs_sanisidro.vendor.salchipapa,"¡Salchipapa, oe!","¡Salchipapa, oe!"
+map.cs_sanisidro.vendor.picarones,¡Picarones con miel!,¡Picarones con miel!
+map.cs_sanisidro.vendor.ceviche,¡Ceviche de carretilla!,¡Ceviche de carretilla!
+map.cs_sanisidro.vendor.chicha,¡Chicha morada helada!,¡Chicha morada helada!
+map.cs_sanisidro.vendor.raspadilla,"¡Raspadilla, raspadilla!","¡Raspadilla, raspadilla!"
+map.cs_sanisidro.vendor.churros,¡Churros recién hechos!,¡Churros recién hechos!
+map.cs_sanisidro.lighting.garua,Mañana de garúa,Mañana de garúa
+map.cs_sanisidro.lighting.dorada,Hora dorada,Hora dorada
+map.cs_sanisidro.lighting.noche,Noche de faroles — linterna con F,Noche de faroles — linterna con F
+map.cs_sanisidro.hint.hijack,"Sube y maneja: carros pitucos, combis, taxis y mototaxis","Sube y maneja: carros pitucos, combis, taxis y mototaxis"
+map.cs_sanisidro.hint.rooftop,Salta por los carros para llegar a los techos,Salta por los carros para llegar a los techos

@@ -1,0 +1,1866 @@
+{
+  "schema_version": 1,
+  "map_id": "cs_sanisidro",
+  "display_name_es": "San Isidro",
+  "engine": "Unreal Engine 5.5.4",
+  "orientation": "google_maps_north_up",
+  "size_m": [
+    460,
+    400
+  ],
+  "geography_accuracy_note": "North-up San Isidro: Costa Verde/Malecón west, Magdalena limit northwest, Miraflores south, Javier Prado/Paseo de la República east-southeast. Parque Kennedy is in Miraflores, south of San Isidro; included only as a compressed south-edge connector/flank, explicitly labeled Miraflores, not claimed inside San Isidro. Empty residential blocks compressed only.",
+  "coordinate_system": {
+    "units": "meters",
+    "origin": "map_center",
+    "x": "east",
+    "y": "north",
+    "z": "up",
+    "ue_conversion": "UE_X_cm=y_m*100, UE_Y_cm=x_m*100, UE_Z_cm=z_m*100"
+  },
+  "rules": {
+    "mode": "free_for_all",
+    "bomb_sites": false,
+    "max_players": 30,
+    "max_bots": 10,
+    "bots_count_toward_max": true,
+    "respawn_s": 10,
+    "npc_hp_percent": 75,
+    "npc_behavior": {
+      "flee": 0.7,
+      "fight": 0.3,
+      "armed_civilian_chance": 0.1
+    },
+    "pnp_witness_spawn_chance": 0.08,
+    "hijackable_traffic": true,
+    "potato_draw_call_budget": 1200,
+    "forward_shading_potato": true,
+    "hism_instanced_props": true
+  },
+  "zones": [
+    {
+      "id": "zone1_olivar_hoteles",
+      "name_es": "Bosque El Olivar, Country Club y hoteles",
+      "build_order": 1,
+      "bounds_m": {
+        "x_min": -120,
+        "x_max": 40,
+        "y_min": 20,
+        "y_max": 190
+      },
+      "center_m": [
+        -40,
+        105,
+        6
+      ],
+      "role": "vertical_slice_garden_hotel_cqb",
+      "landmarks": [
+        "Bosque El Olivar",
+        "Country Club Lima Hotel",
+        "Hotel Los Delfines",
+        "Av. Los Incas",
+        "Av. El Rosario",
+        "Municipalidad de San Isidro"
+      ],
+      "callouts_es": [
+        "¡Olivar!",
+        "¡Country!",
+        "¡Delfines!",
+        "¡Los Incas!"
+      ]
+    },
+    {
+      "id": "zone2_bares_centro_empresarial",
+      "name_es": "Miguel Dasso, Conquistadores, Camino Real y centro empresarial",
+      "build_order": 2,
+      "bounds_m": {
+        "x_min": 20,
+        "x_max": 220,
+        "y_min": -40,
+        "y_max": 180
+      },
+      "center_m": [
+        120,
+        70,
+        4
+      ],
+      "role": "bars_hotels_office_fight",
+      "landmarks": [
+        "Calle Miguel Dasso",
+        "Av. Los Conquistadores",
+        "Av. Camino Real",
+        "The Westin Lima Hotel",
+        "Swissôtel Lima",
+        "Av. Las Begonias",
+        "Av. Jorge Basadre",
+        "Centro Empresarial San Isidro"
+      ],
+      "callouts_es": [
+        "¡Dasso!",
+        "¡Conquistadores!",
+        "¡Camino Real!",
+        "¡Westin!",
+        "¡Begonias!"
+      ]
+    },
+    {
+      "id": "zone3_javier_prado_via_expresa",
+      "name_es": "Javier Prado, Paseo de la República y Vía Expresa",
+      "build_order": 3,
+      "bounds_m": {
+        "x_min": -80,
+        "x_max": 230,
+        "y_min": -190,
+        "y_max": 20
+      },
+      "center_m": [
+        75,
+        -85,
+        2
+      ],
+      "role": "wide_avenues_nice_cars_driveby",
+      "landmarks": [
+        "Av. Javier Prado",
+        "Paseo de la República / Vía Expresa",
+        "Av. Arequipa",
+        "Av. Aramburú",
+        "Lima Golf Club edge",
+        "embajadas y residencias",
+        "Comisaría PNP San Isidro"
+      ],
+      "callouts_es": [
+        "¡Javier Prado!",
+        "¡Vía Expresa!",
+        "¡Arequipa!",
+        "¡Aramburú!",
+        "¡Golf!"
+      ]
+    },
+    {
+      "id": "zone4_costa_verde_kennedy",
+      "name_es": "Costa Verde, Malecón Paul Harris y conector Parque Kennedy (Miraflores)",
+      "build_order": 4,
+      "bounds_m": {
+        "x_min": -230,
+        "x_max": -80,
+        "y_min": -200,
+        "y_max": 170
+      },
+      "center_m": [
+        -155,
+        -15,
+        -16
+      ],
+      "role": "cliff_beach_south_connector",
+      "landmarks": [
+        "Malecón Paul Harris",
+        "Malecón Bernales",
+        "Costa Verde de San Isidro",
+        "Av. del Ejército",
+        "límite con Magdalena al norte",
+        "límite con Miraflores al sur",
+        "Parque Kennedy — Miraflores, conector sur comprimido (no está dentro de San Isidro)"
+      ],
+      "callouts_es": [
+        "¡Malecón!",
+        "¡Costa Verde!",
+        "¡Bajada!",
+        "¡Kennedy!",
+        "¡Arena!"
+      ]
+    }
+  ],
+  "ffa_spawns": [
+    {
+      "id": "spawn_01",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -27.8,
+        157.7,
+        6
+      ],
+      "yaw_deg": 225,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_02",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        127.2,
+        106.4,
+        4
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_03",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        -9.4,
+        -89.7,
+        2
+      ],
+      "yaw_deg": 315,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_04",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -155.1,
+        151.5,
+        -16
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_05",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -63.4,
+        106.6,
+        6
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_06",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        80.4,
+        61.6,
+        4
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_07",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        205.4,
+        -110.9,
+        2
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_08",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -188.9,
+        -110.5,
+        -16
+      ],
+      "yaw_deg": 315,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_09",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -95.1,
+        35.1,
+        6
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_10",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        106.7,
+        156.7,
+        4
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_11",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        -12.6,
+        -103.7,
+        2
+      ],
+      "yaw_deg": 225,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_12",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -148.1,
+        -27.4,
+        -16
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_13",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -23.7,
+        78.3,
+        6
+      ],
+      "yaw_deg": 225,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_14",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        112.8,
+        126.6,
+        4
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_15",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        84.5,
+        -164.1,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_16",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -138.1,
+        38.8,
+        -16
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_17",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -12.0,
+        92.6,
+        6
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_18",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        115.1,
+        51.3,
+        4
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_19",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        102.3,
+        -44.0,
+        2
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_20",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -216.2,
+        -19.5,
+        -16
+      ],
+      "yaw_deg": 135,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_21",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -21.7,
+        170.2,
+        6
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_22",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        50.7,
+        -10.3,
+        4
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_23",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        161.8,
+        -109.1,
+        2
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_24",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -191.8,
+        -60.9,
+        -16
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_25",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -74.4,
+        136.8,
+        6
+      ],
+      "yaw_deg": 315,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_26",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        140.6,
+        92.1,
+        4
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_27",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        54.4,
+        -36.4,
+        2
+      ],
+      "yaw_deg": 225,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_28",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -141.8,
+        -166.3,
+        -16
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_29",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -98.2,
+        97.4,
+        6
+      ],
+      "yaw_deg": 315,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_30",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        126.2,
+        164.6,
+        4
+      ],
+      "yaw_deg": 135,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_31",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        153.5,
+        -132.2,
+        2
+      ],
+      "yaw_deg": 225,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_32",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -195.9,
+        -173.8,
+        -16
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_33",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -81.0,
+        111.9,
+        6
+      ],
+      "yaw_deg": 225,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_34",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        110.0,
+        -27.4,
+        4
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_35",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        8.2,
+        -14.0,
+        2
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_36",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -194.0,
+        32.5,
+        -16
+      ],
+      "yaw_deg": 135,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    }
+  ],
+  "weapon_scatter": [
+    {
+      "id": "weapon_01",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "beretta_92fs",
+      "position_m": [
+        -39.7,
+        104.0,
+        6
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_02",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "sig_9mm",
+      "position_m": [
+        52.7,
+        69.7,
+        4
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_03",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "star_30m",
+      "position_m": [
+        80.5,
+        -139.7,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_04",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "revolver_38_special",
+      "position_m": [
+        -121.7,
+        107.7,
+        -16
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_05",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "sw_357_magnum",
+      "position_m": [
+        19.4,
+        148.9,
+        6
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_06",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "hk_mp5",
+      "position_m": [
+        116.0,
+        123.9,
+        4
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_07",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "mgp_smg",
+      "position_m": [
+        112.8,
+        -160.3,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_08",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "iwi_arad5",
+      "position_m": [
+        -190.8,
+        -115.4,
+        -16
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_09",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "akm65",
+      "position_m": [
+        5.9,
+        61.7,
+        6
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_10",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "colt_m16a2",
+      "position_m": [
+        167.0,
+        70.2,
+        4
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_11",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "hk_g3",
+      "position_m": [
+        127.9,
+        -121.5,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_12",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "m60",
+      "position_m": [
+        -159.0,
+        135.5,
+        -16
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_13",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "rpd",
+      "position_m": [
+        -46.4,
+        152.7,
+        6
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_14",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "shotgun_12ga",
+      "position_m": [
+        117.9,
+        133.3,
+        4
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_15",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "grenade_launcher_40mm",
+      "position_m": [
+        127.3,
+        -133.5,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_16",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "paintball_less_lethal",
+      "position_m": [
+        -119.0,
+        -127.7,
+        -16
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_17",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "sniper_rifle",
+      "position_m": [
+        25.0,
+        164.0,
+        6
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_18",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "molotov",
+      "position_m": [
+        110.9,
+        26.6,
+        4
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_19",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "crowbar",
+      "position_m": [
+        20.3,
+        -62.3,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_20",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "knife",
+      "position_m": [
+        -92.4,
+        -15.5,
+        -16
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_21",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "beretta_92fs",
+      "position_m": [
+        15.2,
+        36.0,
+        6
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_22",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "sig_9mm",
+      "position_m": [
+        97.2,
+        46.2,
+        4
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_23",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "star_30m",
+      "position_m": [
+        51.1,
+        -174.7,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_24",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "revolver_38_special",
+      "position_m": [
+        -118.6,
+        -118.9,
+        -16
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_25",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "sw_357_magnum",
+      "position_m": [
+        -20.7,
+        127.9,
+        6
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_26",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "hk_mp5",
+      "position_m": [
+        171.3,
+        126.9,
+        4
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_27",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "mgp_smg",
+      "position_m": [
+        -26.9,
+        -50.6,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_28",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "iwi_arad5",
+      "position_m": [
+        -179.3,
+        -144.2,
+        -16
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_29",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "akm65",
+      "position_m": [
+        -22.3,
+        137.5,
+        6
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_30",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "colt_m16a2",
+      "position_m": [
+        110.2,
+        47.4,
+        4
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_31",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "hk_g3",
+      "position_m": [
+        80.5,
+        -5.8,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_32",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "m60",
+      "position_m": [
+        -213.1,
+        127.6,
+        -16
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_33",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "rpd",
+      "position_m": [
+        -34.6,
+        53.4,
+        6
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_34",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "shotgun_12ga",
+      "position_m": [
+        76.5,
+        -22.3,
+        4
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_35",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "grenade_launcher_40mm",
+      "position_m": [
+        -62.7,
+        -70.6,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_36",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "paintball_less_lethal",
+      "position_m": [
+        -184.1,
+        108.0,
+        -16
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_37",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "sniper_rifle",
+      "position_m": [
+        -60.9,
+        170.2,
+        6
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_38",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "molotov",
+      "position_m": [
+        93.9,
+        102.7,
+        4
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_39",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "crowbar",
+      "position_m": [
+        -54.9,
+        -17.7,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_40",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "knife",
+      "position_m": [
+        -181.1,
+        149.0,
+        -16
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_41",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "hk_g3",
+      "position_m": [
+        -56.9,
+        50.5,
+        10
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_42",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "grenade_launcher_40mm",
+      "position_m": [
+        54.6,
+        6.7,
+        8
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_43",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "sw_357_magnum",
+      "position_m": [
+        180.7,
+        -112.9,
+        6
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_44",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "akm65",
+      "position_m": [
+        -180.4,
+        147.3,
+        -12
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_45",
+      "zone": "zone1_olivar_hoteles",
+      "weapon_id": "akm65",
+      "position_m": [
+        -22.2,
+        71.5,
+        10
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_46",
+      "zone": "zone2_bares_centro_empresarial",
+      "weapon_id": "sniper_rifle",
+      "position_m": [
+        181.5,
+        120.6,
+        8
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_47",
+      "zone": "zone3_javier_prado_via_expresa",
+      "weapon_id": "sniper_rifle",
+      "position_m": [
+        38.5,
+        -166.8,
+        6
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_48",
+      "zone": "zone4_costa_verde_kennedy",
+      "weapon_id": "gravity_gun",
+      "position_m": [
+        -40,
+        105,
+        14
+      ],
+      "rarity": "rare_fixed",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    }
+  ],
+  "street_vendors": [
+    {
+      "id": "vendor_anticuchos",
+      "type": "anticuchos",
+      "name_es": "Anticuchos",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        21.4,
+        43.4,
+        6
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_emoliente",
+      "type": "emoliente",
+      "name_es": "Emoliente",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        92.5,
+        -17.3,
+        4
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_salchipapa",
+      "type": "salchipapa",
+      "name_es": "Salchipapa",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        78.6,
+        -140.9,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_picarones",
+      "type": "picarones",
+      "name_es": "Picarones",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -201.8,
+        -41.8,
+        -16
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_ceviche",
+      "type": "ceviche",
+      "name_es": "Ceviche de carretilla",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -39.5,
+        67.6,
+        6
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_chicha",
+      "type": "chicha",
+      "name_es": "Chicha morada",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        86.8,
+        98.8,
+        4
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_raspadilla",
+      "type": "raspadilla",
+      "name_es": "Raspadilla",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        -2.4,
+        -20.0,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_churros",
+      "type": "churros",
+      "name_es": "Churros",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -186.3,
+        70.3,
+        -16
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    }
+  ],
+  "traffic_splines": [
+    {
+      "id": "traffic_javier_prado_loop",
+      "vehicle_types": [
+        "bus",
+        "taxi",
+        "nice_sedan",
+        "suv",
+        "combi"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          210,
+          -30,
+          0
+        ],
+        [
+          120,
+          -55,
+          0
+        ],
+        [
+          0,
+          -70,
+          0
+        ],
+        [
+          -70,
+          -120,
+          0
+        ],
+        [
+          40,
+          -160,
+          0
+        ],
+        [
+          190,
+          -150,
+          0
+        ],
+        [
+          220,
+          -80,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "traffic_camino_real_dasso",
+      "vehicle_types": [
+        "nice_sedan",
+        "suv",
+        "taxi",
+        "tuktuk"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          55,
+          160,
+          2
+        ],
+        [
+          95,
+          95,
+          2
+        ],
+        [
+          130,
+          35,
+          2
+        ],
+        [
+          185,
+          -5,
+          2
+        ],
+        [
+          205,
+          90,
+          2
+        ],
+        [
+          150,
+          165,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "traffic_olivar_hoteles",
+      "vehicle_types": [
+        "nice_sedan",
+        "taxi",
+        "suv",
+        "car"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          -95,
+          165,
+          4
+        ],
+        [
+          -35,
+          145,
+          4
+        ],
+        [
+          25,
+          110,
+          4
+        ],
+        [
+          10,
+          45,
+          4
+        ],
+        [
+          -75,
+          35,
+          4
+        ],
+        [
+          -110,
+          95,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "traffic_costa_verde_kennedy_connector",
+      "vehicle_types": [
+        "taxi",
+        "nice_sedan",
+        "tuktuk",
+        "bus"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          -105,
+          150,
+          4
+        ],
+        [
+          -145,
+          70,
+          -4
+        ],
+        [
+          -175,
+          -20,
+          -16
+        ],
+        [
+          -165,
+          -120,
+          -16
+        ],
+        [
+          -120,
+          -185,
+          -2
+        ],
+        [
+          -70,
+          -195,
+          0
+        ]
+      ]
+    }
+  ],
+  "pnp_witness_nodes": [
+    {
+      "id": "pnp_witness_01",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -79.1,
+        53.6,
+        6
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_02",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        207.3,
+        149.5,
+        4
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_03",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        68.7,
+        -99.9,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_04",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -156.8,
+        -183.8,
+        -16
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_05",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        -4.0,
+        102.6,
+        6
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_06",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        70.1,
+        97.5,
+        4
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_07",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        196.8,
+        -172.5,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_08",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -118.9,
+        52.5,
+        -16
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_09",
+      "zone": "zone1_olivar_hoteles",
+      "position_m": [
+        27.7,
+        96.0,
+        6
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_10",
+      "zone": "zone2_bares_centro_empresarial",
+      "position_m": [
+        65.8,
+        46.7,
+        4
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_11",
+      "zone": "zone3_javier_prado_via_expresa",
+      "position_m": [
+        99.2,
+        -143.6,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_12",
+      "zone": "zone4_costa_verde_kennedy",
+      "position_m": [
+        -167.2,
+        -16.5,
+        -16
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    }
+  ],
+  "lighting_presets": [
+    {
+      "id": "am_garua_overcast",
+      "name_es": "Mañana de garúa",
+      "sun_intensity_lux": 18000,
+      "sun_color_k": 6500,
+      "fog_density": 0.018,
+      "sky": "overcast_grey",
+      "flashlight_recommended": false
+    },
+    {
+      "id": "pm_golden_hour",
+      "name_es": "Hora dorada",
+      "sun_intensity_lux": 45000,
+      "sun_color_k": 3800,
+      "fog_density": 0.006,
+      "sky": "warm_pacific_sunset",
+      "flashlight_recommended": false
+    },
+    {
+      "id": "night_street_lamps",
+      "name_es": "Noche de faroles",
+      "sun_intensity_lux": 80,
+      "sun_color_k": 4200,
+      "fog_density": 0.01,
+      "sky": "dark_blue",
+      "street_lamps": true,
+      "flashlight_key": "F",
+      "flashlight_recommended": true
+    }
+  ],
+  "arsenal_20": [
+    "beretta_92fs",
+    "sig_9mm",
+    "star_30m",
+    "revolver_38_special",
+    "sw_357_magnum",
+    "hk_mp5",
+    "mgp_smg",
+    "iwi_arad5",
+    "akm65",
+    "colt_m16a2",
+    "hk_g3",
+    "m60",
+    "rpd",
+    "shotgun_12ga",
+    "grenade_launcher_40mm",
+    "paintball_less_lethal",
+    "sniper_rifle",
+    "molotov",
+    "crowbar",
+    "knife",
+    "gravity_gun_rare_scatter"
+  ]
+}
