@@ -374,136 +374,176 @@ func crate(pos: Vector3, s := 1.0) -> void:
 	props.append(rb)
 
 func _build_map() -> void:
-	# Ground + streets (Av. Brigida Silva de Ochoa N-S, Av. La Paz / Riva Aguero E-W, Av. Costanera S)
+	# cs_sanmiguel REDO accurate to Street View 2355 Av. Brigida Silva de Ochoa, San Miguel, Lima.
+	# Layout: Brigida Silva N-S (x=16). EAST: ONE building Tottus+Sodimac. WEST: grass median,
+	# Hostal/chifa. NW: Urb. Pando pink/blue houses + cancha. SW: Comisaria. S: Costanera/malecon/ocean.
 	box(Vector3(0,-0.5,0), Vector3(130,1,115), tex_mat("concrete", 30.0))
-	box(Vector3(16,0.02,0), Vector3(13,0.06,100), tex_mat("asphalt", 18.0), false)      # Brigida Silva
-	box(Vector3(0,0.02,-12), Vector3(120,0.06,10), tex_mat("asphalt", 20.0), false)     # cross avenue
-	box(Vector3(0,0.02,38), Vector3(130,0.06,11), tex_mat("asphalt", 22.0), false)      # Costanera
+	box(Vector3(16,0.02,0), Vector3(13,0.06,100), tex_mat("asphalt", 18.0), false)      # Av. Brigida Silva de Ochoa
+	box(Vector3(0,0.02,-12), Vector3(120,0.06,10), tex_mat("asphalt", 20.0), false)     # Av. La Paz / Riva Aguero cross
+	box(Vector3(0,0.02,38), Vector3(130,0.06,11), tex_mat("asphalt", 22.0), false)      # Av. Costanera
 	box(Vector3(-24,0.02,8), Vector3(9,0.06,70), tex_mat("asphalt", 14.0), false)       # Pando street
-	box(Vector3(16,0.10,0), Vector3(2.2,0.22,96), tex_mat("grass", 20.0), false)        # median
+	box(Vector3(16,0.10,0), Vector3(2.2,0.22,96), tex_mat("grass", 20.0), false)        # avenue median
+	# sidewalks + yellow curbs along Brigida (photo: tiled sidewalk, yellow-painted curb)
+	box(Vector3(23.2,0.09,0), Vector3(2.6,0.18,96), tex_mat("concrete", 16.0), false)
+	box(Vector3(21.9,0.12,0), Vector3(0.35,0.24,96), mat(Color(0.92,0.72,0.18)), false)
+	box(Vector3(8.8,0.09,0), Vector3(2.6,0.18,96), tex_mat("concrete", 16.0), false)
+	box(Vector3(10.1,0.12,0), Vector3(0.35,0.24,96), mat(Color(0.92,0.72,0.18)), false)
 	box(Vector3(0,0.05,46), Vector3(130,0.1,5), tex_mat("grass", 24.0), false)          # malecon grass
 	box(Vector3(0,-0.4,58), Vector3(150,0.4,18), tex_mat("ocean", 20.0), false)         # Pacific
 	box(Vector3(0,0.04,51), Vector3(130,0.08,5), tex_mat("sand", 20.0), false)
-	for i in range(-6,7): # lane dashes
+	for i in range(-6,7):
 		box(Vector3(12.5,0.07,i*8), Vector3(0.25,0.02,3), mat(Color(0.92,0.90,0.80)), false)
 		box(Vector3(19.5,0.07,i*8), Vector3(0.25,0.02,3), mat(Color(0.92,0.90,0.80)), false)
-	sign3d("Av. Brigida Silva de Ochoa", Vector3(16,5.2,-20), Color(1,1,1), 64)
+		box(Vector3(i*9,0.07,38), Vector3(3,0.02,0.25), mat(Color(0.92,0.90,0.80)), false)
+	sign3d("Av. Brigida Silva de Ochoa 2355", Vector3(16,5.4,-20), Color(1,1,1), 56)
 	sign3d("Av. Costanera", Vector3(-18,4.6,43), Color(1,1,1), 72)
 	sign3d("URB. PANDO", Vector3(-24,6.5,-30), Color(1,0.92,0.6), 96)
 	sign3d("Arena 1 - Costa Verde", Vector3(30,5,49), Color(0.7,0.95,1), 64)
 
-	# --- TOTTUS + SODIMAC HOMECENTER (2355 Av. Brigida Silva de Ochoa), east side ---
-	box(Vector3(42,5,-2), Vector3(26,10,44), tex_mat("metal_gray", 10.0))               # big box store
-	box(Vector3(42,10.4,-2), Vector3(27,0.8,45), tex_mat("roof", 10.0))
-	box(Vector3(28.6,3.2,-10), Vector3(0.4,4.5,14), mat(Color(0.15,0.20,0.22)), false)  # glass front
-	box(Vector3(28.6,3.2,8), Vector3(0.4,4.5,12), mat(Color(0.15,0.20,0.22)), false)
-	sign3d("TOTTUS", Vector3(28.2,8.2,-13), Color(0.25,0.85,0.35), 180, -90)
-	sign3d("SODIMAC", Vector3(28.2,8.4,6), Color(0.92,0.32,0.24), 170, -90)
-	sign3d("HOMECENTER", Vector3(28.2,6.7,6), Color(0.20,0.45,0.95), 110, -90)
-	# black fence + parking in front (like Street View)
-	for i in range(-5,6):
-		box(Vector3(25.5,1.1,i*4.2), Vector3(0.12,2.2,0.12), mat(Color(0.08,0.08,0.09)), false)
-	box(Vector3(25.5,2.15,0), Vector3(0.08,0.12,46), mat(Color(0.08,0.08,0.09)))
-	box(Vector3(25.5,0.25,-14), Vector3(0.08,0.5,16), mat(Color(0.85,0.80,0.70)))
-	box(Vector3(25.5,0.25,16), Vector3(0.08,0.5,16), mat(Color(0.85,0.80,0.70)))
-	car(Vector3(23,0,-16), Color(0.78,0.74,0.66), 8)
-	car(Vector3(23,0,2), Color(0.85,0.85,0.87), -4)
-	car(Vector3(23,0,15), Color(0.30,0.34,0.40), 3)
-	# moto
-	box(Vector3(24,0.55,21), Vector3(0.45,0.7,1.9), mat(Color(0.10,0.10,0.12)))
-	box(Vector3(24,1.0,21.8), Vector3(0.55,0.5,0.55), mat(Color(0.16,0.16,0.18)), false)
-	# loading dock crates / pallets (gravity-gun props)
-	for i in 6: crate(Vector3(30 + (i%3)*1.6, 0.6, 24 + (i/3)*1.8), 1.1)
+	# === TOTTUS + SODIMAC HOMECENTER = ONE BUILDING (east side, photo-accurate) ===
+	# Single long gray corrugated-metal box, flat overhanging roof, upper glass band, pillars.
+	box(Vector3(42,5.5,-2), Vector3(26,11,46), tex_mat("metal_gray", 12.0))            # ONE building
+	for i in range(-10,11): # corrugated ribs on west facade
+		box(Vector3(28.92,4.6,-2+i*2.2), Vector3(0.14,7.4,0.28), mat(Color(0.52,0.55,0.58)), false)
+	box(Vector3(40.5,11.35,-2), Vector3(30,0.7,48), mat(Color(0.30,0.31,0.33)))         # flat overhang roof
+	box(Vector3(29.1,9.6,-2), Vector3(0.35,2.0,45), mat(Color(0.42,0.52,0.56)), false)  # upper glass band
+	for i in range(-5,6): # roof pillars in front of glass
+		box(Vector3(27.9,9.4,-2+i*4.4), Vector3(0.45,3.2,0.45), mat(Color(0.62,0.60,0.56)), false)
+	# entrances: Tottus north, Sodimac south, glass doors + canopies
+	box(Vector3(28.85,2.4,-14), Vector3(0.3,4.8,13), mat(Color(0.14,0.20,0.22)), false)
+	box(Vector3(28.85,2.4,9), Vector3(0.3,4.8,13), mat(Color(0.14,0.20,0.22)), false)
+	box(Vector3(27.9,5.1,-14), Vector3(2.2,0.25,14), mat(Color(0.25,0.65,0.32)), false)
+	box(Vector3(27.9,5.1,9), Vector3(2.2,0.25,14), mat(Color(0.85,0.30,0.22)), false)
+	# signage on same facade: TOTTUS green (north) | SODIMAC red + HOMECENTER blue (south)
+	sign3d("TOTTUS", Vector3(28.55,7.6,-14), Color(0.30,0.85,0.38), 190, -90)
+	sign3d("SODIMAC", Vector3(28.55,7.9,9), Color(0.92,0.34,0.26), 180, -90)
+	sign3d("HOMECENTER", Vector3(28.55,6.2,9), Color(0.22,0.48,0.95), 115, -90)
+	# Sodimac house icon (blue/orange roof blocks)
+	box(Vector3(28.6,8.15,1.2), Vector3(0.25,1.1,1.6), mat(Color(0.20,0.45,0.90)), false)
+	box(Vector3(28.6,7.35,1.2), Vector3(0.25,0.7,0.75), mat(Color(0.95,0.55,0.18)), false)
+	box(Vector3(28.6,7.35,2.05), Vector3(0.25,0.7,0.75), mat(Color(0.92,0.90,0.86)), false)
+	# black iron fence + low white wall + gate gap, hedge, parking (Street View)
+	for i in range(-11,12):
+		if i in [-1,0,1]: continue # pedestrian gate
+		box(Vector3(25.5,1.35,i*2.1), Vector3(0.10,2.7,0.10), mat(Color(0.07,0.07,0.08)), false)
+	box(Vector3(25.5,2.65,-13), Vector3(0.08,0.12,24), mat(Color(0.07,0.07,0.08)))
+	box(Vector3(25.5,2.65,13), Vector3(0.08,0.12,24), mat(Color(0.07,0.07,0.08)))
+	box(Vector3(25.5,0.28,-13), Vector3(0.35,0.56,24), mat(Color(0.88,0.85,0.78)))
+	box(Vector3(25.5,0.28,13), Vector3(0.35,0.56,24), mat(Color(0.88,0.85,0.78)))
+	box(Vector3(26.4,0.55,0), Vector3(0.9,1.1,42), mat(Color(0.20,0.42,0.20)), false)    # hedge
+	car(Vector3(23.4,0,-17), Color(0.78,0.72,0.62), 4)                                  # beige sedan (photo)
+	car(Vector3(23.4,0,-4), Color(0.88,0.88,0.90), -2)
+	car(Vector3(23.4,0,14), Color(0.32,0.36,0.42), 2)
+	box(Vector3(24.2,0.55,20), Vector3(0.45,0.7,1.9), mat(Color(0.10,0.10,0.12)))       # moto (photo)
+	box(Vector3(24.2,1.05,20.8), Vector3(0.6,0.55,0.6), mat(Color(0.14,0.14,0.16)), false)
+	for i in 6: crate(Vector3(27 + (i%3)*1.6, 0.6, 24 + (i/3)*1.8), 1.1)
 	crate(Vector3(16,0.6,-4), 1.2); crate(Vector3(14,0.6,10), 1.0); crate(Vector3(-8,0.6,30), 1.2)
 	crate(Vector3(-30,0.6,-2), 1.0); crate(Vector3(2,0.6,-26), 1.1)
 
-	# --- Hostal + restaurants across Brigida (west side of avenue) ---
-	box(Vector3(2,4.5,16), Vector3(16,9,12), tex_mat("stucco", 6.0))
-	box(Vector3(2,9.3,16), Vector3(17,0.6,13), tex_mat("roof", 6.0))
-	sign3d("HOSTAL", Vector3(9.8,8.6,16), Color(0.9,0.25,0.2), 120, 90)
-	sign3d("CHIFA - POLLO A LA BRASA", Vector3(9.8,3.4,12), Color(1,0.75,0.25), 56, 90)
-	box(Vector3(-4,3,28), Vector3(14,6,10), tex_mat("brick_pink", 5.0))
-	sign3d("BODEGA", Vector3(3.2,4.6,28), Color(1,1,1), 72, 90)
+	# === WEST SIDE: grass park median + HOSTAL / chifa (photo across Brigida) ===
+	box(Vector3(4,0.14,16), Vector3(9,0.28,20), tex_mat("grass", 8.0), false)           # grass berm
+	box(Vector3(4,0.30,26.2), Vector3(9,0.35,0.5), mat(Color(0.85,0.68,0.35)), false)   # yellow curb edge
+	for tp in [Vector3(2,0,10),Vector3(6,0,15),Vector3(3,0,21),Vector3(7,0,24)]: tree(tp)
+	box(Vector3(5,0.65,17), Vector3(0.45,1.3,0.45), mat(Color(0.12,0.12,0.14)))         # bollard lamp
+	box(Vector3(-3,4.5,16), Vector3(13,9,13), tex_mat("stucco", 6.0))                   # hostal white block
+	box(Vector3(-3,9.3,16), Vector3(14,0.6,14), tex_mat("roof", 6.0))
+	box(Vector3(3.6,6.8,16), Vector3(0.4,4.6,7), mat(Color(0.55,0.65,0.68)), false)     # glass front
+	sign3d("HOSTAL", Vector3(3.9,10.3,16), Color(0.90,0.25,0.20), 130, 90)
+	sign3d("HOSTAL DORADO VIP", Vector3(3.9,3.6,19), Color(0.95,0.75,0.25), 48, 90)
+	sign3d("CHIFA", Vector3(3.9,3.4,12), Color(0.92,0.30,0.22), 72, 90)
+	box(Vector3(-4,3.2,28.5), Vector3(14,6.4,9), tex_mat("brick_pink", 5.0))            # pink building south
+	sign3d("BODEGA - MENU", Vector3(3.2,4.8,28.5), Color(1,1,1), 60, 90)
+	car(Vector3(7.2,0,9), Color(0.36,0.42,0.48), 0)                                     # gray van (photo)
+	car(Vector3(7.2,0,17), Color(0.94,0.94,0.94), 0)                                    # white hatch
+	car(Vector3(7.2,0,25), Color(0.70,0.72,0.75), 0)                                    # silver SUV
 
-	# --- Urb. Pando houses (north-west): pink/blue 2-3 floor, garages, callejones ---
+	# === URB. PANDO houses NW: pink/blue 3-floor, brown garages, tile awnings, barred windows ===
 	var house_cols := ["brick_pink","brick_blue","stucco","brick_pink","brick_blue","stucco"]
 	var hi := 0
 	for hx in [-44,-34,-14,-4,6]:
 		for hz in [-38,-27]:
 			if hx == 6 and hz == -27: continue
-			var h := 6.0 + float((hi * 7) % 4)
+			var h := 7.5 + float((hi * 7) % 3)
 			box(Vector3(hx,h/2,hz), Vector3(8.5,h,8), tex_mat(house_cols[hi % 6], 4.0))
 			box(Vector3(hx,h+0.3,hz), Vector3(9.2,0.6,8.7), tex_mat("roof", 4.0))
-			box(Vector3(hx-1.8,1.4,hz+4.05), Vector3(3.2,2.8,0.15), mat(Color(0.30,0.16,0.12)), false) # garage
-			box(Vector3(hx+2.2,3.6,hz+4.05), Vector3(2.4,1.6,0.15), mat(Color(0.14,0.18,0.22)), false) # window
+			box(Vector3(hx-1.9,1.5,hz+4.08), Vector3(3.4,3.0,0.16), mat(Color(0.32,0.17,0.12)), false) # brown garage
+			box(Vector3(hx+2.0,1.5,hz+4.08), Vector3(2.6,3.0,0.16), mat(Color(0.28,0.15,0.11)), false)
+			box(Vector3(hx,h*0.52,hz+4.45), Vector3(8.7,0.22,1.1), mat(Color(0.72,0.48,0.34)), false)  # tile awning
+			for wy in [0.62,0.85]:
+				box(Vector3(hx-2.0,h*wy,hz+4.08), Vector3(2.2,1.5,0.14), mat(Color(0.13,0.17,0.21)), false)
+				box(Vector3(hx+2.0,h*wy,hz+4.08), Vector3(2.2,1.5,0.14), mat(Color(0.13,0.17,0.21)), false)
 			hi += 1
-	# parque + cancha (futsal) in Pando
-	box(Vector3(-24,0.06,-32), Vector3(14,0.1,12), tex_mat("grass", 6.0), false)
-	box(Vector3(-24,0.12,-32), Vector3(11,0.06,8), mat(Color(0.22,0.55,0.30)), false)
+	box(Vector3(-50,11,-44), Vector3(13,22,13), tex_mat("stucco", 10.0))                 # tall beige tower behind Pando
+	for i in range(6): box(Vector3(-43.4,3+i*3.4,-44), Vector3(0.2,1.6,8), mat(Color(0.35,0.42,0.48)), false)
+	box(Vector3(-24,0.06,-32), Vector3(14,0.1,12), tex_mat("grass", 6.0), false)        # parque
+	box(Vector3(-24,0.12,-32), Vector3(11,0.06,8), mat(Color(0.22,0.55,0.30)), false)   # cancha
 	box(Vector3(-29.2,1.1,-32), Vector3(0.15,2.2,3.6), mat(Color(0.95,0.95,0.95)), false)
 	box(Vector3(-18.8,1.1,-32), Vector3(0.15,2.2,3.6), mat(Color(0.95,0.95,0.95)), false)
 	sign3d("CANCHA PANDO", Vector3(-24,4.2,-38.5), Color(1,1,1), 64)
+	car(Vector3(-19.5,0,-20), Color(0.94,0.94,0.94), 0)                                 # white van Pando street
 
-	# --- Comisaria de San Miguel (west) ---
-	box(Vector3(-42,4,12), Vector3(18,8,16), tex_mat("stucco", 6.0))
-	box(Vector3(-42,8.3,12), Vector3(19,0.6,17), mat(Color(0.16,0.34,0.22)))
-	box(Vector3(-32.8,2.2,12), Vector3(0.4,4.4,5), mat(Color(0.12,0.16,0.18)), false)
-	sign3d("COMISARIA DE SAN MIGUEL - PNP", Vector3(-32.5,6.8,12), Color(0.35,0.95,0.45), 72, 90)
-	box(Vector3(-30,3.2,4), Vector3(0.18,6.4,0.18), mat(Color(0.85,0.85,0.85)), false)
-	box(Vector3(-29.2,5.9,4), Vector3(1.7,1.0,0.06), mat(Color(0.85,0.12,0.16)), false) # flag red
-	box(Vector3(-29.2,5.9,4.02), Vector3(0.55,1.0,0.06), mat(Color(0.96,0.96,0.96)), false)
-	car(Vector3(-28,0,16), Color(0.16,0.34,0.22), 90)
-	car(Vector3(-28,0,9), Color(0.92,0.92,0.92), 90)
+	# === COMISARIA DE SAN MIGUEL (SW, by Costanera) ===
+	box(Vector3(-42,4,20), Vector3(18,8,15), tex_mat("stucco", 6.0))
+	box(Vector3(-42,8.3,20), Vector3(19,0.6,16), mat(Color(0.16,0.34,0.22)))
+	box(Vector3(-32.8,2.2,20), Vector3(0.4,4.4,5), mat(Color(0.12,0.16,0.18)), false)
+	box(Vector3(-32.8,5.6,20), Vector3(0.3,1.6,13), mat(Color(0.16,0.42,0.26)), false)  # PNP green band
+	sign3d("COMISARIA DE SAN MIGUEL - PNP", Vector3(-32.5,7.0,20), Color(0.35,0.95,0.45), 72, 90)
+	box(Vector3(-30,3.2,12), Vector3(0.18,6.4,0.18), mat(Color(0.85,0.85,0.85)), false)
+	box(Vector3(-29.2,5.9,12), Vector3(1.7,1.0,0.06), mat(Color(0.85,0.12,0.16)), false)
+	box(Vector3(-29.2,5.9,12.02), Vector3(0.55,1.0,0.06), mat(Color(0.96,0.96,0.96)), false)
+	car(Vector3(-28,0,24), Color(0.16,0.34,0.22), 90)
+	car(Vector3(-28,0,17), Color(0.92,0.92,0.92), 90)
+	sign3d("PNP", Vector3(-27.8,2.2,24), Color(1,1,1), 64, 90)
 
-	# --- Market stalls, combi, mototaxis, cover ---
+	# === Mercado, combi, mototaxis, Wong/Cineplanet landmark NE ===
 	for i in 5:
 		var sx := -12.0 + i * 5.5
 		box(Vector3(sx,1.1,-5.5), Vector3(3.4,2.2,2.2), tex_mat("wood", 2.0))
 		box(Vector3(sx,2.55,-5.5), Vector3(3.9,0.18,2.8), mat([Color(0.85,0.25,0.2),Color(0.2,0.5,0.85),Color(0.95,0.75,0.2),Color(0.3,0.7,0.35),Color(0.9,0.5,0.15)][i]), false)
 	sign3d("MERCADO", Vector3(-1,4.0,-5.5), Color(1,0.9,0.5), 80)
-	# combi (bus) stopped mid-avenue = mid cover
-	box(Vector3(16,1.7,-14), Vector3(2.6,3.0,9), mat(Color(0.92,0.88,0.80)))
+	box(Vector3(16,1.7,-14), Vector3(2.6,3.0,9), mat(Color(0.92,0.88,0.80)))            # combi mid-avenue
 	box(Vector3(16,2.35,-14), Vector3(2.65,0.9,8.6), mat(Color(0.16,0.30,0.45)), false)
 	box(Vector3(16,0.75,-14), Vector3(2.65,0.7,8.6), mat(Color(0.85,0.30,0.18)), false)
 	sign3d("COMBI - TODO SAN MIGUEL S/1.50", Vector3(14.6,3.6,-14), Color(1,1,1), 40, -90)
-	for i in 3: # mototaxis
+	for i in 3:
 		var mp := Vector3(-20 + i*7, 0, 2 + (i%2)*4)
 		box(mp+Vector3(0,0.75,0), Vector3(1.4,1.5,2.4), mat([Color(0.9,0.75,0.15),Color(0.2,0.55,0.85),Color(0.85,0.3,0.25)][i]))
 		box(mp+Vector3(0,1.65,0), Vector3(1.45,0.35,2.0), mat(Color(0.15,0.15,0.17)), false)
-	# Wong / Cineplanet distant north-east signs (landmarks)
-	box(Vector3(40,6,-34), Vector3(24,12,14), tex_mat("stucco", 8.0))
-	sign3d("WONG SAN MIGUEL", Vector3(27.8,9.5,-34), Color(0.2,0.75,0.35), 96, -90)
-	sign3d("Cineplanet Plaza San Miguel", Vector3(27.8,7.2,-34), Color(0.65,0.4,0.95), 56, -90)
-	# poles + wires, trees, palms on Costanera
+	box(Vector3(42,6,-38), Vector3(26,12,13), tex_mat("stucco", 8.0))                   # Plaza San Miguel block
+	box(Vector3(42,12.4,-38), Vector3(27,0.8,14), tex_mat("roof", 8.0))
+	sign3d("WONG SAN MIGUEL", Vector3(28.8,9.5,-38), Color(0.2,0.75,0.35), 96, -90)
+	sign3d("Cineplanet Plaza San Miguel", Vector3(28.8,7.2,-38), Color(0.65,0.4,0.95), 56, -90)
+	# utility poles + tangled wires both sides of Brigida (photo)
 	for i in range(-5,6):
 		box(Vector3(22.5,4.5,i*9), Vector3(0.22,9,0.22), mat(Color(0.45,0.43,0.40)), false)
-		if i < 5: box(Vector3(22.5,8.6,i*9+4.5), Vector3(0.05,0.05,9), mat(Color(0.1,0.1,0.1)), false)
-	for tp in [Vector3(-36,0,-18),Vector3(-10,0,-20),Vector3(8,0,-30),Vector3(-38,0,26),Vector3(-14,0,20),Vector3(6,0,4),Vector3(-6,0,-2)]:
+		box(Vector3(9.5,4.5,i*9+4), Vector3(0.22,9,0.22), mat(Color(0.45,0.43,0.40)), false)
+		if i < 5:
+			box(Vector3(22.5,8.6,i*9+4.5), Vector3(0.05,0.05,9), mat(Color(0.1,0.1,0.1)), false)
+			box(Vector3(22.5,8.1,i*9+4.5), Vector3(0.05,0.05,9), mat(Color(0.1,0.1,0.1)), false)
+			box(Vector3(16,8.35,i*9+4.5), Vector3(13,0.04,0.04), mat(Color(0.1,0.1,0.1)), false)
+	for tp in [Vector3(-36,0,-18),Vector3(-10,0,-20),Vector3(8,0,-30),Vector3(-38,0,30),Vector3(-14,0,20),Vector3(-6,0,-2)]:
 		tree(tp)
-	for i in range(-5,6): tree(Vector3(i*11,0,45), true)
-	# low malecon wall + food carts
-	box(Vector3(0,0.55,43.5), Vector3(120,1.1,0.5), tex_mat("concrete", 24.0))
+	for i in range(-5,6): tree(Vector3(i*11,0,45), true)                                # Costanera palms
+	box(Vector3(0,0.55,43.5), Vector3(120,1.1,0.5), tex_mat("concrete", 24.0))         # malecon wall
 	for i in 3:
 		box(Vector3(-26+i*22,1.15,41), Vector3(3,2.3,2), mat(Color(0.92,0.85,0.70)))
 		sign3d("ANTICUCHOS", Vector3(-26+i*22,3.1,41), Color(1,0.6,0.3), 44)
-	# perimeter (invisible-ish fences / house backs)
 	box(Vector3(0,3,-48), Vector3(130,6,1), tex_mat("brick_pink", 20.0))
 	box(Vector3(-58,3,0), Vector3(1,6,115), tex_mat("brick_blue", 20.0))
 	box(Vector3(58,3,0), Vector3(1,6,115), tex_mat("metal_gray", 20.0))
 	box(Vector3(0,2,50), Vector3(130,4,1), mat(Color(0.75,0.72,0.66)))
 
-	spawns = [Vector3(-28,1,12),Vector3(23,1,-22),Vector3(-24,1,-32),Vector3(16,1,34),Vector3(-44,1,-20),Vector3(8,1,-34),Vector3(-36,1,30),Vector3(24,1,26),Vector3(0,1,0),Vector3(-16,1,-14),Vector3(12,1,22),Vector3(-48,1,2)]
-	waypoints = spawns + [Vector3(16,1,-14),Vector3(16,1,6),Vector3(-1,1,-5),Vector3(-24,1,-18),Vector3(0,1,34),Vector3(24,1,-2),Vector3(-32,1,12),Vector3(4,1,16),Vector3(-12,1,12),Vector3(16,1,-32)]
-	# Weapon pickups: ALL guns random on the ground (re-rolled every respawn), spread across map
-	var pickup_spots := [Vector3(-28,0.8,18),Vector3(-24,0.8,-28),Vector3(-30,0.8,6),Vector3(2,0.8,10),
-		Vector3(16,0.8,-6),Vector3(-1,0.8,-9),Vector3(24,0.8,-20),Vector3(-36,0.8,24),Vector3(-33,0.8,12),
+	spawns = [Vector3(-28,1,20),Vector3(23,1,-22),Vector3(-24,1,-32),Vector3(16,1,34),Vector3(-44,1,-20),Vector3(8,1,-34),Vector3(-36,1,30),Vector3(24,1,26),Vector3(0,1,0),Vector3(-16,1,-14),Vector3(12,1,22),Vector3(-48,1,2)]
+	waypoints = spawns + [Vector3(16,1,-14),Vector3(16,1,6),Vector3(-1,1,-5),Vector3(-24,1,-18),Vector3(0,1,34),Vector3(24,1,-2),Vector3(-32,1,20),Vector3(4,1,16),Vector3(-12,1,12),Vector3(16,1,-32)]
+	var pickup_spots := [Vector3(-28,0.8,26),Vector3(-24,0.8,-28),Vector3(-30,0.8,14),Vector3(2,0.8,10),
+		Vector3(16,0.8,-6),Vector3(-1,0.8,-9),Vector3(24,0.8,-20),Vector3(-36,0.8,30),Vector3(-33,0.8,20),
 		Vector3(26,0.8,12),Vector3(0,0.8,41),Vector3(28,0.8,24),Vector3(-44,0.8,-14),Vector3(-14,0.8,-32),
 		Vector3(8,0.8,28),Vector3(20,0.8,30),Vector3(-8,0.8,4),Vector3(-6,0.8,-3),Vector3(-21,0.8,-35),
 		Vector3(24,0.8,20),Vector3(16,0.9,2),Vector3(-16,0.8,22),Vector3(12,0.8,-26),Vector3(-40,0.8,-4)]
 	for spot in pickup_spots:
 		_add_pickup(RANDOM_POOL[rng.randi_range(0, RANDOM_POOL.size()-1)], spot)
-	_add_pickup("health", Vector3(-31,0.8,12)); _add_pickup("health", Vector3(26,0.8,-8))
-	_add_pickup("armor", Vector3(-31,0.8,15)); _add_pickup("armor", Vector3(-24,0.8,-36))
+	_add_pickup("health", Vector3(-31,0.8,20)); _add_pickup("health", Vector3(26,0.8,-8))
+	_add_pickup("armor", Vector3(-31,0.8,23)); _add_pickup("armor", Vector3(-24,0.8,-36))
 
 func _add_pickup(id: String, pos: Vector3) -> void:
 	var holder := Node3D.new(); holder.position = pos; add_child(holder)

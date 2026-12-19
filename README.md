@@ -1,8 +1,12 @@
 # Cabinas Strike 1.6
 
-CS 1.6-like deathmatch on map **cs_sanmiguel** in **San Miguel, Lima, Peru** — Tottus / Sodimac Homecenter
-(2355 Av. Brigida Silva de Ochoa), Urb. Pando, Comisaria de San Miguel, Av. Costanera,
-Arena 1 / Costa Verde, Wong / Cineplanet Plaza San Miguel, mercado, combi, mototaxis.
+CS 1.6-like deathmatch on map **cs_sanmiguel** in **San Miguel, Lima, Peru**, redone accurate to
+Street View (2355 Av. Brigida Silva de Ochoa): **Tottus + Sodimac Homecenter are ONE building**
+(single gray corrugated facade, flat overhang roof, upper glass band, green TOTTUS north /
+red SODIMAC + blue HOMECENTER south, black iron fence, hedge, parking, moto, yellow curbs,
+utility poles/wires), grass median + Hostal/chifa across Brigida, Urb. Pando pink/blue houses
+(brown garages, tile awnings) + cancha, Comisaria de San Miguel PNP by Av. Costanera,
+malecon/palms/anticuchos, Arena 1 / Costa Verde, Wong / Cineplanet Plaza San Miguel, mercado, combi, mototaxis.
 
 Open source (MIT). **No account. No buy menu** — weapons are pickups spread across the
 map and respawn on timers. Respawn deathmatch, FFA.
