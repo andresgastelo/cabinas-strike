@@ -22,3 +22,4 @@ scaling_3d/scale=0.85
 environment/defaults/default_clear_color=Color(0.62, 0.68, 0.72, 1)
 lights_and_shadows/directional_shadow/size=1024
 lights_and_shadows/positional_shadow/atlas_size=1024
+textures/vram_compression/import_etc2_astc=true

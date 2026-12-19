@@ -119,3 +119,19 @@ team mode, real voice recordings, Tottus interior.
   suelo. Botin/drops expiran en 45s si nadie los recoge.
 - **Nombre de usuario:** se crea en el menu (3-16, letras/numeros/_), se guarda
   en tu PC y persiste entre sesiones, sin cuenta. Sale en HUD y puntaje.
+
+## v0.5 - Windows + Mac + Linux, crossplay (2026-12-18)
+- **Todos juegan juntos:** Windows, macOS (Intel + Apple Silicon, universal) y
+  Linux x86_64 usan el mismo juego y el mismo puerto **UDP 27015** (ENet).
+  Un primo en Mac puede entrar al servidor que hostea uno en Windows y viceversa.
+- **Windows:** descomprime `cabinas-strike-windows.zip`, corre `CabinasStrike16.exe`
+  (el `.pck` va al lado).
+- **Mac:** descomprime `cabinas-strike-macos.zip`, abre `Cabinas Strike 1.6.app`.
+  Como no esta firmado/notarizado (gratis, open source), la primera vez:
+  click derecho en la app -> **Abrir** -> **Abrir**. Si macOS lo bloquea:
+  Ajustes -> Privacidad y seguridad -> **Abrir de todos modos**.
+- **Linux:** descomprime `cabinas-strike-linux.zip`, `chmod +x CabinasStrike16.x86_64`
+  y corre `./CabinasStrike16.x86_64` (el `.pck` va al lado).
+- **Host crossplay:** CREAR SERVIDOR LAN en cualquier plataforma; los demas
+  UNIRSE con tu IP local (misma Wi-Fi) o IP publica con UDP 27015 abierto en
+  el router/firewall del host. Sin cuenta en ninguna plataforma.
