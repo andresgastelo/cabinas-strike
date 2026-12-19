@@ -1,0 +1,1855 @@
+{
+  "schema_version": 1,
+  "map_id": "cs_callao",
+  "display_name_es": "Callao",
+  "engine": "Unreal Engine 5.5.4",
+  "orientation": "google_maps_north_up",
+  "size_m": [
+    560,
+    440
+  ],
+  "coordinate_system": {
+    "units": "meters",
+    "origin": "map_center",
+    "x": "east",
+    "y": "north",
+    "z": "up",
+    "ue_conversion": "UE_X_cm=y_m*100, UE_Y_cm=x_m*100, UE_Z_cm=z_m*100"
+  },
+  "rules": {
+    "mode": "free_for_all",
+    "bomb_sites": false,
+    "max_players": 30,
+    "max_bots": 10,
+    "bots_count_toward_max": true,
+    "respawn_s": 10,
+    "npc_hp_percent": 75,
+    "npc_behavior": {
+      "flee": 0.7,
+      "fight": 0.3,
+      "armed_civilian_chance": 0.1
+    },
+    "pnp_witness_spawn_chance": 0.08,
+    "hijackable_traffic": true,
+    "potato_draw_call_budget": 1200,
+    "forward_shading_potato": true,
+    "hism_instanced_props": true
+  },
+  "zones": [
+    {
+      "id": "zone1_costanera_papa",
+      "name_es": "Vía Costanera, Parque Niño Gaelito y estatua del Papa León XIV",
+      "build_order": 1,
+      "bounds_m": {
+        "x_min": -220,
+        "x_max": 220,
+        "y_min": -210,
+        "y_max": -110
+      },
+      "center_m": [
+        40,
+        -160,
+        2
+      ],
+      "role": "coastal_landmark_fight",
+      "landmarks": [
+        "Vía Costanera (inicio, frente al mar)",
+        "Parque del Niño Gaelito",
+        "Estatua monumental Papa León XIV 14 m brazos abiertos",
+        "Av. Agustín Gamarra",
+        "Malecón / ciclovía Costa Verde",
+        "Playa / océano Pacífico sur"
+      ],
+      "callouts_es": [
+        "¡Costanera!",
+        "¡El Papa!",
+        "¡Gaelito!",
+        "¡Malecón!"
+      ]
+    },
+    {
+      "id": "zone2_la_punta",
+      "name_es": "La Punta, Chucuito y Plaza Grau",
+      "build_order": 2,
+      "bounds_m": {
+        "x_min": -270,
+        "x_max": -90,
+        "y_min": -170,
+        "y_max": 40
+      },
+      "center_m": [
+        -180,
+        -60,
+        2
+      ],
+      "role": "peninsula_cqb_seafood",
+      "landmarks": [
+        "La Punta (península oeste)",
+        "Plaza Grau / Malecón Pardo",
+        "Chucuito",
+        "Iglesia Sagrado Corazón de Jesús La Punta",
+        "cevicherías / restaurantes marinos",
+        "Av. Bolognesi / Jr. Medina"
+      ],
+      "callouts_es": [
+        "¡La Punta!",
+        "¡Plaza Grau!",
+        "¡Chucuito!",
+        "¡Cevicherías!"
+      ]
+    },
+    {
+      "id": "zone3_puerto_monumental",
+      "name_es": "Real Felipe, Callao Monumental y Mercado Central",
+      "build_order": 3,
+      "bounds_m": {
+        "x_min": -110,
+        "x_max": 130,
+        "y_min": -80,
+        "y_max": 130
+      },
+      "center_m": [
+        10,
+        25,
+        3
+      ],
+      "role": "fortress_market_avenue",
+      "landmarks": [
+        "Fortaleza del Real Felipe",
+        "Plaza Independencia",
+        "Callao Monumental / murales",
+        "Mercado Central del Callao",
+        "Av. Sáenz Peña / Av. Colonial",
+        "Óvalo Saloom / Comisaría PNP"
+      ],
+      "callouts_es": [
+        "¡Real Felipe!",
+        "¡Monumental!",
+        "¡Mercado!",
+        "¡Sáenz Peña!"
+      ]
+    },
+    {
+      "id": "zone4_antiguo_aeropuerto",
+      "name_es": "Antiguo Aeropuerto Jorge Chávez, Av. Elmer Faucett",
+      "build_order": 4,
+      "bounds_m": {
+        "x_min": 90,
+        "x_max": 270,
+        "y_min": 40,
+        "y_max": 210
+      },
+      "center_m": [
+        180,
+        125,
+        2
+      ],
+      "role": "airport_terminal_rifle",
+      "landmarks": [
+        "Antiguo terminal Jorge Chávez (Av. Elmer Faucett, cerrado pasajeros 31 may 2025)",
+        "torre de control antigua",
+        "playa de estacionamiento / óvalo Faucett",
+        "hangares logísticos / aviación privada",
+        "Av. Faucett / Av. Colonial",
+        "aviones estacionados / pista lejana"
+      ],
+      "callouts_es": [
+        "¡Aeropuerto viejo!",
+        "¡Faucett!",
+        "¡Torre!",
+        "¡Hangares!"
+      ]
+    }
+  ],
+  "ffa_spawns": [
+    {
+      "id": "spawn_01",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        -57.6,
+        -161.5,
+        2
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_02",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -222.6,
+        -156.9,
+        2
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_03",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        -46.6,
+        -26.6,
+        2
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_04",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        149.1,
+        100.9,
+        2
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_05",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        187.9,
+        -152.2,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_06",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -134.9,
+        19.9,
+        2
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_07",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        -93.6,
+        -39.4,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_08",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        174.5,
+        139.4,
+        2
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_09",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        201.9,
+        -138.5,
+        2
+      ],
+      "yaw_deg": 225,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_10",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -217.7,
+        -11.5,
+        2
+      ],
+      "yaw_deg": 225,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_11",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        8.8,
+        28.1,
+        2
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_12",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        249.9,
+        94.8,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_13",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        -90.4,
+        -191.6,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_14",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -176.4,
+        -114.3,
+        2
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_15",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        -31.3,
+        -9.1,
+        2
+      ],
+      "yaw_deg": 315,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_16",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        112.3,
+        154.1,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_17",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        -22.8,
+        -132.3,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_18",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -114.7,
+        -69.6,
+        2
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_19",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        0.1,
+        46.0,
+        2
+      ],
+      "yaw_deg": 315,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_20",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        204.1,
+        193.3,
+        2
+      ],
+      "yaw_deg": 135,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_21",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        174.5,
+        -129.8,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_22",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -173.9,
+        -35.4,
+        2
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_23",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        32.4,
+        20.8,
+        2
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_24",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        137.5,
+        66.7,
+        2
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_25",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        17.4,
+        -179.5,
+        2
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_26",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -160.4,
+        12.9,
+        2
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_27",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        61.4,
+        -59.0,
+        2
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_28",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        125.9,
+        145.2,
+        2
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_29",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        -108.3,
+        -153.8,
+        2
+      ],
+      "yaw_deg": 135,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_30",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -176.0,
+        12.9,
+        2
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_31",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        40.4,
+        -18.2,
+        2
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_32",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        108.0,
+        119.8,
+        2
+      ],
+      "yaw_deg": 315,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_33",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        -16.3,
+        -195.0,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_34",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -147.7,
+        -78.5,
+        2
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_35",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        101.8,
+        25.5,
+        2
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_36",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        228.7,
+        68.6,
+        2
+      ],
+      "yaw_deg": 45,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    }
+  ],
+  "weapon_scatter": [
+    {
+      "id": "weapon_01",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "beretta_92fs",
+      "position_m": [
+        -90.0,
+        -163.4,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_02",
+      "zone": "zone2_la_punta",
+      "weapon_id": "sig_9mm",
+      "position_m": [
+        -236.0,
+        -83.7,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_03",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "star_30m",
+      "position_m": [
+        -70.8,
+        -43.6,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_04",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "revolver_38",
+      "position_m": [
+        165.0,
+        125.2,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_05",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "s&w_357",
+      "position_m": [
+        -43.5,
+        -170.5,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_06",
+      "zone": "zone2_la_punta",
+      "weapon_id": "mp5",
+      "position_m": [
+        -180.6,
+        -125.6,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_07",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "mgp_smg",
+      "position_m": [
+        -9.9,
+        54.4,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_08",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "iwi_arad5",
+      "position_m": [
+        234.1,
+        123.3,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_09",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "akm65",
+      "position_m": [
+        30.1,
+        -124.0,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_10",
+      "zone": "zone2_la_punta",
+      "weapon_id": "m16a2",
+      "position_m": [
+        -125.8,
+        -18.2,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_11",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "hk_g3",
+      "position_m": [
+        71.9,
+        69.1,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_12",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "m60",
+      "position_m": [
+        139.7,
+        146.1,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_13",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "rpd",
+      "position_m": [
+        -121.0,
+        -164.4,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_14",
+      "zone": "zone2_la_punta",
+      "weapon_id": "shotgun_12ga",
+      "position_m": [
+        -237.2,
+        -55.1,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_15",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "grenade_launcher_40mm",
+      "position_m": [
+        66.9,
+        116.4,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_16",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "paintball_launcher",
+      "position_m": [
+        118.7,
+        148.4,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_17",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "sniper",
+      "position_m": [
+        -183.8,
+        -191.9,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_18",
+      "zone": "zone2_la_punta",
+      "weapon_id": "molotov",
+      "position_m": [
+        -180.5,
+        -17.5,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_19",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "crowbar",
+      "position_m": [
+        12.9,
+        30.9,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_20",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "knife",
+      "position_m": [
+        117.6,
+        105.2,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_21",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "gravity_gun",
+      "position_m": [
+        -90.2,
+        -193.1,
+        2
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_22",
+      "zone": "zone2_la_punta",
+      "weapon_id": "beretta_92fs",
+      "position_m": [
+        -228.2,
+        -119.0,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_23",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "sig_9mm",
+      "position_m": [
+        -95.2,
+        -68.0,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_24",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "star_30m",
+      "position_m": [
+        154.0,
+        140.6,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_25",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "revolver_38",
+      "position_m": [
+        -123.4,
+        -177.5,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_26",
+      "zone": "zone2_la_punta",
+      "weapon_id": "s&w_357",
+      "position_m": [
+        -158.1,
+        -86.2,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_27",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "mp5",
+      "position_m": [
+        -85.5,
+        55.9,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_28",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "mgp_smg",
+      "position_m": [
+        185.5,
+        191.0,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_29",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "iwi_arad5",
+      "position_m": [
+        -122.0,
+        -138.0,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_30",
+      "zone": "zone2_la_punta",
+      "weapon_id": "akm65",
+      "position_m": [
+        -160.0,
+        -57.7,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_31",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "m16a2",
+      "position_m": [
+        80.6,
+        66.8,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_32",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "hk_g3",
+      "position_m": [
+        249.2,
+        91.1,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_33",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "m60",
+      "position_m": [
+        -196.3,
+        -151.4,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_34",
+      "zone": "zone2_la_punta",
+      "weapon_id": "rpd",
+      "position_m": [
+        -132.6,
+        22.5,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_35",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "shotgun_12ga",
+      "position_m": [
+        3.8,
+        21.5,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_36",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "grenade_launcher_40mm",
+      "position_m": [
+        123.3,
+        119.3,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_37",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "paintball_launcher",
+      "position_m": [
+        91.0,
+        -184.9,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_38",
+      "zone": "zone2_la_punta",
+      "weapon_id": "sniper",
+      "position_m": [
+        -228.4,
+        -140.9,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_39",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "molotov",
+      "position_m": [
+        -17.3,
+        -14.7,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_40",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "crowbar",
+      "position_m": [
+        203.9,
+        145.9,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_41",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "knife",
+      "position_m": [
+        -167.6,
+        -195.1,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_42",
+      "zone": "zone2_la_punta",
+      "weapon_id": "gravity_gun",
+      "position_m": [
+        -113.0,
+        -29.9,
+        2
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_43",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "beretta_92fs",
+      "position_m": [
+        51.2,
+        66.1,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_44",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "sig_9mm",
+      "position_m": [
+        220.7,
+        102.3,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_45",
+      "zone": "zone1_costanera_papa",
+      "weapon_id": "star_30m",
+      "position_m": [
+        28.0,
+        -191.1,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_46",
+      "zone": "zone2_la_punta",
+      "weapon_id": "revolver_38",
+      "position_m": [
+        -112.2,
+        -72.1,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_47",
+      "zone": "zone3_puerto_monumental",
+      "weapon_id": "s&w_357",
+      "position_m": [
+        92.8,
+        38.8,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_48",
+      "zone": "zone4_antiguo_aeropuerto",
+      "weapon_id": "mp5",
+      "position_m": [
+        125.8,
+        158.0,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    }
+  ],
+  "street_vendors": [
+    {
+      "id": "vendor_anticuchos",
+      "type": "anticuchos",
+      "name_es": "Anticuchos",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        -142.3,
+        -182.4,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_emoliente",
+      "type": "emoliente",
+      "name_es": "Emoliente",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -251.4,
+        -92.1,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_salchipapa",
+      "type": "salchipapa",
+      "name_es": "Salchipapa",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        49.3,
+        7.0,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_picarones",
+      "type": "picarones",
+      "name_es": "Picarones",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        142.4,
+        141.2,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_ceviche_carretilla",
+      "type": "ceviche_carretilla",
+      "name_es": "Ceviche de carretilla",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        39.6,
+        -171.1,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_chicha_morada",
+      "type": "chicha_morada",
+      "name_es": "Chicha morada",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -189.2,
+        -77.5,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_raspadilla",
+      "type": "raspadilla",
+      "name_es": "Raspadilla",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        -23.7,
+        85.7,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_churros",
+      "type": "churros",
+      "name_es": "Churros",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        135.2,
+        108.0,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    }
+  ],
+  "traffic_splines": [
+    {
+      "id": "traffic_costanera_loop",
+      "vehicle_types": [
+        "combi",
+        "bus",
+        "taxi",
+        "car",
+        "tuktuk"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          -220,
+          -150,
+          0
+        ],
+        [
+          -80,
+          -165,
+          0
+        ],
+        [
+          60,
+          -155,
+          0
+        ],
+        [
+          200,
+          -140,
+          0
+        ],
+        [
+          210,
+          -60,
+          0
+        ],
+        [
+          40,
+          -70,
+          0
+        ],
+        [
+          -120,
+          -80,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "traffic_la_punta_loop",
+      "vehicle_types": [
+        "taxi",
+        "car",
+        "tuktuk"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          -240,
+          -40,
+          0
+        ],
+        [
+          -180,
+          -20,
+          0
+        ],
+        [
+          -120,
+          -50,
+          0
+        ],
+        [
+          -110,
+          -120,
+          0
+        ],
+        [
+          -190,
+          -140,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "traffic_colonial_saenzpena",
+      "vehicle_types": [
+        "combi",
+        "bus",
+        "taxi",
+        "car"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          -90,
+          90,
+          0
+        ],
+        [
+          0,
+          70,
+          0
+        ],
+        [
+          110,
+          60,
+          0
+        ],
+        [
+          190,
+          90,
+          0
+        ],
+        [
+          120,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          -80,
+          20,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "traffic_faucett_airport",
+      "vehicle_types": [
+        "bus",
+        "taxi",
+        "car",
+        "combi"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          110,
+          180,
+          0
+        ],
+        [
+          180,
+          190,
+          0
+        ],
+        [
+          240,
+          150,
+          0
+        ],
+        [
+          220,
+          80,
+          0
+        ],
+        [
+          150,
+          60,
+          0
+        ],
+        [
+          120,
+          120,
+          0
+        ]
+      ]
+    }
+  ],
+  "pnp_witness_nodes": [
+    {
+      "id": "pnp_witness_01",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        160.5,
+        -193.8,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_02",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -225.0,
+        -14.2,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_03",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        46.3,
+        -4.5,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_04",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        182.6,
+        111.3,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_05",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        -199.2,
+        -186.9,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_06",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -221.2,
+        -98.1,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_07",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        -10.6,
+        2.0,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_08",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        237.4,
+        145.1,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_09",
+      "zone": "zone1_costanera_papa",
+      "position_m": [
+        103.9,
+        -148.5,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_10",
+      "zone": "zone2_la_punta",
+      "position_m": [
+        -252.3,
+        8.7,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_11",
+      "zone": "zone3_puerto_monumental",
+      "position_m": [
+        -98.0,
+        68.9,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_12",
+      "zone": "zone4_antiguo_aeropuerto",
+      "position_m": [
+        257.0,
+        149.2,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    }
+  ],
+  "lighting_presets": [
+    {
+      "id": "am_garua_overcast",
+      "name_es": "Mañana de garúa",
+      "sun_intensity_lux": 18000,
+      "sun_color_k": 6500,
+      "fog_density": 0.018,
+      "sky": "overcast_grey",
+      "flashlight_recommended": false
+    },
+    {
+      "id": "pm_golden_hour",
+      "name_es": "Atardecer dorado",
+      "sun_intensity_lux": 32000,
+      "sun_color_k": 4200,
+      "fog_density": 0.008,
+      "sky": "golden",
+      "flashlight_recommended": false
+    },
+    {
+      "id": "night_street_lamps",
+      "name_es": "Noche de farolas",
+      "sun_intensity_lux": 800,
+      "sun_color_k": 3200,
+      "fog_density": 0.012,
+      "sky": "night",
+      "flashlight_recommended": true
+    }
+  ],
+  "arsenal_20": [
+    "beretta_92fs",
+    "sig_9mm",
+    "star_30m",
+    "revolver_38",
+    "s&w_357",
+    "mp5",
+    "mgp_smg",
+    "iwi_arad5",
+    "akm65",
+    "m16a2",
+    "hk_g3",
+    "m60",
+    "rpd",
+    "shotgun_12ga",
+    "grenade_launcher_40mm",
+    "paintball_launcher",
+    "sniper",
+    "molotov",
+    "crowbar",
+    "knife",
+    "gravity_gun"
+  ]
+}

@@ -1,0 +1,27 @@
+Key,SourceString,es-PE
+map.cs_callao.name,Callao,Callao
+map.cs_callao.loading,"Cargando Callao… ¡oe, alista tu fierro, chalaco!","Cargando Callao… ¡oe, alista tu fierro, chalaco!"
+map.cs_callao.zone.costanera,Vía Costanera,Vía Costanera
+map.cs_callao.zone.papa,Estatua del Papa León XIV,Estatua del Papa León XIV
+map.cs_callao.zone.gaelito,Parque Niño Gaelito,Parque Niño Gaelito
+map.cs_callao.zone.lapunta,La Punta,La Punta
+map.cs_callao.zone.plazagrau,Plaza Grau,Plaza Grau
+map.cs_callao.zone.chucuito,Chucuito,Chucuito
+map.cs_callao.zone.realfelipe,Fortaleza del Real Felipe,Fortaleza del Real Felipe
+map.cs_callao.zone.monumental,Callao Monumental,Callao Monumental
+map.cs_callao.zone.mercado,Mercado Central del Callao,Mercado Central del Callao
+map.cs_callao.zone.saenzpena,Avenida Sáenz Peña,Avenida Sáenz Peña
+map.cs_callao.zone.aeropuerto,Antiguo Aeropuerto Jorge Chávez,Antiguo Aeropuerto Jorge Chávez
+map.cs_callao.zone.faucett,Avenida Elmer Faucett,Avenida Elmer Faucett
+map.cs_callao.zone.torre,Torre de control,Torre de control
+map.cs_callao.callout.costanera,"¡Pelea en la Costanera, causa!","¡Pelea en la Costanera, causa!"
+map.cs_callao.callout.papa,¡Están junto al Papa!,¡Están junto al Papa!
+map.cs_callao.callout.lapunta,"¡En La Punta, oe!","¡En La Punta, oe!"
+map.cs_callao.callout.realfelipe,¡Francotirador en el Real Felipe!,¡Francotirador en el Real Felipe!
+map.cs_callao.callout.mercado,"¡En el Mercado, cuidado!","¡En el Mercado, cuidado!"
+map.cs_callao.callout.aeropuerto,¡En el aeropuerto viejo!,¡En el aeropuerto viejo!
+map.cs_callao.callout.faucett,¡Por Faucett vienen!,¡Por Faucett vienen!
+map.cs_callao.callout.torre,"¡En la torre, arriba!","¡En la torre, arriba!"
+map.cs_callao.vendor.ceviche,"¡Ceviche fresquito, chalaco!","¡Ceviche fresquito, chalaco!"
+map.cs_callao.vendor.anticuchos,¡Anticuchos de la Costanera!,¡Anticuchos de la Costanera!
+map.cs_callao.loading.tip,Tip: la estatua del Papa se ve desde toda la Costanera.,Tip: la estatua del Papa se ve desde toda la Costanera.
