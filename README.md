@@ -135,3 +135,38 @@ team mode, real voice recordings, Tottus interior.
 - **Host crossplay:** CREAR SERVIDOR LAN en cualquier plataforma; los demas
   UNIRSE con tu IP local (misma Wi-Fi) o IP publica con UDP 27015 abierto en
   el router/firewall del host. Sin cuenta en ninguna plataforma.
+
+## v0.7 - mapa cs_sanmiguel rehecho desde geografia real (2026-12-18)
+![Plano cenital cs_sanmiguel](cs_sanmiguel-plano.png)
+
+- **Anclas reales (geocodificadas, escala comprimida ~1 unidad = 12 m, norte arriba):**
+  origen Av. Brigida Silva de Ochoa x Av. La Marina; **Tottus+Sodimac UN solo edificio**
+  en Open Plaza La Marina, Av. La Marina 2355, al suroeste de esa esquina (antes estaba
+  mal puesto al este de Brigida); **Plaza San Miguel** Av. La Marina 2000 al noreste,
+  entre La Marina/Universitaria/Riva Aguero, **Wong** lado Universitaria (este) y
+  **Cineplanet** en Jr. Mantaro 356 (noroeste); **Ca. Alberto Arca Parro** y
+  **Ca. Manuel Estacio** paralelas al sur en Urb. Pando/Miramar, con Riva Aguero,
+  Av. Lima, Prol. Cuzco y Av. La Paz cruzando; **Libreria San Miguel** (Agente BBVA)
+  en Jr. Francisco Bolognesi 887, bien al este, cruzando Prol. Ayacucho;
+  **Comisaria PNP** Av. Costanera 400; malecon, acantilado con bajadas a la arena de
+  la **Costa Verde**, Arena 1 abajo al suroeste, Pacifico al sur y limite con
+  **Magdalena del Mar** al este. Letreros de calles en espanol peruano.
+- **Honesto, lo que aun no es exacto:** distancias comprimidas (el barrio real es
+  ~1.2 x 1.4 km), manzanas/casas genericas de Pando (no casa por casa), interiores
+  de Tottus/Plaza/Wong/Cineplanet no modelados, curvas reales de La Marina/Costanera
+  simplificadas a rectas, y la libreria/comisaria son volumenes con letrero, no
+  replica de fachada. La foto de concepto IA NO se uso como referencia.
+
+## v0.6 - tagging, botin exacto, servidor publico con bots (2026-12-18)
+- **Te disparan = te frenan (CS tagging):** recibir un tiro baja tu velocidad
+  un momento; la **escopeta 12 GA frena mas que todo** (35% de velocidad por
+  1.2s), luego sniper/HE, rifles/SMG, pistolas. Aplica a ti y a los bots.
+- **Botin NPC exacto:** al matar un vendedor de comida, **gravity gun 5%** y
+  **chaleco (armor) 15%** (pesos suman 100 = porcentaje exacto).
+- **Servidor publico/privado con nombre de sala** en el menu. Host publico
+  con **bots de relleno**: si entra un jugador, un bot sale; si se va, un
+  bot vuelve a entrar. Total siempre **32 jugadores incluyendo bots**.
+  Si el host elige **Sin bots**, nunca hay bots de relleno.
+- Respawn jugador **10s** en cualquier parte del mapa; NPC vendedor **60s**
+  en el mismo puesto.
+- **Windows + Mac + Linux** en cada release, crossplay UDP 27015.

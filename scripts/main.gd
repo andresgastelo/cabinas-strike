@@ -82,11 +82,11 @@ const SLOT_OF := {"mp5":0,"mgp":0,"arad":0,"akm":0,"m16":0,"g3":0,"m60":0,"rpd":
 	"beretta":1,"sig":1,"star":1,"revolver38":1,"sw357":1,"knife":2,"crowbar":2,"he":3,"flash":3,"molotov":3,"gravity":4}
 const SLOT_NAMES := ["Primaria","Secundaria","Cuchillo/Pata","Granada","Especial"]
 # Random ground guns: weighted pool (common PNP guns often, power weapons rare)
-# v0.4: gravity gun is RARE/OP - NOT in random pool. One rooftop spawn (90s) + 1% NPC loot.
+# v0.6: gravity gun RARE/OP - NOT in random pool. One rooftop spawn (90s) + 5% NPC loot.
 const RANDOM_POOL := ["beretta","sig","star","revolver38","mp5","mgp","mp5","mgp","arad","akm","m16","shotgun","shotgun",
 	"sw357","g3","paintball","he","flash","molotov","he","flash","molotov","sniper","m60","rpd","gl40"]
-# NPC street-food loot: armor chance much higher than map (rare), gravity 1%
-const NPC_LOOT := [["health",30],["armor",15],["he",7],["flash",7],["molotov",6],["mp5",6],["akm",5],["shotgun",5],["beretta",5],["sw357",4],["sniper",3],["mgp",3],["arad",3],["gravity",1]]
+# NPC street-food loot weights sum to 100 = exact %: armor 15%, gravity 5% (Percy 2026-12-18)
+const NPC_LOOT := [["health",26],["armor",15],["he",7],["flash",7],["molotov",6],["mp5",6],["akm",5],["shotgun",5],["beretta",5],["sw357",4],["sniper",3],["mgp",3],["arad",3],["gravity",5]]
 const MUSIC_OPTIONS := [
 	{"name":"Cumbia","file":"music_cumbia"},{"name":"Salsa","file":"music_salsa"},
 	{"name":"Reggaeton","file":"music_reggaeton"},{"name":"Peru Rock","file":"music_peru_rock"},
@@ -127,6 +127,12 @@ var map_idx := 0
 var step_dist := 0.0
 var step_alt := false
 var blind_t := 0.0
+var hit_slow_t := 0.0
+var hit_slow_factor := 1.0 # CS tagging: getting shot slows movement, shotgun most
+var server_public := true
+var room_name := "Cabina de MasterBruce"
+var bots_enabled := true # false = host selected "sin bots": never fill/refill
+var next_bot_i := 0
 var ammo := {}
 var cur := 1
 var fire_cd := 0.0
@@ -176,6 +182,9 @@ var qual_opt: OptionButton
 var music_opt: OptionButton
 var map_opt: OptionButton
 var melee_opt: OptionButton
+var server_opt: OptionButton
+var bots_mode_opt: OptionButton
+var room_edit: LineEdit
 var flash_rect: ColorRect
 var feed_lines: Array = []
 
@@ -234,6 +243,18 @@ func _ready() -> void:
 		apply_damage(npc0["body"], 999.0, player_name)
 		assert(not npc0["alive"] and pickups.size() > before_pickups + 1)
 		print("AUTOTEST v0.4 OK npcs=", npcs.size(), " roofs=", roof_spots.size(), " armor_fixed=", armor_fixed, " gravity_fixed=", gravity_fixed, " username=", player_name)
+		# v0.6: exact NPC loot %, hit-slow (shotgun most), bot fill/leave, 32 total
+		var loot_total := 0; var loot_map := {}
+		for e in NPC_LOOT: loot_total += int(e[1]); loot_map[e[0]] = int(e[1])
+		assert(loot_total == 100 and loot_map["gravity"] == 5 and loot_map["armor"] == 15)
+		assert(_hit_slow_for("shotgun").x < _hit_slow_for("akm").x and _hit_slow_for("akm").x < _hit_slow_for("beretta").x)
+		assert(bots.size() == 31) # 32 players total incl. host
+		_rebalance_bots(2); assert(bots.size() == 30) # human joins -> bot leaves
+		_rebalance_bots(1); assert(bots.size() == 31) # human leaves -> bot rejoins
+		bots_enabled = false; _rebalance_bots(1); assert(bots.size() == 0) # sin bots
+		assert(spawns.size() >= 12 and waypoints.size() >= 20 and roof_spots.size() >= 8)
+		print("AUTOTEST v0.7 map OK spawns=", spawns.size(), " waypoints=", waypoints.size())
+		print("AUTOTEST v0.6 OK loot gravity=5% armor=15% shotgun_slow=", _hit_slow_for("shotgun"), " bot_fill OK")
 		get_tree().create_timer(3.0).timeout.connect(func(): print("AUTOTEST done frames OK"); get_tree().quit())
 
 func mat(color: Color) -> StandardMaterial3D:
@@ -327,7 +348,7 @@ func _build_environment() -> void:
 	env.fog_light_color = Color(0.66, 0.70, 0.74)
 	env.set("fog_density", 0.012)
 	env.set("fog_depth_begin", 35.0)
-	env.set("fog_depth_end", 130.0)
+	env.set("fog_depth_end", 220.0)
 	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	we.environment = env
 	add_child(we)
@@ -450,232 +471,237 @@ func _food_cart(pos: Vector3, title: String, color: Color, rot_y := 0.0) -> void
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED; l.position = Vector3(0,3.55,0); holder.add_child(l)
 
 
+func _road(a: Vector2, b: Vector2, width: float, material: Material) -> void:
+	# flat rotated road strip between two map points (x,z), no collision
+	var mid := (a + b) * 0.5
+	var length := a.distance_to(b)
+	var mi := MeshInstance3D.new()
+	var bm := BoxMesh.new(); bm.size = Vector3(width, 0.06, length); mi.mesh = bm
+	mi.material_override = material
+	mi.position = Vector3(mid.x, 0.03, mid.y)
+	mi.rotation.y = atan2(b.x - a.x, b.y - a.y)
+	add_child(mi)
+
+func _street_sign(text: String, pos: Vector3, rot_y := 0.0) -> void:
+	box(pos + Vector3(0,1.5,0), Vector3(0.12,3.0,0.12), mat(Color(0.35,0.37,0.40)), false)
+	sign3d(text, pos + Vector3(0,3.3,0), Color(0.15,0.45,0.25), 44, rot_y)
+
+func _houses(x0: float, x1: float, z0: float, z1: float, seed_off: int) -> void:
+	# Pando/Miramar residential blocks: 3-floor houses, garages, awnings, barred windows
+	var cols := ["brick_pink","brick_blue","stucco","brick_pink","stucco","brick_blue"]
+	var hi := seed_off
+	var hx := x0
+	while hx <= x1:
+		var hz := z0
+		while hz <= z1:
+			if (hi * 7) % 5 != 0: # gaps = parques/pasajes, not solid walls
+				var h := 7.0 + float((hi * 7) % 3) * 1.4
+				box(Vector3(hx,h/2,hz), Vector3(7.6,h,7.2), tex_mat(cols[hi % 6], 4.0))
+				box(Vector3(hx,h+0.3,hz), Vector3(8.3,0.6,7.9), tex_mat("roof", 4.0))
+				box(Vector3(hx-1.8,1.5,hz+3.68), Vector3(3.2,3.0,0.16), mat(Color(0.32,0.17,0.12)), false)
+				box(Vector3(hx,h*0.52,hz+4.0), Vector3(7.8,0.22,1.0), mat(Color(0.72,0.48,0.34)), false)
+				for wy in [0.62,0.85]:
+					box(Vector3(hx-1.9,h*wy,hz+3.68), Vector3(2.1,1.5,0.14), mat(Color(0.13,0.17,0.21)), false)
+					box(Vector3(hx+1.9,h*wy,hz+3.68), Vector3(2.1,1.5,0.14), mat(Color(0.13,0.17,0.21)), false)
+			hi += 1; hz += 10.5
+		hx += 10.0
+
 func _build_map() -> void:
-	# cs_sanmiguel REDO accurate to Street View 2355 Av. Brigida Silva de Ochoa, San Miguel, Lima.
-	# Layout: Brigida Silva N-S (x=16). EAST: ONE building Tottus+Sodimac. WEST: grass median,
-	# Hostal/chifa. NW: Urb. Pando pink/blue houses + cancha. SW: Comisaria. S: Costanera/malecon/ocean.
-	box(Vector3(0,-0.5,0), Vector3(130,1,115), tex_mat("concrete", 30.0))
-	box(Vector3(16,0.02,0), Vector3(13,0.06,100), tex_mat("asphalt", 18.0), false)      # Av. Brigida Silva de Ochoa
-	box(Vector3(0,0.02,-12), Vector3(120,0.06,10), tex_mat("asphalt", 20.0), false)     # Av. La Paz / Riva Aguero cross
-	box(Vector3(0,0.02,38), Vector3(130,0.06,11), tex_mat("asphalt", 22.0), false)      # Av. Costanera
-	box(Vector3(-24,0.02,8), Vector3(9,0.06,70), tex_mat("asphalt", 14.0), false)       # Pando street
-	box(Vector3(16,0.10,0), Vector3(2.2,0.22,96), tex_mat("grass", 20.0), false)        # avenue median
-	# sidewalks + yellow curbs along Brigida (photo: tiled sidewalk, yellow-painted curb)
-	box(Vector3(23.2,0.09,0), Vector3(2.6,0.18,96), tex_mat("concrete", 16.0), false)
-	box(Vector3(21.9,0.12,0), Vector3(0.35,0.24,96), mat(Color(0.92,0.72,0.18)), false)
-	box(Vector3(8.8,0.09,0), Vector3(2.6,0.18,96), tex_mat("concrete", 16.0), false)
-	box(Vector3(10.1,0.12,0), Vector3(0.35,0.24,96), mat(Color(0.92,0.72,0.18)), false)
-	box(Vector3(0,0.05,46), Vector3(130,0.1,5), tex_mat("grass", 24.0), false)          # malecon grass
-	box(Vector3(0,-0.4,58), Vector3(150,0.4,18), tex_mat("ocean", 20.0), false)         # Pacific
-	box(Vector3(0,0.04,51), Vector3(130,0.08,5), tex_mat("sand", 20.0), false)
+	# cs_sanmiguel v0.7 REBUILD from real geography (geocoded 2026-12-18, compressed ~1u=12m,
+	# north = -Z, east = +X). Origin = Av. Brigida Silva de Ochoa x Av. La Marina.
+	# Real anchors: Tottus/Sodimac Av. La Marina 2355 SW of that corner; Plaza San Miguel
+	# Av. La Marina 2000 NE (between La Marina/Universitaria/Riva Aguero), Cineplanet on
+	# Jr. Mantaro NW side, Wong east/Universitaria side; Arca Parro 271 + Manuel Estacio 175
+	# south in Urb. Pando/Miramar; Libreria San Miguel Jr. Francisco Bolognesi 887 far east;
+	# Comisaria PNP Av. Costanera 400; Arena 1 Costa Verde below the cliff, SW.
+	box(Vector3(32,-0.5,42), Vector3(165,1,150), tex_mat("concrete", 34.0)) # city ground, z -33..117
+	# --- street grid (real relative positions/intersections) ---
+	_road(Vector2(-42,-16), Vector2(78,14), 11, tex_mat("asphalt",20.0))      # Av. La Marina (diagonal NW-SE)
+	_road(Vector2(0,-6), Vector2(-9,102), 10, tex_mat("asphalt",18.0))        # Av. Brigida Silva de Ochoa (N-S, leve SW)
+	_road(Vector2(9,30), Vector2(7,100), 7, tex_mat("asphalt",14.0))          # Ca. Manuel Estacio
+	_road(Vector2(-12,32), Vector2(-14,92), 7, tex_mat("asphalt",14.0))       # Ca. Alberto Arca Parro
+	_road(Vector2(-30,28), Vector2(62,34), 8, tex_mat("asphalt",16.0))        # Av. Jose de la Riva Aguero
+	_road(Vector2(-28,50), Vector2(100,54), 7, tex_mat("asphalt",16.0))       # Av. Lima / Prol. Lima
+	_road(Vector2(-26,70), Vector2(58,72), 6, tex_mat("asphalt",14.0))        # Prol. Cuzco
+	_road(Vector2(-30,90), Vector2(70,96), 9, tex_mat("asphalt",18.0))        # Av. La Paz
+	_road(Vector2(-44,106), Vector2(108,106), 10, tex_mat("asphalt",22.0))    # Av. Costanera (malecon)
+	_road(Vector2(56,-30), Vector2(50,104), 11, tex_mat("asphalt",20.0))      # Av. Universitaria (east of Plaza)
+	_road(Vector2(87,26), Vector2(87,92), 7, tex_mat("asphalt",14.0))         # Jr. Francisco Bolognesi
+	_road(Vector2(58,66), Vector2(104,66), 6, tex_mat("asphalt",12.0))        # Prol. Ayacucho (cruza Bolognesi)
+	_road(Vector2(24,-24), Vector2(58,-18), 6, tex_mat("asphalt",12.0))       # Jr. Mantaro (Cineplanet)
+	_road(Vector2(-24,34), Vector2(-26,100), 6, tex_mat("asphalt",12.0))      # Ca. Diego Quispe Tito / Pando oeste
+	_road(Vector2(20,34), Vector2(18,98), 6, tex_mat("asphalt",12.0))         # pasaje Pando este
+	_road(Vector2(70,30), Vector2(70,96), 6, tex_mat("asphalt",12.0))         # San Miguelito
+	# median + yellow curbs on Brigida Silva
+	_road(Vector2(-1,2), Vector2(-8,98), 1.8, tex_mat("grass",16.0))
+	_street_sign("Av. Brigida Silva de Ochoa", Vector3(4,0,4), 90)
+	_street_sign("Av. La Marina", Vector3(-6,0,-8))
+	_street_sign("Ca. Manuel Estacio", Vector3(12,0,36), 90)
+	_street_sign("Ca. Alberto Arca Parro", Vector3(-8,0,38), 90)
+	_street_sign("Av. Jose de la Riva Aguero", Vector3(14,0,27))
+	_street_sign("Av. Universitaria", Vector3(60,0,20), 90)
+	_street_sign("Jr. Francisco Bolognesi", Vector3(91,0,60), 90)
+	_street_sign("Av. Costanera", Vector3(-18,0,101))
+	_street_sign("Av. La Paz", Vector3(24,0,88))
+	sign3d("URB. PANDO", Vector3(-2,7,44), Color(1,0.92,0.6), 80)
+	sign3d("SAN MIGUEL - LIMA", Vector3(30,9,-28), Color(1,1,1), 72)
+
+	# === OPEN PLAZA LA MARINA: TOTTUS + SODIMAC = ONE BUILDING (SW of La Marina x Brigida) ===
+	box(Vector3(-16,5.5,15), Vector3(25,11,27), tex_mat("metal_gray", 12.0))   # ONE building
 	for i in range(-6,7):
-		box(Vector3(12.5,0.07,i*8), Vector3(0.25,0.02,3), mat(Color(0.92,0.90,0.80)), false)
-		box(Vector3(19.5,0.07,i*8), Vector3(0.25,0.02,3), mat(Color(0.92,0.90,0.80)), false)
-		box(Vector3(i*9,0.07,38), Vector3(3,0.02,0.25), mat(Color(0.92,0.90,0.80)), false)
-	sign3d("Av. Brigida Silva de Ochoa 2355", Vector3(16,5.4,-20), Color(1,1,1), 56)
-	sign3d("Av. Costanera", Vector3(-18,4.6,43), Color(1,1,1), 72)
-	sign3d("URB. PANDO", Vector3(-24,6.5,-30), Color(1,0.92,0.6), 96)
-	sign3d("Arena 1 - Costa Verde", Vector3(30,5,49), Color(0.7,0.95,1), 64)
+		box(Vector3(-3.4,4.6,15+i*2.0), Vector3(0.14,7.4,0.28), mat(Color(0.52,0.55,0.58)), false) # corrugated ribs, east facade
+	box(Vector3(-16,11.35,15), Vector3(28,0.7,30), mat(Color(0.30,0.31,0.33))) # flat overhang roof
+	box(Vector3(-3.3,9.6,15), Vector3(0.35,2.0,26), mat(Color(0.42,0.52,0.56)), false) # upper glass band
+	box(Vector3(-3.4,2.4,8), Vector3(0.3,4.8,10), mat(Color(0.14,0.20,0.22)), false)    # Tottus entrance (north)
+	box(Vector3(-3.4,2.4,22), Vector3(0.3,4.8,10), mat(Color(0.14,0.20,0.22)), false)   # Sodimac entrance (south)
+	box(Vector3(-2.4,5.1,8), Vector3(2.2,0.25,11), mat(Color(0.25,0.65,0.32)), false)
+	box(Vector3(-2.4,5.1,22), Vector3(2.2,0.25,11), mat(Color(0.85,0.30,0.22)), false)
+	sign3d("TOTTUS", Vector3(-3.0,7.6,8), Color(0.30,0.85,0.38), 170, 90)
+	sign3d("SODIMAC", Vector3(-3.0,7.9,22), Color(0.92,0.34,0.26), 160, 90)
+	sign3d("HOMECENTER", Vector3(-3.0,6.2,22), Color(0.22,0.48,0.95), 100, 90)
+	sign3d("OPEN PLAZA LA MARINA - Av. La Marina 2355", Vector3(-16,13,1), Color(1,1,1), 52)
+	for i in range(-6,7): # black iron fence + hedge + parking east side
+		if i in [-1,0,1]: continue
+		box(Vector3(-1.2,1.35,15+i*2.0), Vector3(0.10,2.7,0.10), mat(Color(0.07,0.07,0.08)), false)
+	box(Vector3(-0.4,0.55,15), Vector3(0.9,1.1,25), mat(Color(0.20,0.42,0.20)), false)
+	car(Vector3(1.5,0,6), Color(0.78,0.72,0.62), 4); car(Vector3(1.5,0,15), Color(0.88,0.88,0.90), -2); car(Vector3(1.5,0,24), Color(0.32,0.36,0.42), 2)
+	# hostal/chifa/bodega across Brigida (east side, Street View)
+	box(Vector3(8,4.5,14), Vector3(9,9,11), tex_mat("stucco", 6.0))
+	box(Vector3(8,9.3,14), Vector3(10,0.6,12), tex_mat("roof", 6.0))
+	sign3d("HOSTAL DORADO VIP", Vector3(3.4,7.5,14), Color(0.95,0.75,0.25), 52, -90)
+	sign3d("CHIFA", Vector3(3.4,4.2,10), Color(0.92,0.30,0.22), 72, -90)
+	sign3d("BODEGA - MENU", Vector3(3.4,3.0,18), Color(1,1,1), 48, -90)
+	car(Vector3(4.5,0,26), Color(0.94,0.94,0.94), 0)
 
-	# === TOTTUS + SODIMAC HOMECENTER = ONE BUILDING (east side, photo-accurate) ===
-	# Single long gray corrugated-metal box, flat overhanging roof, upper glass band, pillars.
-	box(Vector3(42,5.5,-2), Vector3(26,11,46), tex_mat("metal_gray", 12.0))            # ONE building
-	for i in range(-10,11): # corrugated ribs on west facade
-		box(Vector3(28.92,4.6,-2+i*2.2), Vector3(0.14,7.4,0.28), mat(Color(0.52,0.55,0.58)), false)
-	box(Vector3(40.5,11.35,-2), Vector3(30,0.7,48), mat(Color(0.30,0.31,0.33)))         # flat overhang roof
-	box(Vector3(29.1,9.6,-2), Vector3(0.35,2.0,45), mat(Color(0.42,0.52,0.56)), false)  # upper glass band
-	for i in range(-5,6): # roof pillars in front of glass
-		box(Vector3(27.9,9.4,-2+i*4.4), Vector3(0.45,3.2,0.45), mat(Color(0.62,0.60,0.56)), false)
-	# entrances: Tottus north, Sodimac south, glass doors + canopies
-	box(Vector3(28.85,2.4,-14), Vector3(0.3,4.8,13), mat(Color(0.14,0.20,0.22)), false)
-	box(Vector3(28.85,2.4,9), Vector3(0.3,4.8,13), mat(Color(0.14,0.20,0.22)), false)
-	box(Vector3(27.9,5.1,-14), Vector3(2.2,0.25,14), mat(Color(0.25,0.65,0.32)), false)
-	box(Vector3(27.9,5.1,9), Vector3(2.2,0.25,14), mat(Color(0.85,0.30,0.22)), false)
-	# signage on same facade: TOTTUS green (north) | SODIMAC red + HOMECENTER blue (south)
-	sign3d("TOTTUS", Vector3(28.55,7.6,-14), Color(0.30,0.85,0.38), 190, -90)
-	sign3d("SODIMAC", Vector3(28.55,7.9,9), Color(0.92,0.34,0.26), 180, -90)
-	sign3d("HOMECENTER", Vector3(28.55,6.2,9), Color(0.22,0.48,0.95), 115, -90)
-	# Sodimac house icon (blue/orange roof blocks)
-	box(Vector3(28.6,8.15,1.2), Vector3(0.25,1.1,1.6), mat(Color(0.20,0.45,0.90)), false)
-	box(Vector3(28.6,7.35,1.2), Vector3(0.25,0.7,0.75), mat(Color(0.95,0.55,0.18)), false)
-	box(Vector3(28.6,7.35,2.05), Vector3(0.25,0.7,0.75), mat(Color(0.92,0.90,0.86)), false)
-	# black iron fence + low white wall + gate gap, hedge, parking (Street View)
-	for i in range(-11,12):
-		if i in [-1,0,1]: continue # pedestrian gate
-		box(Vector3(25.5,1.35,i*2.1), Vector3(0.10,2.7,0.10), mat(Color(0.07,0.07,0.08)), false)
-	box(Vector3(25.5,2.65,-13), Vector3(0.08,0.12,24), mat(Color(0.07,0.07,0.08)))
-	box(Vector3(25.5,2.65,13), Vector3(0.08,0.12,24), mat(Color(0.07,0.07,0.08)))
-	box(Vector3(25.5,0.28,-13), Vector3(0.35,0.56,24), mat(Color(0.88,0.85,0.78)))
-	box(Vector3(25.5,0.28,13), Vector3(0.35,0.56,24), mat(Color(0.88,0.85,0.78)))
-	box(Vector3(26.4,0.55,0), Vector3(0.9,1.1,42), mat(Color(0.20,0.42,0.20)), false)    # hedge
-	car(Vector3(23.4,0,-17), Color(0.78,0.72,0.62), 4)                                  # beige sedan (photo)
-	car(Vector3(23.4,0,-4), Color(0.88,0.88,0.90), -2)
-	car(Vector3(23.4,0,14), Color(0.32,0.36,0.42), 2)
-	box(Vector3(24.2,0.55,20), Vector3(0.45,0.7,1.9), mat(Color(0.10,0.10,0.12)))       # moto (photo)
-	box(Vector3(24.2,1.05,20.8), Vector3(0.6,0.55,0.6), mat(Color(0.14,0.14,0.16)), false)
-	for i in 6: crate(Vector3(27 + (i%3)*1.6, 0.6, 24 + (i/3)*1.8), 1.1)
-	crate(Vector3(16,0.6,-4), 1.2); crate(Vector3(14,0.6,10), 1.0); crate(Vector3(-8,0.6,30), 1.2)
-	crate(Vector3(-30,0.6,-2), 1.0); crate(Vector3(2,0.6,-26), 1.1)
-
-	# === WEST SIDE: grass park median + HOSTAL / chifa (photo across Brigida) ===
-	box(Vector3(4,0.14,16), Vector3(9,0.28,20), tex_mat("grass", 8.0), false)           # grass berm
-	box(Vector3(4,0.30,26.2), Vector3(9,0.35,0.5), mat(Color(0.85,0.68,0.35)), false)   # yellow curb edge
-	for tp in [Vector3(2,0,10),Vector3(6,0,15),Vector3(3,0,21),Vector3(7,0,24)]: tree(tp)
-	box(Vector3(5,0.65,17), Vector3(0.45,1.3,0.45), mat(Color(0.12,0.12,0.14)))         # bollard lamp
-	box(Vector3(-3,4.5,16), Vector3(13,9,13), tex_mat("stucco", 6.0))                   # hostal white block
-	box(Vector3(-3,9.3,16), Vector3(14,0.6,14), tex_mat("roof", 6.0))
-	box(Vector3(3.6,6.8,16), Vector3(0.4,4.6,7), mat(Color(0.55,0.65,0.68)), false)     # glass front
-	sign3d("HOSTAL", Vector3(3.9,10.3,16), Color(0.90,0.25,0.20), 130, 90)
-	sign3d("HOSTAL DORADO VIP", Vector3(3.9,3.6,19), Color(0.95,0.75,0.25), 48, 90)
-	sign3d("CHIFA", Vector3(3.9,3.4,12), Color(0.92,0.30,0.22), 72, 90)
-	box(Vector3(-4,3.2,28.5), Vector3(14,6.4,9), tex_mat("brick_pink", 5.0))            # pink building south
-	sign3d("BODEGA - MENU", Vector3(3.2,4.8,28.5), Color(1,1,1), 60, 90)
-	car(Vector3(7.2,0,9), Color(0.36,0.42,0.48), 0)                                     # gray van (photo)
-	car(Vector3(7.2,0,17), Color(0.94,0.94,0.94), 0)                                    # white hatch
-	car(Vector3(7.2,0,25), Color(0.70,0.72,0.75), 0)                                    # silver SUV
-
-	# === URB. PANDO houses NW: pink/blue 3-floor, brown garages, tile awnings, barred windows ===
-	var house_cols := ["brick_pink","brick_blue","stucco","brick_pink","brick_blue","stucco"]
-	var hi := 0
-	for hx in [-44,-34,-14,-4,6]:
-		for hz in [-38,-27]:
-			if hx == 6 and hz == -27: continue
-			var h := 7.5 + float((hi * 7) % 3)
-			box(Vector3(hx,h/2,hz), Vector3(8.5,h,8), tex_mat(house_cols[hi % 6], 4.0))
-			box(Vector3(hx,h+0.3,hz), Vector3(9.2,0.6,8.7), tex_mat("roof", 4.0))
-			box(Vector3(hx-1.9,1.5,hz+4.08), Vector3(3.4,3.0,0.16), mat(Color(0.32,0.17,0.12)), false) # brown garage
-			box(Vector3(hx+2.0,1.5,hz+4.08), Vector3(2.6,3.0,0.16), mat(Color(0.28,0.15,0.11)), false)
-			box(Vector3(hx,h*0.52,hz+4.45), Vector3(8.7,0.22,1.1), mat(Color(0.72,0.48,0.34)), false)  # tile awning
-			for wy in [0.62,0.85]:
-				box(Vector3(hx-2.0,h*wy,hz+4.08), Vector3(2.2,1.5,0.14), mat(Color(0.13,0.17,0.21)), false)
-				box(Vector3(hx+2.0,h*wy,hz+4.08), Vector3(2.2,1.5,0.14), mat(Color(0.13,0.17,0.21)), false)
-			hi += 1
-	box(Vector3(-50,11,-44), Vector3(13,22,13), tex_mat("stucco", 10.0))                 # tall beige tower behind Pando
-	for i in range(6): box(Vector3(-43.4,3+i*3.4,-44), Vector3(0.2,1.6,8), mat(Color(0.35,0.42,0.48)), false)
-	box(Vector3(-24,0.06,-32), Vector3(14,0.1,12), tex_mat("grass", 6.0), false)        # parque
-	box(Vector3(-24,0.12,-32), Vector3(11,0.06,8), mat(Color(0.22,0.55,0.30)), false)   # cancha
-	box(Vector3(-29.2,1.1,-32), Vector3(0.15,2.2,3.6), mat(Color(0.95,0.95,0.95)), false)
-	box(Vector3(-18.8,1.1,-32), Vector3(0.15,2.2,3.6), mat(Color(0.95,0.95,0.95)), false)
-	sign3d("CANCHA PANDO", Vector3(-24,4.2,-38.5), Color(1,1,1), 64)
-	car(Vector3(-19.5,0,-20), Color(0.94,0.94,0.94), 0)                                 # white van Pando street
-
-	# === COMISARIA DE SAN MIGUEL (SW, by Costanera) ===
-	box(Vector3(-42,4,20), Vector3(18,8,15), tex_mat("stucco", 6.0))
-	box(Vector3(-42,8.3,20), Vector3(19,0.6,16), mat(Color(0.16,0.34,0.22)))
-	box(Vector3(-32.8,2.2,20), Vector3(0.4,4.4,5), mat(Color(0.12,0.16,0.18)), false)
-	box(Vector3(-32.8,5.6,20), Vector3(0.3,1.6,13), mat(Color(0.16,0.42,0.26)), false)  # PNP green band
-	sign3d("COMISARIA DE SAN MIGUEL - PNP", Vector3(-32.5,7.0,20), Color(0.35,0.95,0.45), 72, 90)
-	box(Vector3(-30,3.2,12), Vector3(0.18,6.4,0.18), mat(Color(0.85,0.85,0.85)), false)
-	box(Vector3(-29.2,5.9,12), Vector3(1.7,1.0,0.06), mat(Color(0.85,0.12,0.16)), false)
-	box(Vector3(-29.2,5.9,12.02), Vector3(0.55,1.0,0.06), mat(Color(0.96,0.96,0.96)), false)
-	car(Vector3(-28,0,24), Color(0.16,0.34,0.22), 90)
-	car(Vector3(-28,0,17), Color(0.92,0.92,0.92), 90)
-	sign3d("PNP", Vector3(-27.8,2.2,24), Color(1,1,1), 64, 90)
-
-	# === Mercado, combi, mototaxis, Wong/Cineplanet landmark NE ===
-	for i in 5:
-		var sx := -12.0 + i * 5.5
-		box(Vector3(sx,1.1,-5.5), Vector3(3.4,2.2,2.2), tex_mat("wood", 2.0))
-		box(Vector3(sx,2.55,-5.5), Vector3(3.9,0.18,2.8), mat([Color(0.85,0.25,0.2),Color(0.2,0.5,0.85),Color(0.95,0.75,0.2),Color(0.3,0.7,0.35),Color(0.9,0.5,0.15)][i]), false)
-	sign3d("MERCADO", Vector3(-1,4.0,-5.5), Color(1,0.9,0.5), 80)
-	box(Vector3(16,1.7,-14), Vector3(2.6,3.0,9), mat(Color(0.92,0.88,0.80)))            # combi mid-avenue
-	box(Vector3(16,2.35,-14), Vector3(2.65,0.9,8.6), mat(Color(0.16,0.30,0.45)), false)
-	box(Vector3(16,0.75,-14), Vector3(2.65,0.7,8.6), mat(Color(0.85,0.30,0.18)), false)
-	sign3d("COMBI - TODO SAN MIGUEL S/1.50", Vector3(14.6,3.6,-14), Color(1,1,1), 40, -90)
+	# === PLAZA SAN MIGUEL (NE, Av. La Marina 2000, La Marina x Universitaria) ===
+	box(Vector3(38,6,-8), Vector3(34,12,24), tex_mat("stucco", 10.0))
+	box(Vector3(38,12.4,-8), Vector3(36,0.8,26), tex_mat("roof", 10.0))
+	box(Vector3(21.2,3,-8), Vector3(0.4,6,16), mat(Color(0.30,0.42,0.50)), false) # glass front to La Marina/Brigida side
+	sign3d("PLAZA SAN MIGUEL", Vector3(20.8,10,-8), Color(0.95,0.55,0.15), 110, -90)
+	sign3d("WONG", Vector3(55.4,9,-4), Color(0.85,0.15,0.18), 130, 90)          # Wong east, Universitaria side
+	sign3d("Cineplanet", Vector3(32,9,-20.4), Color(0.65,0.4,0.95), 96, 180)    # Cineplanet Jr. Mantaro, NW
+	sign3d("Jr. Mantaro 356", Vector3(32,6.5,-20.4), Color(1,1,1), 44, 180)
+	for i in 4: car(Vector3(26+i*7,0,7), [Color(0.8,0.3,0.25),Color(0.9,0.9,0.9),Color(0.3,0.4,0.6),Color(0.6,0.6,0.62)][i], 90)
+	# combi on La Marina + mototaxis
+	box(Vector3(12,1.7,2), Vector3(9,3.0,2.6), mat(Color(0.92,0.88,0.80)))
+	box(Vector3(12,2.35,2), Vector3(8.6,0.9,2.65), mat(Color(0.16,0.30,0.45)), false)
+	sign3d("COMBI - TODO SAN MIGUEL S/1.50", Vector3(12,3.8,0.6), Color(1,1,1), 40, 180)
 	for i in 3:
-		var mp := Vector3(-20 + i*7, 0, 2 + (i%2)*4)
+		var mp := Vector3(-4 + i*6, 0, 34 + (i%2)*4)
 		box(mp+Vector3(0,0.75,0), Vector3(1.4,1.5,2.4), mat([Color(0.9,0.75,0.15),Color(0.2,0.55,0.85),Color(0.85,0.3,0.25)][i]))
 		box(mp+Vector3(0,1.65,0), Vector3(1.45,0.35,2.0), mat(Color(0.15,0.15,0.17)), false)
-	box(Vector3(42,6,-38), Vector3(26,12,13), tex_mat("stucco", 8.0))                   # Plaza San Miguel block
-	box(Vector3(42,12.4,-38), Vector3(27,0.8,14), tex_mat("roof", 8.0))
-	sign3d("WONG SAN MIGUEL", Vector3(28.8,9.5,-38), Color(0.2,0.75,0.35), 96, -90)
-	sign3d("Cineplanet Plaza San Miguel", Vector3(28.8,7.2,-38), Color(0.65,0.4,0.95), 56, -90)
-	# utility poles + tangled wires both sides of Brigida (photo)
-	for i in range(-5,6):
-		box(Vector3(22.5,4.5,i*9), Vector3(0.22,9,0.22), mat(Color(0.45,0.43,0.40)), false)
-		box(Vector3(9.5,4.5,i*9+4), Vector3(0.22,9,0.22), mat(Color(0.45,0.43,0.40)), false)
-		if i < 5:
-			box(Vector3(22.5,8.6,i*9+4.5), Vector3(0.05,0.05,9), mat(Color(0.1,0.1,0.1)), false)
-			box(Vector3(22.5,8.1,i*9+4.5), Vector3(0.05,0.05,9), mat(Color(0.1,0.1,0.1)), false)
-			box(Vector3(16,8.35,i*9+4.5), Vector3(13,0.04,0.04), mat(Color(0.1,0.1,0.1)), false)
-	for tp in [Vector3(-36,0,-18),Vector3(-10,0,-20),Vector3(8,0,-30),Vector3(-38,0,30),Vector3(-14,0,20),Vector3(-6,0,-2)]:
-		tree(tp)
-	for i in range(-5,6): tree(Vector3(i*11,0,45), true)                                # Costanera palms
-	box(Vector3(0,0.55,43.5), Vector3(120,1.1,0.5), tex_mat("concrete", 24.0))         # malecon wall
-	for i in 3:
-		box(Vector3(-26+i*22,1.15,41), Vector3(3,2.3,2), mat(Color(0.92,0.85,0.70)))
-		sign3d("ANTICUCHOS", Vector3(-26+i*22,3.1,41), Color(1,0.6,0.3), 44)
-	box(Vector3(0,3,-48), Vector3(130,6,1), tex_mat("brick_pink", 20.0))
-	box(Vector3(-58,3,0), Vector3(1,6,115), tex_mat("brick_blue", 20.0))
-	box(Vector3(58,3,0), Vector3(1,6,115), tex_mat("metal_gray", 20.0))
-	box(Vector3(0,2,50), Vector3(130,4,1), mat(Color(0.75,0.72,0.66)))
 
-	# === v0.4 FFA: rooftops via cars/crates, hide spots, aim-up angles ===
-	# Tottus/Sodimac canopy + ledge (gravity gun rare spawn up here)
-	_stairs(Vector3(24.6,0,-21.5), Vector3(0,0,1), 4)                       # crates by fence -> canopy height
-	_platform(Vector3(26.8,4.55,-15.5), Vector3(2.4,0.35,3.2), Color(0.45,0.47,0.50))
-	_platform(Vector3(27.9,5.35,-14), Vector3(2.2,0.3,12), Color(0.25,0.65,0.32)) # on Tottus canopy
-	_stairs(Vector3(27.6,5.5,-10.5), Vector3(0,0,1), 2, 0.95, 1.2, 1.6)
-	_platform(Vector3(27.7,7.55,-6.5), Vector3(2.0,0.35,3.4), Color(0.50,0.52,0.55)) # AC ledge nest
-	sign3d("TECHO TOTTUS", Vector3(27.5,9.0,-8), Color(0.6,1,0.7), 44, -90)
-	# Hostal roof route (west): dumpster -> crates -> roof
-	_dumpster(Vector3(1.5,0,9.0), 90)
-	_stairs(Vector3(-1.5,0,9.8), Vector3(-1,0,0), 5, 1.05, 1.35, 1.8)
-	_platform(Vector3(-9.2,5.6,12.5), Vector3(2.2,0.35,3.0), Color(0.55,0.52,0.48))
-	_stairs(Vector3(-9.2,5.8,14.6), Vector3(0,0,1), 3, 1.05, 1.3, 1.8)
-	sign3d("TECHO HOSTAL", Vector3(-3,11.2,16), Color(1,0.85,0.5), 48)
-	# Pando house roof + cancha wall perch
-	car(Vector3(-29.5,0,-21.5), Color(0.75,0.25,0.22), 0)
-	_stairs(Vector3(-31.8,0,-24.5), Vector3(0,0,-1), 5, 1.05, 1.3, 1.8)
-	_platform(Vector3(-24,2.45,-32), Vector3(4.5,0.3,1.2), Color(0.70,0.68,0.62)) # cancha crossbar perch
-	# Comisaria roof (rare armor up here)
-	_dumpster(Vector3(-31.5,0,27.5), 0)
-	_stairs(Vector3(-34.5,0,29.5), Vector3(-1,0,0), 5, 1.05, 1.35, 1.8)
-	_platform(Vector3(-42,8.75,20), Vector3(7,0.3,6), Color(0.20,0.40,0.26))
-	sign3d("TECHO COMISARIA", Vector3(-42,10.2,20), Color(0.6,1,0.7), 44)
-	# Mercado stall roofs: crate hop stall-to-stall
-	for i in 4:
-		box(Vector3(-9.2 + i*5.5,0.55,-3.2), Vector3(1.1,1.1,1.1), tex_mat("wood",1.0))
-	# Combi roof via car beside it
-	car(Vector3(12.6,0,-14), Color(0.25,0.45,0.75), 0)
-	# Hide spots: sandbags, bushes, containers, alley walls
-	_sandbags(Vector3(16,0,6), 0); _sandbags(Vector3(-6,0,-18), 90); _sandbags(Vector3(4,0,34), 0)
-	_sandbags(Vector3(-20,0,12), 45); _sandbags(Vector3(24,0,32), 90)
-	for bp in [Vector3(6,0,20),Vector3(-16,0,-8),Vector3(-34,0,4),Vector3(10,0,-24),Vector3(-8,0,42),Vector3(20,0,42),Vector3(-44,0,-28)]:
-		_bush(bp)
-	box(Vector3(-18,1.35,26), Vector3(6,2.7,2.5), mat(Color(0.20,0.45,0.65)))   # container (climb via dumpster)
-	_dumpster(Vector3(-14.2,0,26), 90)
-	box(Vector3(-18,2.85,26), Vector3(6.1,0.25,2.6), mat(Color(0.16,0.36,0.55)))
-	box(Vector3(6,1.35,-34), Vector3(6,2.7,2.5), mat(Color(0.80,0.45,0.18)))    # container NE
-	_dumpster(Vector3(9.8,0,-34), 90)
-	box(Vector3(6,2.85,-34), Vector3(6.1,0.25,2.6), mat(Color(0.65,0.36,0.14)))
-	# Street-food carts (NPC vendors spawn behind these in _spawn_npcs)
-	_food_cart(Vector3(-26,0,39.2), "ANTICUCHOS - Dona Rosa", Color(0.85,0.30,0.22))
-	_food_cart(Vector3(-4,0,39.2), "ANTICUCHOS Y PANCITA", Color(0.95,0.70,0.18))
-	_food_cart(Vector3(18,0,39.2), "EMOLIENTE - S/2", Color(0.25,0.60,0.35))
-	_food_cart(Vector3(6.5,0,-2), "SALCHIPAPA - Causa", Color(0.90,0.50,0.15), 90)
-	_food_cart(Vector3(-13,0,-1.5), "PICARONES", Color(0.75,0.30,0.55))
-	_food_cart(Vector3(-21,0,-16), "CEVICHE DE CARRETILLA", Color(0.25,0.55,0.80), 90)
-	_food_cart(Vector3(24.5,0,4), "CHICHA MORADA Y MENU", Color(0.55,0.25,0.65), -90)
-	_food_cart(Vector3(-30,0,32), "JUGOS Y SANDWICHES", Color(0.95,0.80,0.25))
-	roof_spots = [Vector3(27.7,8.2,-6.5),Vector3(-3,10.2,16),Vector3(-42,9.4,20),Vector3(-34,8.6,-27),Vector3(16,3.8,-14),Vector3(-18,3.6,26),Vector3(6,3.6,-34),Vector3(-24,3.2,-32)]
+	# === URB. PANDO / MIRAMAR blocks between Brigida, Manuel Estacio, Arca Parro ===
+	_houses(-21, -17, 40, 82, 0)          # west of Arca Parro
+	_houses(-5, 3, 40, 82, 3)             # between Arca Parro and Manuel Estacio (el barrio)
+	_houses(14, 42, 40, 82, 6)            # east of Manuel Estacio to Universitaria
+	_houses(62, 80, 36, 84, 9)            # San Miguelito, west of Bolognesi
+	_houses(94, 98, 36, 84, 12)           # east of Bolognesi
+	box(Vector3(24,11,62), Vector3(11,22,11), tex_mat("stucco", 10.0)) # torre Manuel Estacio/Pando
+	sign3d("PANDO ETAPA 2", Vector3(-2,6,58), Color(1,0.92,0.6), 56)
+	box(Vector3(-2,0.06,46), Vector3(13,0.1,9), tex_mat("grass", 6.0), false)  # parque
+	box(Vector3(-2,0.12,46), Vector3(10,0.06,6.5), mat(Color(0.22,0.55,0.30)), false) # cancha
+	sign3d("CANCHA PANDO", Vector3(-2,4.2,41), Color(1,1,1), 56)
+	# mercado stalls near Riva Aguero
+	for i in 5:
+		var sx := 16.0 + i * 5.5
+		box(Vector3(sx,1.1,24), Vector3(3.4,2.2,2.2), tex_mat("wood", 2.0))
+		box(Vector3(sx,2.55,24), Vector3(3.9,0.18,2.8), mat([Color(0.85,0.25,0.2),Color(0.2,0.5,0.85),Color(0.95,0.75,0.2),Color(0.3,0.7,0.35),Color(0.9,0.5,0.15)][i]), false)
+	sign3d("MERCADO", Vector3(27,4.2,24), Color(1,0.9,0.5), 72)
 
+	# === LIBRERIA SAN MIGUEL - Jr. Francisco Bolognesi 887 (grandpa's shop, Agente BBVA) ===
+	box(Vector3(92,3.2,59), Vector3(8,6.4,9), tex_mat("stucco", 5.0))
+	box(Vector3(92,6.7,59), Vector3(9,0.6,10), tex_mat("roof", 5.0))
+	box(Vector3(87.9,1.8,59), Vector3(0.3,3.6,6), mat(Color(0.20,0.35,0.55)), false) # storefront to Bolognesi
+	sign3d("LIBRERIA SAN MIGUEL", Vector3(87.6,5.4,59), Color(0.15,0.45,0.85), 64, -90)
+	sign3d("Agente BBVA - Jr. Francisco Bolognesi 887", Vector3(87.6,4.1,59), Color(1,1,1), 36, -90)
+	sign3d("Aqui toda tu lista escolar", Vector3(87.6,2.9,59), Color(1,0.9,0.5), 36, -90)
 
-	spawns = [Vector3(-28,1,20),Vector3(23,1,-22),Vector3(-24,1,-32),Vector3(16,1,34),Vector3(-44,1,-20),Vector3(8,1,-34),Vector3(-36,1,30),Vector3(24,1,26),Vector3(0,1,0),Vector3(-16,1,-14),Vector3(12,1,22),Vector3(-48,1,2)]
-	waypoints = spawns + [Vector3(16,1,-14),Vector3(16,1,6),Vector3(-1,1,-5),Vector3(-24,1,-18),Vector3(0,1,34),Vector3(24,1,-2),Vector3(-32,1,20),Vector3(4,1,16),Vector3(-12,1,12),Vector3(16,1,-32)]
-	var pickup_spots := [Vector3(-28,0.8,26),Vector3(-24,0.8,-28),Vector3(-30,0.8,14),Vector3(2,0.8,10),
-		Vector3(16,0.8,-6),Vector3(-1,0.8,-9),Vector3(24,0.8,-20),Vector3(-36,0.8,30),Vector3(-33,0.8,20),
-		Vector3(26,0.8,12),Vector3(0,0.8,41),Vector3(28,0.8,24),Vector3(-44,0.8,-14),Vector3(-14,0.8,-32),
-		Vector3(8,0.8,28),Vector3(20,0.8,30),Vector3(-8,0.8,4),Vector3(-6,0.8,-3),Vector3(-21,0.8,-35),
-		Vector3(24,0.8,20),Vector3(16,0.9,2),Vector3(-16,0.8,22),Vector3(12,0.8,-26),Vector3(-40,0.8,-4)]
+	# === COMISARIA PNP SAN MIGUEL - Av. Costanera 400 (north side, by La Paz) ===
+	box(Vector3(-8,4,97), Vector3(17,8,13), tex_mat("stucco", 6.0))
+	box(Vector3(-8,8.3,97), Vector3(18,0.6,14), mat(Color(0.16,0.34,0.22)))
+	box(Vector3(-8,5.6,103.7), Vector3(13,1.6,0.3), mat(Color(0.16,0.42,0.26)), false)
+	sign3d("COMISARIA PNP SAN MIGUEL - Av. Costanera 400", Vector3(-8,7.2,104), Color(0.35,0.95,0.45), 56)
+	box(Vector3(2,3.2,102), Vector3(0.18,6.4,0.18), mat(Color(0.85,0.85,0.85)), false)
+	box(Vector3(2.9,5.9,102), Vector3(1.7,1.0,0.06), mat(Color(0.85,0.12,0.16)), false)
+	box(Vector3(2.9,5.9,102.02), Vector3(0.55,1.0,0.06), mat(Color(0.96,0.96,0.96)), false)
+	car(Vector3(4,0,104), Color(0.16,0.34,0.22), 90); car(Vector3(-20,0,104), Color(0.92,0.92,0.92), 90)
+	sign3d("PNP", Vector3(4,2.4,102.6), Color(1,1,1), 56)
+
+	# === MALECON COSTANERA -> cliff -> COSTA VERDE sand -> Pacific, ends Magdalena del Mar (east) ===
+	box(Vector3(32,0.06,112), Vector3(165,0.12,5), tex_mat("grass", 28.0), false)
+	for i in range(-4,11): tree(Vector3(i*11,0,112), true)
+	box(Vector3(32,0.55,114.5), Vector3(165,1.1,0.5), tex_mat("concrete", 28.0)) # malecon wall
+	for step in 6: # cliff terraces down to the sand
+		box(Vector3(32,-1.2-step*1.25,117+step*1.8), Vector3(165,1.2,2.2), tex_mat("sand", 28.0))
+	box(Vector3(32,-8.4,132), Vector3(175,0.8,18), tex_mat("sand", 30.0))       # playa (walkable)
+	box(Vector3(32,-8.8,148), Vector3(190,0.6,16), tex_mat("ocean", 24.0), false) # Pacifico
+	# bajadas (stairs) malecon -> arena: Bertolotto west + east ramp
+	_stairs(Vector3(-22,0,115), Vector3(0,0,1), 8, 1.0, 1.7, 4.0)
+	_stairs(Vector3(44,0,115), Vector3(0,0,1), 8, 1.0, 1.7, 4.0)
+	sign3d("BAJADA A LA COSTA VERDE", Vector3(-22,4,114), Color(0.7,0.95,1), 52)
+	# Arena 1 on the sand below the cliff (SW, real position)
+	box(Vector3(-22,-4.5,130), Vector3(26,7,12), tex_mat("metal_gray", 10.0))
+	box(Vector3(-22,-0.8,130), Vector3(28,0.7,14), mat(Color(0.25,0.27,0.30)))
+	sign3d("ARENA 1 - COSTA VERDE", Vector3(-22,1.2,123.8), Color(0.7,0.95,1), 84)
+	sign3d("MAGDALENA DEL MAR ->", Vector3(96,3,118), Color(1,0.92,0.6), 72)
+	sign3d("<- SAN MIGUEL", Vector3(96,0.5,118), Color(1,1,1), 56)
+	# boundaries
+	box(Vector3(32,3,-34), Vector3(170,6,1), tex_mat("brick_pink", 24.0))
+	box(Vector3(-52,3,50), Vector3(1,6,170), tex_mat("brick_blue", 24.0))
+	box(Vector3(112,3,50), Vector3(1,6,170), tex_mat("metal_gray", 24.0))
+	# utility poles + wires along Brigida Silva
+	for i in 10:
+		box(Vector3(3-i*0.9,4.5,6+i*10), Vector3(0.22,9,0.22), mat(Color(0.45,0.43,0.40)), false)
+		box(Vector3(-7-i*0.9,4.5,10+i*10), Vector3(0.22,9,0.22), mat(Color(0.45,0.43,0.40)), false)
+	for tp in [Vector3(-30,0,20),Vector3(16,0,44),Vector3(34,0,58),Vector3(66,0,44),Vector3(-18,0,86),Vector3(80,0,78)]: tree(tp)
+	for i in 6: crate(Vector3(-28 + (i%3)*2.0, 0.6, 34 + (i/3)*2.0), 1.1)
+	crate(Vector3(14,0.6,60), 1.2); crate(Vector3(84,0.6,70), 1.0); crate(Vector3(0,0.6,84), 1.1)
+
+	# === FFA rooftops/hide spots on the real layout ===
+	_stairs(Vector3(0.5,0,2.5), Vector3(0,0,1), 4)                       # fence crates -> Tottus canopy
+	_platform(Vector3(-2.4,5.45,8), Vector3(2.2,0.3,10), Color(0.25,0.65,0.32))
+	_stairs(Vector3(-2.6,5.6,13), Vector3(0,0,1), 2, 0.95, 1.2, 1.6)
+	_platform(Vector3(-2.8,7.7,16), Vector3(2.0,0.35,3.4), Color(0.50,0.52,0.55)) # AC ledge nest
+	sign3d("TECHO TOTTUS", Vector3(-2.8,9.2,16), Color(0.6,1,0.7), 40, 90)
+	_dumpster(Vector3(13,0,8), 90); _stairs(Vector3(12.5,0,10), Vector3(0,0,1), 6, 1.05, 1.3, 1.8) # hostal roof
+	_stairs(Vector3(18,0,16), Vector3(0,0,-1), 8, 1.4, 1.4, 2.0)         # Plaza roof route (east)
+	_dumpster(Vector3(2,0,97), 0); _stairs(Vector3(0,0,94), Vector3(-1,0,0), 6, 1.05, 1.35, 1.8) # comisaria roof
+	_platform(Vector3(-8,8.75,97), Vector3(7,0.3,6), Color(0.20,0.40,0.26))
+	car(Vector3(-1,0,52), Color(0.75,0.25,0.22), 0)                      # car -> Pando roof
+	_stairs(Vector3(-3.5,0,50), Vector3(0,0,-1), 6, 1.05, 1.3, 1.8)
+	_sandbags(Vector3(0,0,44), 0); _sandbags(Vector3(30,0,30), 90); _sandbags(Vector3(87,0,72), 0)
+	_sandbags(Vector3(-8,0,80), 45); _sandbags(Vector3(52,0,66), 90)
+	for bp in [Vector3(5,0,52),Vector3(-16,0,60),Vector3(36,0,76),Vector3(74,0,58),Vector3(-2,0,110),Vector3(60,0,110)]: _bush(bp)
+	box(Vector3(44,1.35,88), Vector3(6,2.7,2.5), mat(Color(0.20,0.45,0.65)))
+	_dumpster(Vector3(48,0,88), 90)
+	# street-food carts at real corners (NPC vendors spawn behind these)
+	_food_cart(Vector3(-18,0,110), "ANTICUCHOS - Dona Rosa", Color(0.85,0.30,0.22))
+	_food_cart(Vector3(8,0,110), "ANTICUCHOS Y PANCITA", Color(0.95,0.70,0.18))
+	_food_cart(Vector3(52,0,110), "EMOLIENTE - S/2", Color(0.25,0.60,0.35))
+	_food_cart(Vector3(5,0,34), "SALCHIPAPA - Causa", Color(0.90,0.50,0.15), 90)
+	_food_cart(Vector3(24,0,27), "PICARONES", Color(0.75,0.30,0.55))
+	_food_cart(Vector3(-16,0,52), "CEVICHE DE CARRETILLA", Color(0.25,0.55,0.80), 90)
+	_food_cart(Vector3(84,0,63), "CHICHA MORADA Y MENU", Color(0.55,0.25,0.65), -90)
+	_food_cart(Vector3(38,0,12), "JUGOS Y SANDWICHES", Color(0.95,0.80,0.25))
+	roof_spots = [Vector3(-2.8,8.4,16),Vector3(8,10.2,14),Vector3(-8,9.4,97),Vector3(38,13.4,-8),Vector3(92,7.6,59),Vector3(12,4.0,2),Vector3(-22,0.6,130),Vector3(24,23.4,62)]
+
+	spawns = [Vector3(0,1,6),Vector3(38,1,10),Vector3(-2,1,46),Vector3(8,1,64),Vector3(-13,1,64),Vector3(84,1,59),
+		Vector3(-8,1,104),Vector3(52,1,60),Vector3(24,1,30),Vector3(-22,1,122),Vector3(70,1,84),Vector3(16,1,92)]
+	waypoints = spawns + [Vector3(0,1,30),Vector3(-4,1,60),Vector3(8,1,88),Vector3(30,1,52),Vector3(52,1,30),
+		Vector3(87,1,80),Vector3(20,1,104),Vector3(-22,1,114),Vector3(44,1,114),Vector3(66,1,52)]
+	var pickup_spots := [Vector3(0,0.8,12),Vector3(20,0.8,4),Vector3(-2,0.8,46),Vector3(8,0.8,52),Vector3(-13,0.8,76),
+		Vector3(84,0.8,66),Vector3(87,0.8,44),Vector3(-8,0.8,90),Vector3(38,0.8,16),Vector3(52,0.8,84),
+		Vector3(24,0.8,66),Vector3(-22,0.8,110),Vector3(60,0.8,110),Vector3(70,0.8,40),Vector3(14,0.8,80),
+		Vector3(-24,0.8,64),Vector3(44,0.8,40),Vector3(96,0.8,72),Vector3(4,0.8,96),Vector3(30,0.8,92),
+		Vector3(-16,0.8,30),Vector3(64,0.8,92),Vector3(18,0.8,18),Vector3(80,0.8,88)]
 	for spot in pickup_spots:
 		_add_pickup(RANDOM_POOL[rng.randi_range(0, RANDOM_POOL.size()-1)], spot)
-	_add_pickup("health", Vector3(-31,0.8,20)); _add_pickup("health", Vector3(26,0.8,-8))
-	# v0.4 rare: ONE armor (comisaria roof, 90s) + ONE gravity (Tottus ledge, 90s). NPCs drop armor at 15%.
-	_add_pickup("armor", Vector3(-42,9.6,20))
-	_add_pickup("gravity", Vector3(27.7,8.4,-6.5))
-	_add_pickup(RANDOM_POOL[rng.randi_range(0, RANDOM_POOL.size()-1)], Vector3(-3,10.4,16))   # hostal roof gun
-	_add_pickup(RANDOM_POOL[rng.randi_range(0, RANDOM_POOL.size()-1)], Vector3(16,4.0,-14))   # combi roof gun
+	_add_pickup("health", Vector3(2,0.8,104)); _add_pickup("health", Vector3(84,0.8,56))
+	_add_pickup("armor", Vector3(-8,9.6,97))       # rare: comisaria roof 90s; NPC loot 15%
+	_add_pickup("gravity", Vector3(-2.8,8.6,16))   # rare OP: Tottus ledge 90s; NPC loot 5%
+	_add_pickup(RANDOM_POOL[rng.randi_range(0, RANDOM_POOL.size()-1)], Vector3(8,10.4,14))
+	_add_pickup(RANDOM_POOL[rng.randi_range(0, RANDOM_POOL.size()-1)], Vector3(38,13.6,-8))
 	player_spawns = spawns + roof_spots
 
 func _add_pickup(id: String, pos: Vector3, temp := false) -> void:
@@ -724,14 +750,14 @@ func _npc_loot(pos: Vector3) -> String:
 
 # --- v0.4 street-food NPC vendors (killable, drop loot, respawn) ---
 var NPC_VENDORS := [
-	{"name":"Dona Rosa","food":"Anticuchos","pos":Vector3(-26,0,37.6),"char":15,"line":"¡Anticuchos, anticuchos! ¡Con papa y choclo, casero!"},
-	{"name":"Don Lucho","food":"Pancita","pos":Vector3(-4,0,37.6),"char":1,"line":"¡Pancita y rachi, recien salido, causa!"},
-	{"name":"La Emolientera","food":"Emoliente","pos":Vector3(18,0,37.6),"char":16,"line":"¡Emoliente calientito, para la garua!"},
-	{"name":"El Causa","food":"Salchipapa","pos":Vector3(5.0,0,-2),"char":0,"line":"¡Salchipapa con todas las cremas, pe!"},
-	{"name":"Dona Maria","food":"Picarones","pos":Vector3(-13,0,-3.2),"char":15,"line":"¡Picarones con miel de chancaca, caserita!"},
-	{"name":"El Chino","food":"Ceviche","pos":Vector3(-22.6,0,-16),"char":9,"line":"¡Ceviche de carretilla, leche de tigre gratis!"},
-	{"name":"La Casera","food":"Menu y chicha","pos":Vector3(26.1,0,4),"char":15,"line":"¡Menu completo con chicha morada, joven!"},
-	{"name":"Don Pepe","food":"Jugos","pos":Vector3(-30,0,30.4),"char":13,"line":"¡Jugo de papaya y sandwich de pollo!"},
+	{"name":"Dona Rosa","food":"Anticuchos","pos":Vector3(-18,0,108.4),"char":15,"line":"¡Anticuchos, anticuchos! ¡Con papa y choclo, casero!"},
+	{"name":"Don Lucho","food":"Pancita","pos":Vector3(8,0,108.4),"char":1,"line":"¡Pancita y rachi, recien salido, causa!"},
+	{"name":"La Emolientera","food":"Emoliente","pos":Vector3(52,0,108.4),"char":16,"line":"¡Emoliente calientito, para la garua!"},
+	{"name":"El Causa","food":"Salchipapa","pos":Vector3(3.4,0,34),"char":0,"line":"¡Salchipapa con todas las cremas, pe!"},
+	{"name":"Dona Maria","food":"Picarones","pos":Vector3(24,0,25.4),"char":15,"line":"¡Picarones con miel de chancaca, caserita!"},
+	{"name":"El Chino","food":"Ceviche","pos":Vector3(-17.6,0,52),"char":9,"line":"¡Ceviche de carretilla, leche de tigre gratis!"},
+	{"name":"La Casera","food":"Menu y chicha","pos":Vector3(85.6,0,63),"char":15,"line":"¡Menu completo con chicha morada, joven!"},
+	{"name":"Don Pepe","food":"Jugos","pos":Vector3(38,0,10.4),"char":13,"line":"¡Jugo de papaya y sandwich de pollo!"},
 ]
 
 func _spawn_npcs() -> void:
@@ -852,7 +878,7 @@ func _build_player() -> void:
 	var shape := CapsuleShape3D.new(); shape.radius = 0.38; shape.height = 1.8
 	cs.shape = shape; cs.position.y = 0.95; player.add_child(cs)
 	camera = Camera3D.new()
-	camera.position = Vector3(0,1.62,0); camera.fov = 90.0; camera.far = 180.0
+	camera.position = Vector3(0,1.62,0); camera.fov = 90.0; camera.far = 340.0
 	player.add_child(camera)
 	viewmodel = Node3D.new(); camera.add_child(viewmodel)
 	_update_viewmodel()
@@ -917,13 +943,13 @@ func _build_menu() -> void:
 	var scroll := ScrollContainer.new(); menu.add_child(scroll)
 	var vb := VBoxContainer.new(); vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(vb)
-	vb.add_child(_lbl("Cabinas Strike 1.6  v0.4", 52, Color(1,0.85,0.3)))
+	vb.add_child(_lbl("Cabinas Strike 1.6  v0.7", 52, Color(1,0.85,0.3)))
 	vb.add_child(_lbl("San Miguel, Lima - Tottus/Sodimac, Pando, Comisaria, Costanera. Sin comprar armas: estan tiradas en el mapa. LAN sin cuenta.", 16, Color(0.85,0.9,0.85)))
 	var row := HBoxContainer.new(); vb.add_child(row)
 	row.add_child(_lbl("Nombre de usuario: "))
 	name_edit = LineEdit.new(); name_edit.text = player_name; name_edit.max_length = 16; name_edit.placeholder_text = "Tu usuario (ej. El_Causa)"; name_edit.custom_minimum_size.x = 220; row.add_child(name_edit)
-	row.add_child(_lbl("  Bots (0-32): "))
-	bots_slider = HSlider.new(); bots_slider.min_value = 0; bots_slider.max_value = 32; bots_slider.value = bot_count
+	row.add_child(_lbl("  Bots de relleno (0-31, total 32): "))
+	bots_slider = HSlider.new(); bots_slider.min_value = 0; bots_slider.max_value = 31; bots_slider.value = bot_count
 	bots_slider.custom_minimum_size.x = 180; row.add_child(bots_slider)
 	bots_label = _lbl(str(bot_count)); row.add_child(bots_label)
 	bots_slider.value_changed.connect(func(v): bot_count = int(v); bots_label.text = str(bot_count))
@@ -946,6 +972,13 @@ func _build_menu() -> void:
 	for mo in MUSIC_OPTIONS: music_opt.add_item(mo["name"])
 	music_opt.selected = music_idx; row2.add_child(music_opt)
 	music_opt.item_selected.connect(func(i): music_idx = i; apply_music(-14.0))
+	var row3 := HBoxContainer.new(); vb.add_child(row3)
+	row3.add_child(_lbl("Servidor: "))
+	server_opt = OptionButton.new(); server_opt.add_item("Publico"); server_opt.add_item("Privado"); server_opt.selected = 0; row3.add_child(server_opt)
+	row3.add_child(_lbl("   Nombre de sala: "))
+	room_edit = LineEdit.new(); room_edit.text = room_name; room_edit.max_length = 32; room_edit.custom_minimum_size.x = 220; row3.add_child(room_edit)
+	row3.add_child(_lbl("   Bots en servidor: "))
+	bots_mode_opt = OptionButton.new(); bots_mode_opt.add_item("Rellenar con bots (salen/entran)"); bots_mode_opt.add_item("Sin bots"); bots_mode_opt.selected = 0; row3.add_child(bots_mode_opt)
 	row2.add_child(_lbl("   Melee [3]: "))
 	melee_opt = OptionButton.new()
 	melee_opt.add_item("Pata de cabra"); melee_opt.add_item("Cuchillo")
@@ -1010,16 +1043,19 @@ func start_game(mode: String) -> void:
 	map_idx = map_opt.selected
 	melee_choice = "knife" if melee_opt.selected == 1 else "crowbar"
 	quality = qual_opt.selected
+	server_public = server_opt.selected == 0
+	room_name = room_edit.text.strip_edges() if room_edit.text.strip_edges() != "" else "Cabina"
+	bots_enabled = bots_mode_opt.selected == 0
 	get_viewport().scaling_3d_scale = [0.65,0.85,1.0][quality]
 	net_mode = mode
 	is_host = mode != "join"
 	if mode == "host":
 		var peer := ENetMultiplayerPeer.new()
-		var err := peer.create_server(PORT, 32)
+		var err := peer.create_server(PORT, 31) # +host = 32 players total
 		if err != OK:
 			feed("No se pudo crear servidor (puerto %d ocupado?)" % PORT); return
 		multiplayer.multiplayer_peer = peer
-		feed("Servidor LAN creado - puerto UDP %d. Pasa tu IP local a tus primos." % PORT)
+		feed(("Servidor PUBLICO" if server_public else "Servidor PRIVADO") + " \"" + room_name + "\" - UDP %d. Pasa tu IP a tus primos." % PORT)
 	elif mode == "join":
 		var peer := ENetMultiplayerPeer.new()
 		var err := peer.create_client(ip_edit.text.strip_edges(), PORT)
@@ -1034,11 +1070,11 @@ func start_game(mode: String) -> void:
 	scores[player_name] = [0,0]
 	_spawn_npcs()
 	if is_host:
-		for i in bot_count: spawn_bot(i)
+		_rebalance_bots(1)
 	respawn_player()
 	apply_music(-22.0)
 	voice_line(1)
-	feed("Cabinas Strike 1.6 v0.4 FFA - " + player_name + " - " + MAP_OPTIONS[map_idx] + ". Techos por carros/cajas, vendedores con botin, chaleco y gravity raros. ¡Vamos causa!")
+	feed("Cabinas Strike 1.6 v0.7 FFA - " + player_name + " - " + MAP_OPTIONS[map_idx] + ". Techos por carros/cajas, vendedores con botin, chaleco y gravity raros. ¡Vamos causa!")
 
 func spawn_bot(i: int) -> void:
 	var char_idx := rng.randi_range(0, CHARACTERS.size()-1)
@@ -1049,13 +1085,29 @@ func spawn_bot(i: int) -> void:
 	var bot_weapons := ["beretta","mp5","akm","arad","mgp","shotgun","m16","sig"]
 	var bot := {"body":body,"name":bname,"char":char_idx,"hp":100.0,"alive":true,"respawn":0.0,
 		"weapon":bot_weapons[rng.randi_range(0,bot_weapons.size()-1)],"target_pos":waypoints[rng.randi_range(0,waypoints.size()-1)],
-		"blind":0.0,"think":rng.randf_range(0,0.3),"fire":rng.randf_range(0.5,1.5),"react":0.0,"strafe":1.0,"strafe_t":0.0,"kills":0,"deaths":0}
+		"blind":0.0,"slow_t":0.0,"slow_factor":1.0,"think":rng.randf_range(0,0.3),"fire":rng.randf_range(0.5,1.5),"react":0.0,"strafe":1.0,"strafe_t":0.0,"kills":0,"deaths":0}
 	body.set_meta("bot", bot)
 	bots.append(bot)
 	scores[bname] = [0,0]
 
+func _desired_bots(human_count: int) -> int:
+	if not bots_enabled: return 0
+	return clampi(mini(bot_count, 32 - human_count), 0, 31)
+
+func _rebalance_bots(human_count: int = -1) -> void:
+	if not is_host: return
+	if human_count < 0: human_count = 1 + multiplayer.get_peers().size()
+	var want := _desired_bots(human_count)
+	while bots.size() > want:
+		var bot: Dictionary = bots.pop_back()
+		feed(bot["name"] + " (bot) salio - entro un jugador")
+		bot["body"].queue_free()
+	while bots.size() < want:
+		spawn_bot(next_bot_i); next_bot_i += 1
+		feed(bots[bots.size()-1]["name"] + " (bot) entro de relleno")
+
 func respawn_player() -> void:
-	health = 100.0; armor = 0.0; alive = true
+	health = 100.0; armor = 0.0; alive = true; hit_slow_t = 0.0; hit_slow_factor = 1.0
 	inventory = ["","beretta",melee_choice,"",""]; reset_ammo(); cur = 1
 	blind_t = 0.0
 	var pool: Array = player_spawns if player_spawns.size() > 0 else spawns
@@ -1157,7 +1209,9 @@ func _player_move(delta: float) -> void:
 		if respawn_t <= 0: respawn_player()
 		return
 	var w := cur_weapon()
-	var speed: float = w["speed"]
+	hit_slow_t = maxf(0.0, hit_slow_t - delta)
+	if hit_slow_t <= 0.0: hit_slow_factor = 1.0
+	var speed: float = w["speed"] * hit_slow_factor # tagging slow
 	if Input.is_key_pressed(KEY_SHIFT): speed *= 0.52
 	if Input.is_key_pressed(KEY_CTRL): speed *= 0.45
 	if scoped: speed *= 0.35
@@ -1230,7 +1284,7 @@ func _player_fire(delta: float) -> void:
 	var from := camera.global_position
 	var dir := -camera.global_transform.basis.z
 	if w.get("melee", false):
-		_hitscan(from, dir, 2.1, w["dmg"], player_name, 0.0)
+		_hitscan(from, dir, 2.1, w["dmg"], player_name, 0.0, id)
 	elif w.has("proj"):
 		if cur == 3: sfx("grenade_pin", -10.0)
 		_spawn_projectile(w["proj"], from + dir * 0.8, dir * (24.0 if w["proj"] in ["he","flash"] else (26.0 if w["proj"] != "molotov" else 15.0)) + Vector3.UP * 3.5, player_name)
@@ -1251,11 +1305,11 @@ func _player_fire(delta: float) -> void:
 			var d := dir
 			d = d.rotated(camera.global_transform.basis.x, deg_to_rad(rng.randf_range(-spread_deg, spread_deg)))
 			d = d.rotated(camera.global_transform.basis.y, deg_to_rad(rng.randf_range(-spread_deg, spread_deg)))
-			_hitscan(from, d.normalized(), 160.0, w["dmg"], player_name, spread_deg)
+			_hitscan(from, d.normalized(), 160.0, w["dmg"], player_name, spread_deg, id)
 	if multiplayer.multiplayer_peer and multiplayer.get_peers().size() > 0:
 		rpc("shoot_event", from, dir, id)
 
-func _hitscan(from: Vector3, dir: Vector3, range_: float, dmg: float, attacker: String, _spread: float) -> void:
+func _hitscan(from: Vector3, dir: Vector3, range_: float, dmg: float, attacker: String, _spread: float, weapon_id: String = "") -> void:
 	var to := from + dir * range_
 	var query := PhysicsRayQueryParameters3D.create(from, to, 3)
 	var exclude: Array[RID] = []
@@ -1274,7 +1328,7 @@ func _hitscan(from: Vector3, dir: Vector3, range_: float, dmg: float, attacker: 
 			var rel_y: float = end.y - collider.global_position.y
 			if rel_y > 1.55: final_dmg *= 4.0 # headshot
 			elif rel_y < 0.75: final_dmg *= 0.75 # legs
-			apply_damage(collider, final_dmg, attacker)
+			apply_damage(collider, final_dmg, attacker, weapon_id)
 			if attacker == player_name:
 				hitmarker.visible = true; sfx("knife_hit" if cur_id() == "knife" else "hit", -12.0)
 				get_tree().create_timer(0.12).timeout.connect(func(): hitmarker.visible = false)
@@ -1296,17 +1350,30 @@ func _update_tracers(delta: float) -> void:
 		if tracers[i]["t"] <= 0:
 			tracers[i]["node"].queue_free(); tracers.remove_at(i)
 
-func apply_damage(target: CharacterBody3D, dmg: float, attacker: String) -> void:
+func _hit_slow_for(weapon_id: String) -> Vector2: # (speed factor, seconds); shotgun slows MOST
+	match weapon_id:
+		"shotgun": return Vector2(0.35, 1.2)
+		"sniper", "gl40", "he": return Vector2(0.50, 0.8)
+		"g3", "sw357", "m60", "rpd": return Vector2(0.58, 0.7)
+		"akm", "arad", "m16", "mp5", "mgp": return Vector2(0.65, 0.6)
+		"knife", "crowbar", "molotov": return Vector2(0.70, 0.5)
+		"paintball": return Vector2(0.90, 0.25)
+		"flash", "gravity": return Vector2(1.0, 0.0)
+		_: return Vector2(0.80, 0.35) # pistols / default
+
+func apply_damage(target: CharacterBody3D, dmg: float, attacker: String, weapon_id: String = "") -> void:
 	if target == player:
 		if not alive: return
 		var remaining := dmg
 		if armor > 0:
 			var absorbed := minf(armor, dmg * 0.5); armor -= absorbed; remaining -= absorbed
 		health -= remaining
+		var hs := _hit_slow_for(weapon_id)
+		if hs.y > 0.0: hit_slow_factor = minf(hit_slow_factor if hit_slow_t > 0 else 1.0, hs.x); hit_slow_t = maxf(hit_slow_t, hs.y); player.velocity.x *= hs.x; player.velocity.z *= hs.x
 		sfx("hit", -10.0, 0.8)
 		if health <= 0:
 			_drop_inventory(player.global_position + Vector3(0,0.5,0)) # CS: drop guns on death
-			alive = false; deaths += 1; respawn_t = 2.5
+			alive = false; deaths += 1; respawn_t = 10.0 # player respawn 10s random anywhere
 			if scores.has(player_name): scores[player_name][1] += 1
 			if scores.has(attacker): scores[attacker][0] += 1
 			feed(attacker + "  ✚  " + player_name)
@@ -1317,10 +1384,12 @@ func apply_damage(target: CharacterBody3D, dmg: float, attacker: String) -> void
 		var bot: Dictionary = target.get_meta("bot")
 		if not bot["alive"]: return
 		bot["hp"] -= dmg
+		var bhs := _hit_slow_for(weapon_id)
+		if bhs.y > 0.0: bot["slow_factor"] = minf(bot.get("slow_factor",1.0) if bot.get("slow_t",0.0) > 0 else 1.0, bhs.x); bot["slow_t"] = maxf(bot.get("slow_t",0.0), bhs.y); target.velocity.x *= bhs.x; target.velocity.z *= bhs.x
 		bot["react"] = minf(bot["react"], 0.15)
 		if bot["hp"] <= 0:
 			_drop_weapon_at(bot["weapon"], target.global_position + Vector3(0,0.5,0)) # drop gun on death
-			bot["alive"] = false; bot["respawn"] = 2.5; bot["deaths"] += 1
+			bot["alive"] = false; bot["respawn"] = 10.0; bot["deaths"] += 1
 			target.visible = false; target.position = Vector3(0,-20,0)
 			if scores.has(bot["name"]): scores[bot["name"]][1] += 1
 			if scores.has(attacker): scores[attacker][0] += 1
@@ -1332,13 +1401,13 @@ func apply_damage(target: CharacterBody3D, dmg: float, attacker: String) -> void
 		if not npc["alive"]: return
 		npc["hp"] -= dmg
 		if npc["hp"] <= 0:
-			npc["alive"] = false; npc["respawn"] = 30.0
+			npc["alive"] = false; npc["respawn"] = 60.0 # NPC respawn 60s same spot
 			var loot := _npc_loot(target.global_position + Vector3(0,0.5,0))
 			target.visible = false; target.position = Vector3(0,-20,0)
 			feed(attacker + "  ✚  " + npc["name"] + " (" + npc["food"] + ") - botin: " + ("CHALECO" if loot=="armor" else ("SALUD" if loot=="health" else WEAPONS[loot]["name"])))
 		return
 	if target.has_meta("peer_id"):
-		rpc_id(int(target.get_meta("peer_id")), "take_damage", dmg, attacker)
+		rpc_id(int(target.get_meta("peer_id")), "take_damage", dmg, attacker, weapon_id)
 
 func gravity_grab() -> void:
 	if held_prop:
@@ -1390,7 +1459,7 @@ func _update_projectiles(delta: float) -> void:
 			# direct hit check vs bots/player
 			for bot in bots:
 				if bot["alive"] and pos.distance_to(bot["body"].global_position + Vector3(0,1.2,0)) < 0.8:
-					apply_damage(bot["body"], 12.0, p["owner"]); boom = true
+					apply_damage(bot["body"], 12.0, p["owner"], "paintball"); boom = true
 		if boom:
 			if p["kind"] == "molotov":
 				sfx3d("molotov", pos, -6.0)
@@ -1432,11 +1501,11 @@ func _fire_visual(pos: Vector3) -> Node3D:
 
 func _aoe(pos: Vector3, radius: float, dmg: float, attacker: String) -> void:
 	if alive and pos.distance_to(player.global_position + Vector3(0,1,0)) < radius:
-		apply_damage(player, dmg * (1.0 - pos.distance_to(player.global_position) / (radius * 1.6)), attacker)
+		apply_damage(player, dmg * (1.0 - pos.distance_to(player.global_position) / (radius * 1.6)), attacker, "he")
 	for bot in bots:
 		if bot["alive"]:
 			var d := pos.distance_to(bot["body"].global_position + Vector3(0,1,0))
-			if d < radius: apply_damage(bot["body"], dmg * (1.0 - d / (radius * 1.6)), attacker)
+			if d < radius: apply_damage(bot["body"], dmg * (1.0 - d / (radius * 1.6)), attacker, "he")
 	for npc in npcs:
 		if npc["alive"]:
 			var d2 := pos.distance_to(npc["body"].global_position + Vector3(0,1,0))
@@ -1448,10 +1517,10 @@ func _update_fires(delta: float) -> void:
 		f["t"] -= delta
 		f["node"].scale = Vector3.ONE * (0.9 + 0.18 * sin(Time.get_ticks_msec() * 0.02 + i))
 		if alive and f["pos"].distance_to(player.global_position) < 3.4:
-			apply_damage(player, 14.0 * delta, f["owner"])
+			apply_damage(player, 14.0 * delta, f["owner"], "molotov")
 		for bot in bots:
 			if bot["alive"] and f["pos"].distance_to(bot["body"].global_position) < 3.4:
-				apply_damage(bot["body"], 14.0 * delta, f["owner"])
+				apply_damage(bot["body"], 14.0 * delta, f["owner"], "molotov")
 		for npc in npcs:
 			if npc["alive"] and f["pos"].distance_to(npc["body"].global_position) < 3.4:
 				apply_damage(npc["body"], 14.0 * delta, f["owner"])
@@ -1580,6 +1649,9 @@ func _bot_update(bot: Dictionary, delta: float) -> void:
 			if dir2.length() > 0.1: body.look_at(body.global_position + dir2, Vector3.UP)
 		else:
 			body.velocity.x = 0; body.velocity.z = 0
+	bot["slow_t"] = maxf(0.0, bot.get("slow_t",0.0) - delta)
+	if bot["slow_t"] <= 0.0: bot["slow_factor"] = 1.0
+	body.velocity.x *= bot.get("slow_factor",1.0); body.velocity.z *= bot.get("slow_factor",1.0)
 	if not body.is_on_floor(): body.velocity.y -= GRAVITY * delta
 	else: body.velocity.y = -1.0
 	body.move_and_slide()
@@ -1595,7 +1667,7 @@ func _bot_hitscan(bot: Dictionary, from: Vector3, dir: Vector3, dmg: float) -> v
 		if hit["collider"] is CharacterBody3D:
 			var rel_y: float = end.y - hit["collider"].global_position.y
 			var final_dmg := dmg * (2.2 if rel_y > 1.55 else (0.75 if rel_y < 0.75 else 1.0))
-			apply_damage(hit["collider"], final_dmg, bot["name"])
+			apply_damage(hit["collider"], final_dmg, bot["name"], bot["weapon"])
 	_tracer(from + dir * 1.0, end)
 
 func _update_hud() -> void:
@@ -1623,12 +1695,14 @@ func _update_hud() -> void:
 # ---------- LAN multiplayer (ENet, no account) ----------
 func _on_peer_connected(id: int) -> void:
 	feed("Jugador conectado: " + str(id))
+	if is_host and in_game: _rebalance_bots() # bot leaves for the human
 	rpc_id(id, "register_player", player_name, selected_char)
 
 func _on_peer_disconnected(id: int) -> void:
 	if remotes.has(id):
 		remotes[id].queue_free(); remotes.erase(id)
 	feed("Jugador desconectado: " + str(id))
+	if is_host and in_game: _rebalance_bots(1 + multiplayer.get_peers().size()) # bot rejoins
 
 @rpc("any_peer","reliable")
 func register_player(rname: String, char_idx: int) -> void:
@@ -1657,5 +1731,5 @@ func shoot_event(from: Vector3, dir: Vector3, weapon_id: String) -> void:
 	_tracer(from + dir, from + dir * 60.0)
 
 @rpc("any_peer","reliable")
-func take_damage(dmg: float, attacker: String) -> void:
-	apply_damage(player, dmg, attacker)
+func take_damage(dmg: float, attacker: String, weapon_id: String = "") -> void:
+	apply_damage(player, dmg, attacker, weapon_id)
