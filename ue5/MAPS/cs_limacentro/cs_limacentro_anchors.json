@@ -1,0 +1,1864 @@
+{
+  "schema_version": 1,
+  "map_id": "cs_limacentro",
+  "display_name_es": "Lima Centro",
+  "engine": "Unreal Engine 5.5.4",
+  "orientation": "google_maps_north_up",
+  "size_m": [
+    480,
+    420
+  ],
+  "coordinate_system": {
+    "units": "meters",
+    "origin": "map_center",
+    "x": "east",
+    "y": "north",
+    "z": "up",
+    "ue_conversion": "UE_X_cm=y_m*100, UE_Y_cm=x_m*100, UE_Z_cm=z_m*100"
+  },
+  "rules": {
+    "mode": "free_for_all",
+    "bomb_sites": false,
+    "max_players": 30,
+    "max_bots": 10,
+    "bots_count_toward_max": true,
+    "respawn_s": 10,
+    "npc_hp_percent": 75,
+    "npc_behavior": {
+      "flee": 0.7,
+      "fight": 0.3,
+      "armed_civilian_chance": 0.1
+    },
+    "pnp_witness_spawn_chance": 0.08,
+    "hijackable_traffic": true,
+    "potato_draw_call_budget": 1200,
+    "forward_shading_potato": true,
+    "hism_instanced_props": true
+  },
+  "zones": [
+    {
+      "id": "zone1_plaza_armas",
+      "name_es": "Plaza de Armas, Palacio de Gobierno y Catedral",
+      "build_order": 1,
+      "bounds_m": {
+        "x_min": -90,
+        "x_max": 90,
+        "y_min": 20,
+        "y_max": 170
+      },
+      "center_m": [
+        0,
+        95,
+        2
+      ],
+      "role": "main_plaza_fight",
+      "landmarks": [
+        "Plaza de Armas / Plaza Mayor",
+        "Palacio de Gobierno (north side)",
+        "Catedral de Lima (east side)",
+        "Palacio Arzobispal",
+        "Palacio Municipal (west side)",
+        "Pileta de la Plaza Mayor",
+        "Jr. de la Unión / Jr. Junín"
+      ],
+      "callouts_es": [
+        "¡Plaza!",
+        "¡Palacio!",
+        "¡Catedral!",
+        "¡Pileta!"
+      ]
+    },
+    {
+      "id": "zone2_iglesias",
+      "name_es": "Iglesias: San Francisco, Santo Domingo y Las Nazarenas",
+      "build_order": 2,
+      "bounds_m": {
+        "x_min": -170,
+        "x_max": 170,
+        "y_min": -40,
+        "y_max": 120
+      },
+      "center_m": [
+        60,
+        45,
+        3
+      ],
+      "role": "church_cqb_vertical",
+      "landmarks": [
+        "Basílica y Convento de San Francisco (NE)",
+        "Convento de Santo Domingo",
+        "Santuario de Las Nazarenas (west)",
+        "Iglesia de San Pedro",
+        "torres campanario / balcones coloniales"
+      ],
+      "callouts_es": [
+        "¡San Francisco!",
+        "¡Santo Domingo!",
+        "¡Nazarenas!",
+        "¡Campanario!"
+      ]
+    },
+    {
+      "id": "zone3_barrio_chino",
+      "name_es": "Barrio Chino, Mercado Central y Mesa Redonda",
+      "build_order": 3,
+      "bounds_m": {
+        "x_min": 30,
+        "x_max": 220,
+        "y_min": -190,
+        "y_max": -30
+      },
+      "center_m": [
+        125,
+        -110,
+        1
+      ],
+      "role": "market_cqb_dense",
+      "landmarks": [
+        "Barrio Chino / Calle Capón (Jr. Ucayali)",
+        "Arco Chino",
+        "Mercado Central Ramón Castilla",
+        "Mesa Redonda",
+        "chifas y tiendas",
+        "Jr. Andahuaylas / Jr. Paruro"
+      ],
+      "callouts_es": [
+        "¡Capón!",
+        "¡Mercado Central!",
+        "¡Mesa Redonda!",
+        "¡Arco Chino!"
+      ]
+    },
+    {
+      "id": "zone4_rimac_avenidas",
+      "name_es": "Río Rímac, Abancay y Tacna",
+      "build_order": 4,
+      "bounds_m": {
+        "x_min": -230,
+        "x_max": 230,
+        "y_min": 120,
+        "y_max": 210
+      },
+      "center_m": [
+        0,
+        165,
+        0
+      ],
+      "role": "avenue_rifle_driveby_river_boundary",
+      "landmarks": [
+        "Río Rímac (north boundary)",
+        "Parque de la Muralla",
+        "Alameda Chabuca Granda",
+        "Av. Abancay (east)",
+        "Av. Tacna (west)",
+        "Puente Trujillo / Puente de Piedra"
+      ],
+      "callouts_es": [
+        "¡Rímac!",
+        "¡Abancay!",
+        "¡Tacna!",
+        "¡Muralla!"
+      ]
+    }
+  ],
+  "ffa_spawns": [
+    {
+      "id": "spawn_01",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        -22.7,
+        92.4,
+        2
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_02",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        -88.6,
+        -31.2,
+        3
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_03",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        79.4,
+        -150.0,
+        1
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_04",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        -87.9,
+        152.8,
+        0
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_05",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        74.1,
+        108.7,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_06",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        93.7,
+        105.7,
+        3
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_07",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        41.5,
+        -159.8,
+        1
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_08",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        -15.7,
+        172.3,
+        0
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_09",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        79.6,
+        132.9,
+        2
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_10",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        -78.3,
+        81.4,
+        3
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_11",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        124.0,
+        -107.6,
+        1
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_12",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        199.1,
+        149.7,
+        0
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_13",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        -35.6,
+        39.2,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_14",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        7.6,
+        1.8,
+        3
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_15",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        91.7,
+        -136.4,
+        1
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_16",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        -192.8,
+        179.7,
+        0
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_17",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        -9.0,
+        143.8,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_18",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        135.7,
+        36.4,
+        3
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_19",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        117.0,
+        -93.7,
+        1
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_20",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        68.5,
+        199.6,
+        0
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_21",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        68.8,
+        148.2,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_22",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        12.7,
+        62.9,
+        3
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_23",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        143.1,
+        -113.2,
+        1
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_24",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        -120.9,
+        135.5,
+        0
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_25",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        6.8,
+        60.6,
+        2
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_26",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        40.7,
+        100.3,
+        3
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_27",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        166.4,
+        -175.1,
+        1
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_28",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        -154.0,
+        175.2,
+        0
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_29",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        -42.7,
+        106.0,
+        2
+      ],
+      "yaw_deg": 90,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_30",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        8.2,
+        100.3,
+        3
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_31",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        149.5,
+        -143.5,
+        1
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_32",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        -204.9,
+        162.4,
+        0
+      ],
+      "yaw_deg": 270,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_33",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        -6.4,
+        33.2,
+        2
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_34",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        67.1,
+        29.6,
+        3
+      ],
+      "yaw_deg": 180,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_35",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        198.9,
+        -109.6,
+        1
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    },
+    {
+      "id": "spawn_36",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        138.6,
+        136.4,
+        0
+      ],
+      "yaw_deg": 0,
+      "random_ffa": true,
+      "min_enemy_distance_m": 18
+    }
+  ],
+  "weapon_scatter": [
+    {
+      "id": "weapon_01",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "beretta_92fs",
+      "position_m": [
+        -35.5,
+        89.1,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_02",
+      "zone": "zone2_iglesias",
+      "weapon_id": "sig_9mm",
+      "position_m": [
+        -116.3,
+        25.6,
+        3
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_03",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "star_30m",
+      "position_m": [
+        59.9,
+        -163.1,
+        1
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_04",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "revolver_38",
+      "position_m": [
+        -42.8,
+        165.1,
+        0
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_05",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "s&w_357",
+      "position_m": [
+        -17.1,
+        76.6,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_06",
+      "zone": "zone2_iglesias",
+      "weapon_id": "mp5",
+      "position_m": [
+        -1.3,
+        -6.9,
+        3
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_07",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "mgp_smg",
+      "position_m": [
+        109.0,
+        -87.2,
+        1
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_08",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "iwi_arad5",
+      "position_m": [
+        154.0,
+        164.1,
+        0
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_09",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "akm65",
+      "position_m": [
+        11.9,
+        158.5,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_10",
+      "zone": "zone2_iglesias",
+      "weapon_id": "m16a2",
+      "position_m": [
+        112.6,
+        76.2,
+        3
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_11",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "hk_g3",
+      "position_m": [
+        174.9,
+        -75.9,
+        1
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_12",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "m60",
+      "position_m": [
+        -114.7,
+        175.7,
+        0
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_13",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "rpd",
+      "position_m": [
+        -47.7,
+        87.2,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_14",
+      "zone": "zone2_iglesias",
+      "weapon_id": "shotgun_12ga",
+      "position_m": [
+        -118.7,
+        47.7,
+        3
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_15",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "grenade_launcher_40mm",
+      "position_m": [
+        170.8,
+        -39.3,
+        1
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_16",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "paintball_launcher",
+      "position_m": [
+        -174.3,
+        176.9,
+        0
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_17",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "sniper",
+      "position_m": [
+        -72.5,
+        38.8,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_18",
+      "zone": "zone2_iglesias",
+      "weapon_id": "molotov",
+      "position_m": [
+        -1.1,
+        76.7,
+        3
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_19",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "crowbar",
+      "position_m": [
+        127.3,
+        -105.4,
+        1
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_20",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "knife",
+      "position_m": [
+        -177.7,
+        155.0,
+        0
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_21",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "beretta_92fs",
+      "position_m": [
+        -35.6,
+        36.7,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_22",
+      "zone": "zone2_iglesias",
+      "weapon_id": "sig_9mm",
+      "position_m": [
+        -100.2,
+        -1.8,
+        3
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_23",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "star_30m",
+      "position_m": [
+        40.3,
+        -182.0,
+        1
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_24",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "revolver_38",
+      "position_m": [
+        -74.1,
+        172.9,
+        0
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_25",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "s&w_357",
+      "position_m": [
+        -48.6,
+        64.1,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_26",
+      "zone": "zone2_iglesias",
+      "weapon_id": "mp5",
+      "position_m": [
+        45.4,
+        23.6,
+        3
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_27",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "mgp_smg",
+      "position_m": [
+        48.0,
+        -86.1,
+        1
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_28",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "iwi_arad5",
+      "position_m": [
+        15.8,
+        198.4,
+        0
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_29",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "akm65",
+      "position_m": [
+        -48.1,
+        133.7,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_30",
+      "zone": "zone2_iglesias",
+      "weapon_id": "m16a2",
+      "position_m": [
+        41.5,
+        45.6,
+        3
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_31",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "hk_g3",
+      "position_m": [
+        181.8,
+        -77.6,
+        1
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_32",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "m60",
+      "position_m": [
+        197.0,
+        147.8,
+        0
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_33",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "rpd",
+      "position_m": [
+        -77.4,
+        110.1,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_34",
+      "zone": "zone2_iglesias",
+      "weapon_id": "shotgun_12ga",
+      "position_m": [
+        98.5,
+        107.7,
+        3
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_35",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "grenade_launcher_40mm",
+      "position_m": [
+        120.0,
+        -112.7,
+        1
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_36",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "paintball_launcher",
+      "position_m": [
+        -161.3,
+        162.1,
+        0
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_37",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "sniper",
+      "position_m": [
+        35.9,
+        51.2,
+        2
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_38",
+      "zone": "zone2_iglesias",
+      "weapon_id": "molotov",
+      "position_m": [
+        -100.6,
+        -18.8,
+        3
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_39",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "crowbar",
+      "position_m": [
+        103.0,
+        -140.7,
+        1
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_40",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "knife",
+      "position_m": [
+        68.1,
+        175.6,
+        0
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_41",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "beretta_92fs",
+      "position_m": [
+        -66.1,
+        33.1,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_42",
+      "zone": "zone2_iglesias",
+      "weapon_id": "sig_9mm",
+      "position_m": [
+        139.2,
+        67.2,
+        3
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_43",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "star_30m",
+      "position_m": [
+        158.2,
+        -78.2,
+        1
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_44",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "revolver_38",
+      "position_m": [
+        116.0,
+        153.5,
+        0
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_45",
+      "zone": "zone1_plaza_armas",
+      "weapon_id": "s&w_357",
+      "position_m": [
+        11.0,
+        40.2,
+        2
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_46",
+      "zone": "zone2_iglesias",
+      "weapon_id": "mp5",
+      "position_m": [
+        140.8,
+        34.5,
+        3
+      ],
+      "rarity": "common",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_47",
+      "zone": "zone3_barrio_chino",
+      "weapon_id": "mgp_smg",
+      "position_m": [
+        191.7,
+        -99.3,
+        1
+      ],
+      "rarity": "uncommon",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    },
+    {
+      "id": "weapon_48",
+      "zone": "zone4_rimac_avenidas",
+      "weapon_id": "gravity_gun",
+      "position_m": [
+        -154.3,
+        181.7,
+        0
+      ],
+      "rarity": "rare",
+      "respawn_s": 20,
+      "randomize_on_round": true
+    }
+  ],
+  "street_vendors": [
+    {
+      "id": "vendor_anticuchos",
+      "type": "anticuchos",
+      "name_es": "Anticuchos",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        -56.1,
+        55.5,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_emoliente",
+      "type": "emoliente",
+      "name_es": "Emoliente",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        -148.2,
+        19.0,
+        3
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_salchipapa",
+      "type": "salchipapa",
+      "name_es": "Salchipapa",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        156.7,
+        -124.0,
+        1
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_picarones",
+      "type": "picarones",
+      "name_es": "Picarones",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        -107.0,
+        173.2,
+        0
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_ceviche_carretilla",
+      "type": "ceviche_carretilla",
+      "name_es": "Ceviche de carretilla",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        15.6,
+        75.4,
+        2
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_chicha_morada",
+      "type": "chicha_morada",
+      "name_es": "Chicha morada",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        -19.1,
+        30.4,
+        3
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_raspadilla",
+      "type": "raspadilla",
+      "name_es": "Raspadilla",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        97.8,
+        -63.0,
+        1
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    },
+    {
+      "id": "vendor_churros",
+      "type": "churros",
+      "name_es": "Churros",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        -127.6,
+        156.4,
+        0
+      ],
+      "hp_percent_of_player": 75,
+      "respawn_s": 60,
+      "respawn_same_spot": true,
+      "loot": {
+        "health": 0.45,
+        "grenade": 0.25,
+        "weapon": 0.2,
+        "armor_chance": 0.15,
+        "gravity_gun_chance": 0.05
+      },
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3,
+        "armed_civilian_chance": 0.1
+      }
+    }
+  ],
+  "traffic_splines": [
+    {
+      "id": "traffic_abancay_loop",
+      "vehicle_types": [
+        "combi",
+        "bus",
+        "taxi",
+        "car"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          190,
+          190,
+          0
+        ],
+        [
+          185,
+          60,
+          0
+        ],
+        [
+          180,
+          -80,
+          0
+        ],
+        [
+          170,
+          -180,
+          0
+        ],
+        [
+          90,
+          -180,
+          0
+        ],
+        [
+          120,
+          -60,
+          0
+        ],
+        [
+          150,
+          80,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "traffic_tacna_loop",
+      "vehicle_types": [
+        "combi",
+        "bus",
+        "taxi",
+        "car"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          -190,
+          190,
+          0
+        ],
+        [
+          -185,
+          40,
+          0
+        ],
+        [
+          -180,
+          -100,
+          0
+        ],
+        [
+          -120,
+          -180,
+          0
+        ],
+        [
+          -60,
+          -80,
+          0
+        ],
+        [
+          -110,
+          40,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "traffic_union_tuktuk",
+      "vehicle_types": [
+        "tuktuk",
+        "taxi",
+        "car"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          -40,
+          150,
+          0
+        ],
+        [
+          -35,
+          60,
+          0
+        ],
+        [
+          -30,
+          -40,
+          0
+        ],
+        [
+          20,
+          -110,
+          0
+        ],
+        [
+          110,
+          -120,
+          0
+        ],
+        [
+          140,
+          -40,
+          0
+        ],
+        [
+          60,
+          40,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "traffic_rimac_bridge",
+      "vehicle_types": [
+        "combi",
+        "taxi",
+        "car",
+        "tuktuk"
+      ],
+      "hijackable": true,
+      "points_m": [
+        [
+          -210,
+          175,
+          0
+        ],
+        [
+          -100,
+          180,
+          0
+        ],
+        [
+          0,
+          185,
+          0
+        ],
+        [
+          110,
+          180,
+          0
+        ],
+        [
+          210,
+          170,
+          0
+        ],
+        [
+          190,
+          120,
+          0
+        ],
+        [
+          0,
+          130,
+          0
+        ]
+      ]
+    }
+  ],
+  "pnp_witness_nodes": [
+    {
+      "id": "pnp_witness_01",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        63.3,
+        35.3,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_02",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        -93.4,
+        79.3,
+        3
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_03",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        154.2,
+        -132.8,
+        1
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_04",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        7.4,
+        158.0,
+        0
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_05",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        -78.5,
+        47.7,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_06",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        -85.6,
+        14.4,
+        3
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_07",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        108.4,
+        -127.8,
+        1
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_08",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        163.4,
+        175.2,
+        0
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_09",
+      "zone": "zone1_plaza_armas",
+      "position_m": [
+        41.0,
+        115.3,
+        2
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_10",
+      "zone": "zone2_iglesias",
+      "position_m": [
+        -150.3,
+        97.1,
+        3
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_11",
+      "zone": "zone3_barrio_chino",
+      "position_m": [
+        38.0,
+        -76.0,
+        1
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    },
+    {
+      "id": "pnp_witness_12",
+      "zone": "zone4_rimac_avenidas",
+      "position_m": [
+        219.2,
+        177.3,
+        0
+      ],
+      "spawn_chance": 0.08,
+      "role": "local_witness_cop",
+      "hp_percent_of_player": 75,
+      "behavior": {
+        "flee": 0.7,
+        "fight": 0.3
+      }
+    }
+  ],
+  "lighting_presets": [
+    {
+      "id": "am_garua_overcast",
+      "name_es": "Mañana de garúa",
+      "sun_intensity_lux": 18000,
+      "sun_color_k": 6500,
+      "fog_density": 0.018,
+      "sky": "overcast_grey",
+      "flashlight_recommended": false
+    },
+    {
+      "id": "pm_golden_hour",
+      "name_es": "Atardecer dorado",
+      "sun_intensity_lux": 32000,
+      "sun_color_k": 4200,
+      "fog_density": 0.008,
+      "sky": "golden",
+      "flashlight_recommended": false
+    },
+    {
+      "id": "night_street_lamps",
+      "name_es": "Noche de farolas",
+      "sun_intensity_lux": 800,
+      "sun_color_k": 3200,
+      "fog_density": 0.012,
+      "sky": "night",
+      "flashlight_recommended": true
+    }
+  ],
+  "arsenal_20": [
+    "beretta_92fs",
+    "sig_9mm",
+    "star_30m",
+    "revolver_38",
+    "s&w_357",
+    "mp5",
+    "mgp_smg",
+    "iwi_arad5",
+    "akm65",
+    "m16a2",
+    "hk_g3",
+    "m60",
+    "rpd",
+    "shotgun_12ga",
+    "grenade_launcher_40mm",
+    "paintball_launcher",
+    "sniper",
+    "molotov",
+    "crowbar",
+    "knife",
+    "gravity_gun"
+  ]
+}

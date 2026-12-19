@@ -1,0 +1,30 @@
+Key,SourceString,es-PE
+map.cs_limacentro.name,Lima Centro,Lima Centro
+map.cs_limacentro.loading,"Cargando Lima Centro… ¡oe, alista tu fierro!","Cargando Lima Centro… ¡oe, alista tu fierro!"
+map.cs_limacentro.zone.plaza,Plaza de Armas,Plaza de Armas
+map.cs_limacentro.zone.palacio,Palacio de Gobierno,Palacio de Gobierno
+map.cs_limacentro.zone.catedral,Catedral de Lima,Catedral de Lima
+map.cs_limacentro.zone.sanfrancisco,San Francisco,San Francisco
+map.cs_limacentro.zone.santodomingo,Santo Domingo,Santo Domingo
+map.cs_limacentro.zone.nazarenas,Las Nazarenas,Las Nazarenas
+map.cs_limacentro.zone.capon,Calle Capón,Calle Capón
+map.cs_limacentro.zone.barriochino,Barrio Chino,Barrio Chino
+map.cs_limacentro.zone.mercadocentral,Mercado Central,Mercado Central
+map.cs_limacentro.zone.mesaredonda,Mesa Redonda,Mesa Redonda
+map.cs_limacentro.zone.rimac,Río Rímac,Río Rímac
+map.cs_limacentro.zone.abancay,Avenida Abancay,Avenida Abancay
+map.cs_limacentro.zone.tacna,Avenida Tacna,Avenida Tacna
+map.cs_limacentro.zone.muralla,Parque de la Muralla,Parque de la Muralla
+map.cs_limacentro.callout.plaza,"¡Pelea en la Plaza de Armas, causa!","¡Pelea en la Plaza de Armas, causa!"
+map.cs_limacentro.callout.palacio,¡Están en Palacio!,¡Están en Palacio!
+map.cs_limacentro.callout.catedral,¡Francotirador en la Catedral!,¡Francotirador en la Catedral!
+map.cs_limacentro.callout.capon,¡Emboscada en Capón!,¡Emboscada en Capón!
+map.cs_limacentro.callout.mercado,¡Shotgun en el Mercado Central!,¡Shotgun en el Mercado Central!
+map.cs_limacentro.callout.rimac,¡Cruzan por el Rímac!,¡Cruzan por el Rímac!
+map.cs_limacentro.callout.abancay,"¡Combi en Abancay, cuidado!","¡Combi en Abancay, cuidado!"
+map.cs_limacentro.vendor.chifa,"¡Chifa, chaufa, wantán!","¡Chifa, chaufa, wantán!"
+map.cs_limacentro.vendor.anticuchos,"¡Anticuchos calientitos, casero!","¡Anticuchos calientitos, casero!"
+map.cs_limacentro.npc.pnp,"¡Alto, PNP!","¡Alto, PNP!"
+map.cs_limacentro.loading.tip1,La Plaza es abierta: no te quedes en la pileta.,La Plaza es abierta: no te quedes en la pileta.
+map.cs_limacentro.loading.tip2,"En Capón manda la escopeta, causa.","En Capón manda la escopeta, causa."
+map.cs_limacentro.loading.tip3,Los balcones coloniales son ruta de techo.,Los balcones coloniales son ruta de techo.
