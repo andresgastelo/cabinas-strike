@@ -21,11 +21,16 @@ map and respawn on timers. Respawn deathmatch, FFA.
   like old CS 1.6 `connect IP`.)
 - Bots run on the host. Remote players see host + each other; bot replication is v0.2 TODO.
 
-## Characters (15 = 5 apodos x 3)
-Cholo (Mototaxista / Del Mercado / Obrero), Pituco (De Miraflores / Hoodie de Marca /
-Del Club), Negro (Futbolista / Musico Criollo / Surfer Costa Verde), Chino (Del Chifa /
-Universitario / De la Bodega), Charapa (Guia del Rio / Estudiante en Lima / Hincha Verde).
-Differentiated by clothing/style, same hitbox.
+## Personajes (30, español peruano)
+Cholo (Mototaxista / Del Mercado / Obrero), **Chola** (La Casera / La Cobradora /
+La Hincha, falda y trenzas), **Andes** (El del Chullo / La Andina / El Minero, poncho
+y pollera), Chino (Del Chifa / Universitario / De la Bodega), Negro (Futbolista /
+Musico Criollo / Surfer Costa Verde), Pituco (De Miraflores / Hoodie de Marca / Del Club),
+Charapa (Guia del Rio / Estudiante en Lima / Hincha Verde).
+**Especiales meme (parodia, sin afiliación oficial):** El G-Man (terno y maletín),
+Gordon el Físico (traje naranja), Zombie de Cabina, Barney el Guachimán, Policía PNP,
+Dino, Keiko (blazer naranja), Alan (terno de mitin), Papa León XIV (sotana blanca).
+Differentiated by clothing/style, same hitbox for everyone.
 
 ## Weapons (PNP arsenal + extras, all pickups)
 Beretta 92FS, SIG Sauer, Star 30M, Revolver .38 SPL, S&W 19-5 .357, HK MP5,

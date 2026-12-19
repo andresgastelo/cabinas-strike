@@ -29,6 +29,24 @@ var CHARACTERS := [
 	{"arch":"CHARAPA","name":"Guia del Rio","desc":"Camisa quick-dry, cargo, botas. Del Amazonas a Lima.","skin":Color(0.58,0.38,0.24),"shirt":Color(0.30,0.55,0.35),"pants":Color(0.45,0.42,0.30),"hat":1,"hatc":Color(0.30,0.45,0.28),"hair":Color(0.06,0.05,0.04)},
 	{"arch":"CHARAPA","name":"Estudiante en Lima","desc":"Polo de colores, jean, mochila. Extrana el juane.","skin":Color(0.64,0.44,0.30),"shirt":Color(0.95,0.70,0.15),"pants":Color(0.20,0.28,0.48),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.05,0.04,0.04)},
 	{"arch":"CHARAPA","name":"Hincha Verde","desc":"Camiseta verde y blanca, short, gorra.","skin":Color(0.52,0.34,0.21),"shirt":Color(0.14,0.55,0.28),"pants":Color(0.94,0.94,0.94),"hat":2,"hatc":Color(0.14,0.45,0.24),"hair":Color(0.06,0.05,0.04)},
+	# CHOLA - Lima, barrio y cancha
+	{"arch":"CHOLA","name":"La Casera","desc":"Casera, ¿qué va a llevar? Falda, trenzas y mandil del mercado.","skin":Color(0.60,0.40,0.26),"shirt":Color(0.85,0.35,0.55),"pants":Color(0.45,0.20,0.55),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.06,0.04,0.04),"style":"chola"},
+	{"arch":"CHOLA","name":"La Cobradora","desc":"¡Sube, sube, al fondo hay sitio! Gorra y chaleco de combi.","skin":Color(0.55,0.36,0.22),"shirt":Color(0.95,0.75,0.15),"pants":Color(0.18,0.22,0.42),"hat":1,"hatc":Color(0.85,0.25,0.20),"hair":Color(0.07,0.05,0.04),"style":"chola"},
+	{"arch":"CHOLA","name":"La Hincha","desc":"Camiseta blanquirroja y vincha. ¡Arriba Perú, carajo!","skin":Color(0.64,0.44,0.30),"shirt":Color(0.92,0.92,0.90),"pants":Color(0.80,0.14,0.16),"hat":2,"hatc":Color(0.80,0.14,0.16),"hair":Color(0.05,0.04,0.03),"style":"chola"},
+	# ANDES - sierra peruana
+	{"arch":"ANDES","name":"El del Chullo","desc":"Chullo de colores y poncho. Del Cusco a San Miguel, pe.","skin":Color(0.58,0.38,0.24),"shirt":Color(0.72,0.22,0.18),"pants":Color(0.30,0.24,0.20),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.06,0.05,0.04),"style":"andes"},
+	{"arch":"ANDES","name":"La Andina","desc":"Pollera, manta y sombrero. Papa, quinua y puntería, causa.","skin":Color(0.62,0.42,0.28),"shirt":Color(0.85,0.30,0.45),"pants":Color(0.55,0.18,0.35),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.05,0.04,0.04),"style":"andina"},
+	{"arch":"ANDES","name":"El Minero","desc":"Casco, chaleco y botas. Baja de la mina directo a la cabina.","skin":Color(0.52,0.34,0.21),"shirt":Color(0.90,0.55,0.12),"pants":Color(0.24,0.24,0.26),"hat":4,"hatc":Color(0.95,0.85,0.15),"hair":Color(0.06,0.05,0.04),"style":"andes"},
+	# ESPECIALES - parodia meme de cabina (sin afiliación oficial)
+	{"arch":"ESPECIAL","name":"El G-Man","desc":"Terno, corbata y maletín. Despierta, causa... despierta y huele la garúa.","skin":Color(0.86,0.68,0.54),"shirt":Color(0.22,0.28,0.42),"pants":Color(0.18,0.20,0.26),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.16,0.14,0.12),"style":"gman"},
+	{"arch":"ESPECIAL","name":"Gordon el Físico","desc":"Traje naranja, lentes y pata de cabra. No habla, pero apunta.","skin":Color(0.88,0.66,0.50),"shirt":Color(0.92,0.45,0.10),"pants":Color(0.85,0.40,0.08),"hat":3,"hatc":Color(0.10,0.10,0.12),"hair":Color(0.30,0.18,0.08),"style":"gordon"},
+	{"arch":"ESPECIAL","name":"Zombie de Cabina","desc":"Tres días sin dormir en la cabina. Cerebros... y chaufa.","skin":Color(0.45,0.62,0.38),"shirt":Color(0.42,0.44,0.40),"pants":Color(0.28,0.30,0.34),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.10,0.12,0.08),"style":"zombie"},
+	{"arch":"ESPECIAL","name":"Barney el Guachimán","desc":"Guachimán de la cuadra, casco y chaleco. ¡Alto ahí, pe!","skin":Color(0.80,0.58,0.42),"shirt":Color(0.18,0.30,0.55),"pants":Color(0.14,0.18,0.30),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.12,0.08,0.05),"style":"barney"},
+	{"arch":"ESPECIAL","name":"Policía PNP","desc":"Uniforme verde de la comisaría de San Miguel. ¡Documentos!","skin":Color(0.62,0.42,0.28),"shirt":Color(0.14,0.38,0.22),"pants":Color(0.12,0.32,0.19),"hat":1,"hatc":Color(0.12,0.34,0.20),"hair":Color(0.06,0.05,0.04),"style":"policia"},
+	{"arch":"ESPECIAL","name":"Dino","desc":"Disfraz de dinosaurio de la Costa Verde. Ruge en español.","skin":Color(0.35,0.72,0.30),"shirt":Color(0.30,0.68,0.28),"pants":Color(0.26,0.60,0.24),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.20,0.55,0.20),"style":"dino"},
+	{"arch":"ESPECIAL","name":"Keiko","desc":"Blazer naranja de campaña (parodia). ¡Vamos por el respawn!","skin":Color(0.90,0.70,0.54),"shirt":Color(0.95,0.48,0.10),"pants":Color(0.20,0.20,0.24),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.08,0.06,0.05),"style":"keiko"},
+	{"arch":"ESPECIAL","name":"Alan","desc":"Terno y sonrisa de mitin (parodia). El respawn es aprista.","skin":Color(0.86,0.64,0.48),"shirt":Color(0.24,0.26,0.34),"pants":Color(0.20,0.22,0.28),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.55,0.52,0.50),"style":"alan"},
+	{"arch":"ESPECIAL","name":"Papa León XIV","desc":"Sotana blanca y solideo (parodia con respeto). Bendice el servidor.","skin":Color(0.88,0.68,0.54),"shirt":Color(0.96,0.95,0.92),"pants":Color(0.94,0.93,0.90),"hat":0,"hatc":Color(0,0,0),"hair":Color(0.80,0.78,0.75),"style":"papa"},
 ]
 
 # --- Weapons: PNP arsenal + molotov / crowbar / gravity gun / sniper ---
@@ -530,6 +548,49 @@ func build_humanoid(char_idx: int, display_name: String) -> Node3D:
 		box(Vector3(0,1.99,0.38 if c["hat"] == 1 else -0.38), Vector3(0.44,0.06,0.30), mat(c["hatc"]), false, root)
 	elif c["hat"] == 3:
 		box(Vector3(0,1.86,0.22), Vector3(0.42,0.10,0.06), mat(Color(0.08,0.08,0.10)), false, root) # sunglasses
+	# --- special style extras (parodia meme, misma hitbox) ---
+	var style: String = c.get("style", "")
+	if style in ["chola","andina"]:
+		box(Vector3(0,0.72,0), Vector3(0.78,0.62,0.62), mat(c["pants"]), false, root) # falda/pollera
+		box(Vector3(-0.30,1.55,-0.10), Vector3(0.13,0.62,0.13), mat(c["hair"]), false, root) # trenzas
+		box(Vector3(0.30,1.55,-0.10), Vector3(0.13,0.62,0.13), mat(c["hair"]), false, root)
+		if style == "andina":
+			box(Vector3(0,2.10,0), Vector3(0.72,0.08,0.72), mat(Color(0.92,0.88,0.78)), false, root) # sombrero
+			box(Vector3(0,1.28,0.20), Vector3(0.66,0.55,0.05), mat(Color(0.80,0.25,0.40)), false, root) # manta
+	if style == "andes":
+		box(Vector3(0,2.02,0), Vector3(0.54,0.30,0.54), mat(Color(0.80,0.25,0.30)), false, root) # chullo
+		box(Vector3(-0.30,1.78,0), Vector3(0.12,0.34,0.30), mat(Color(0.90,0.60,0.15)), false, root)
+		box(Vector3(0.30,1.78,0), Vector3(0.12,0.34,0.30), mat(Color(0.90,0.60,0.15)), false, root)
+		box(Vector3(0,1.30,0), Vector3(0.84,0.55,0.58), mat(Color(0.65,0.20,0.22)), false, root) # poncho
+	if style in ["gman","alan"]:
+		box(Vector3(0,1.30,0.19), Vector3(0.30,0.62,0.04), mat(Color(0.95,0.95,0.93)), false, root) # camisa
+		box(Vector3(0,1.28,0.22), Vector3(0.11,0.58,0.04), mat(Color(0.55,0.12,0.18) if style=="alan" else Color(0.15,0.25,0.45)), false, root) # corbata
+		if style == "gman":
+			box(Vector3(-0.55,0.78,0.10), Vector3(0.42,0.34,0.14), mat(Color(0.35,0.22,0.12)), false, root) # maletin
+	if style == "gordon":
+		box(Vector3(0,1.66,0.20), Vector3(0.34,0.20,0.08), mat(c["hair"]), false, root) # barba
+		box(Vector3(0,1.30,0.19), Vector3(0.34,0.40,0.04), mat(Color(0.20,0.20,0.22)), false, root) # pecho HEV
+	if style == "zombie":
+		box(Vector3(-0.44,1.42,0.42), Vector3(0.22,0.22,0.72), mat(c["skin"]), false, root) # brazos al frente
+		box(Vector3(0.44,1.42,0.42), Vector3(0.22,0.22,0.72), mat(c["skin"]), false, root)
+		box(Vector3(0,1.25,0.19), Vector3(0.40,0.34,0.04), mat(Color(0.55,0.18,0.16)), false, root)
+	if style in ["barney","policia"]:
+		box(Vector3(0,2.04,0), Vector3(0.54,0.20,0.54), mat(Color(0.16,0.28,0.50) if style=="barney" else Color(0.12,0.34,0.20)), false, root) # casco/gorra
+		box(Vector3(0,1.28,0.19), Vector3(0.58,0.52,0.05), mat(Color(0.12,0.14,0.18)), false, root) # chaleco
+		box(Vector3(-0.18,1.44,0.23), Vector3(0.14,0.14,0.03), mat(Color(0.95,0.80,0.25)), false, root) # placa
+	if style == "dino":
+		box(Vector3(0,1.86,0.34), Vector3(0.42,0.26,0.42), mat(Color(0.40,0.78,0.34)), false, root) # hocico
+		box(Vector3(0,0.85,-0.62), Vector3(0.30,0.30,0.95), mat(Color(0.28,0.62,0.26)), false, root) # cola
+		box(Vector3(0,1.35,0.19), Vector3(0.42,0.62,0.04), mat(Color(0.92,0.90,0.70)), false, root) # panza
+		for sy in [1.15,1.45,1.75]:
+			box(Vector3(0,sy,-0.24), Vector3(0.16,0.24,0.10), mat(Color(0.95,0.85,0.30)), false, root)
+	if style == "keiko":
+		box(Vector3(0,1.62,-0.16), Vector3(0.52,0.78,0.16), mat(c["hair"]), false, root) # pelo largo
+	if style == "papa":
+		box(Vector3(0,2.08,0), Vector3(0.40,0.13,0.40), mat(Color(0.97,0.96,0.94)), false, root) # solideo
+		box(Vector3(0,0.78,0), Vector3(0.72,0.95,0.56), mat(Color(0.96,0.95,0.92)), false, root) # sotana
+		box(Vector3(0,1.38,0.21), Vector3(0.07,0.30,0.03), mat(Color(0.90,0.72,0.20)), false, root) # cruz
+		box(Vector3(0,1.42,0.21), Vector3(0.20,0.07,0.03), mat(Color(0.90,0.72,0.20)), false, root)
 	# gun in hands
 	box(Vector3(0.30,1.32,0.45), Vector3(0.10,0.14,0.75), mat(Color(0.12,0.12,0.14)), false, root)
 	var l := Label3D.new()
@@ -633,13 +694,13 @@ func _build_menu() -> void:
 	melee_opt = OptionButton.new()
 	melee_opt.add_item("Pata de cabra"); melee_opt.add_item("Cuchillo")
 	melee_opt.selected = 0; row2.add_child(melee_opt)
-	vb.add_child(_lbl("Elige tu personaje (apodos peruanos, 3 por tipo):", 20, Color(1,0.9,0.6)))
-	var grid := GridContainer.new(); grid.columns = 5; vb.add_child(grid)
+	vb.add_child(_lbl("Elige tu personaje, causa: Cholo/Chola, Andes, Chino, Negro, Pituco, Charapa + Especiales meme:", 20, Color(1,0.9,0.6)))
+	var grid := GridContainer.new(); grid.columns = 6; vb.add_child(grid)
 	for i in CHARACTERS.size():
 		var c: Dictionary = CHARACTERS[i]
 		var b := Button.new()
 		b.text = c["arch"] + "\n" + c["name"]
-		b.custom_minimum_size = Vector2(190,64)
+		b.custom_minimum_size = Vector2(158,56)
 		b.toggle_mode = true
 		var idx := i
 		b.pressed.connect(func(): _select_char(idx))
