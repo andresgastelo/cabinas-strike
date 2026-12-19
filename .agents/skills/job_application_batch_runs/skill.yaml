@@ -1,0 +1,8 @@
+name: "job_application_batch_runs"
+title: "Job Application Batch Runs"
+description: "Submit a batch of job applications with duplicate checks, pre-submit verification and a detailed reconciled log, and use it whenever applying to more than one role or reporting application counts."
+category: "Work and knowledge"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

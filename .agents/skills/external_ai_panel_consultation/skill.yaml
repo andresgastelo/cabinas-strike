@@ -1,0 +1,8 @@
+name: "external_ai_panel_consultation"
+title: "External AI Panel Consultation"
+description: "Consult the user's panel of external AI assistants and report their real votes before a decision, and use it whenever the user wants the panel consulted or a majority decision."
+category: "Work and knowledge"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

@@ -1,0 +1,8 @@
+name: "paired_pc_work_sessions"
+title: "Paired PC Work Sessions"
+description: "Run a multi-step task on the user's paired computer with one owner, few approval prompts and verified end state, and use it whenever work happens on that computer or its browser tabs."
+category: "Work and knowledge"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active

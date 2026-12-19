@@ -1,0 +1,8 @@
+name: "visual_build_verification"
+title: "Visual Build Verification"
+description: "Prove a game, app or interface build looks right with real screenshots checked against the reference before claiming progress, and use it for any visual build, redesign or release."
+category: "Creation"
+include_in_prompt: true
+skill_improvement:
+  managed: true
+  status: active
