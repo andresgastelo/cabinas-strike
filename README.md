@@ -98,3 +98,24 @@ templates first: Editor → Manage Export Templates).
 ## Roadmap
 Bot replication to clients, server browser, more maps (cs_miraflores, cs_callao),
 team mode, real voice recordings, Tottus interior.
+
+## v0.4 - FFA techos, vendedores, botin raro (2026-12-18)
+- **Free-for-all vertical:** sube a techos saltando carros (techo de cabina solido),
+  cajas/escaleras, dumpsters y contenedores: Tottus/Sodimac canopy + ledge AC,
+  Hostal, Pando, Comisaria, combi, mercado (techo a techo), cancha, contenedores.
+  Escondites: sandbags, arbustos (entras y disparas), dumpsters, contenedores,
+  puestos del mercado. Spawns aleatorios incluyen techos.
+- **NPC vendedores de comida callejera (8, matables, respawn 30s):** anticuchos,
+  pancita, emoliente, salchipapa, picarones, ceviche de carretilla, menu/chicha,
+  jugos. Gritan su pregon en espanol peruano cuando pasas cerca. Al morir sueltan
+  **botin aleatorio**: salud 30%, **chaleco 15%**, granadas, armas PNP, sniper 3%,
+  **gravity gun 1%**.
+- **Chaleco raro:** un solo spawn fijo (techo de la Comisaria, 90s). La mejor
+  forma de conseguirlo es el botin de un vendedor (15%).
+- **Gravity gun rara/OP:** fuera del pool aleatorio del suelo. Un spawn en el
+  ledge del Tottus (90s) + 1% de botin NPC.
+- **Drop guns on death (CS):** al morir sueltas primaria/secundaria/granada/
+  gravity; los bots sueltan su arma; al reemplazar un arma la anterior cae al
+  suelo. Botin/drops expiran en 45s si nadie los recoge.
+- **Nombre de usuario:** se crea en el menu (3-16, letras/numeros/_), se guarda
+  en tu PC y persiste entre sesiones, sin cuenta. Sale en HUD y puntaje.

@@ -82,8 +82,11 @@ const SLOT_OF := {"mp5":0,"mgp":0,"arad":0,"akm":0,"m16":0,"g3":0,"m60":0,"rpd":
 	"beretta":1,"sig":1,"star":1,"revolver38":1,"sw357":1,"knife":2,"crowbar":2,"he":3,"flash":3,"molotov":3,"gravity":4}
 const SLOT_NAMES := ["Primaria","Secundaria","Cuchillo/Pata","Granada","Especial"]
 # Random ground guns: weighted pool (common PNP guns often, power weapons rare)
+# v0.4: gravity gun is RARE/OP - NOT in random pool. One rooftop spawn (90s) + 1% NPC loot.
 const RANDOM_POOL := ["beretta","sig","star","revolver38","mp5","mgp","mp5","mgp","arad","akm","m16","shotgun","shotgun",
-	"sw357","g3","paintball","he","flash","molotov","he","flash","molotov","sniper","m60","rpd","gl40","gravity"]
+	"sw357","g3","paintball","he","flash","molotov","he","flash","molotov","sniper","m60","rpd","gl40"]
+# NPC street-food loot: armor chance much higher than map (rare), gravity 1%
+const NPC_LOOT := [["health",30],["armor",15],["he",7],["flash",7],["molotov",6],["mp5",6],["akm",5],["shotgun",5],["beretta",5],["sw357",4],["sniper",3],["mgp",3],["arad",3],["gravity",1]]
 const MUSIC_OPTIONS := [
 	{"name":"Cumbia","file":"music_cumbia"},{"name":"Salsa","file":"music_salsa"},
 	{"name":"Reggaeton","file":"music_reggaeton"},{"name":"Peru Rock","file":"music_peru_rock"},
@@ -140,6 +143,9 @@ var deaths := 0
 var scores := {}
 
 var bots: Array = []
+var npcs: Array = []
+var roof_spots: Array = []
+var player_spawns: Array = []
 var remotes := {}
 var pickups: Array = []
 var projectiles: Array = []
@@ -181,6 +187,7 @@ var audio_cache := {}
 
 func _ready() -> void:
 	rng.randomize()
+	_load_username()
 	_make_materials()
 	_setup_audio()
 	_build_environment()
@@ -210,6 +217,23 @@ func _ready() -> void:
 		var random_ids := {}
 		for pk in pickups: random_ids[pk["id"]] = true
 		print("AUTOTEST slots OK inventory=", inventory, " distinct_pickups=", random_ids.size(), " music_options=", MUSIC_OPTIONS.size())
+		# v0.4 assertions: FFA rooftops, NPC vendors, rare armor/gravity, drop guns, username
+		assert(not ("gravity" in RANDOM_POOL))
+		assert(npcs.size() >= 8 and roof_spots.size() >= 5)
+		var armor_fixed := 0; var gravity_fixed := 0
+		for pk in pickups:
+			if pk["id"] == "armor" and not pk.get("temp", false): armor_fixed += 1
+			if pk["id"] == "gravity" and not pk.get("temp", false): gravity_fixed += 1
+		assert(armor_fixed == 1 and gravity_fixed == 1)
+		assert(_sanitize_username("  El Causa!!  ") == "El_Causa")
+		assert(_sanitize_username("ab") == "Jugador")
+		var before_pickups := pickups.size()
+		_drop_weapon_at("akm", Vector3(0,0.8,0))
+		assert(pickups.size() == before_pickups + 1 and pickups[pickups.size()-1].get("temp", false))
+		var npc0: Dictionary = npcs[0]
+		apply_damage(npc0["body"], 999.0, player_name)
+		assert(not npc0["alive"] and pickups.size() > before_pickups + 1)
+		print("AUTOTEST v0.4 OK npcs=", npcs.size(), " roofs=", roof_spots.size(), " armor_fixed=", armor_fixed, " gravity_fixed=", gravity_fixed, " username=", player_name)
 		get_tree().create_timer(3.0).timeout.connect(func(): print("AUTOTEST done frames OK"); get_tree().quit())
 
 func mat(color: Color) -> StandardMaterial3D:
@@ -350,7 +374,7 @@ func tree(pos: Vector3, palm := false) -> void:
 func car(pos: Vector3, color: Color, rot_y := 0.0) -> void:
 	var holder := Node3D.new(); holder.position = pos; holder.rotation_degrees.y = rot_y; add_child(holder)
 	box(Vector3(0,0.55,0), Vector3(1.8,0.65,4.2), mat(color), true, holder)
-	box(Vector3(0,1.05,-0.2), Vector3(1.6,0.55,2.0), mat(Color(0.12,0.16,0.20)), false, holder)
+	box(Vector3(0,1.05,-0.2), Vector3(1.6,0.55,2.0), mat(Color(0.12,0.16,0.20)), true, holder) # cabin collides: jump car->roof
 	for wx in [-0.8,0.8]:
 		for wz in [-1.35,1.35]:
 			var w := MeshInstance3D.new()
@@ -372,6 +396,59 @@ func crate(pos: Vector3, s := 1.0) -> void:
 	rb.position = pos
 	add_child(rb)
 	props.append(rb)
+
+# --- v0.4 FFA verticality: stairs/platforms/hide spots (static, potato) ---
+func _platform(pos: Vector3, size: Vector3, color: Color) -> void:
+	box(pos, size, mat(color))
+
+func _stairs(from: Vector3, dir: Vector3, steps: int, rise := 1.05, run := 1.25, width := 1.7) -> Vector3:
+	# crate-steps a player can jump (jump height ~1.07m): car -> crates -> roof
+	for i in steps:
+		var h := rise * float(i + 1)
+		var pos := from + dir * (run * float(i)) + Vector3(0, h * 0.5, 0)
+		var sz := Vector3(width, h, run) if absf(dir.z) > 0.5 else Vector3(run, h, width)
+		box(pos, sz, tex_mat("wood", 1.0))
+	return from + dir * (run * float(steps)) + Vector3(0, rise * float(steps), 0)
+
+func _dumpster(pos: Vector3, rot_y := 0.0) -> void:
+	var holder := Node3D.new(); holder.position = pos; holder.rotation_degrees.y = rot_y; add_child(holder)
+	box(Vector3(0,0.65,0), Vector3(2.2,1.3,1.25), mat(Color(0.16,0.38,0.24)), true, holder)
+	box(Vector3(0,1.38,-0.18), Vector3(2.25,0.14,0.95), mat(Color(0.12,0.30,0.19)), true, holder) # lid: step up
+	box(Vector3(0,0.65,0.64), Vector3(1.8,0.5,0.04), mat(Color(0.92,0.78,0.22)), false, holder)
+
+func _sandbags(pos: Vector3, rot_y := 0.0) -> void:
+	var holder := Node3D.new(); holder.position = pos; holder.rotation_degrees.y = rot_y; add_child(holder)
+	for row in 3:
+		for i in 4:
+			box(Vector3(-1.05 + i*0.7 + (0.18 if row==1 else 0.0), 0.22 + row*0.36, 0), Vector3(0.66,0.34,0.55), mat(Color(0.62,0.55,0.40)), true, holder)
+
+func _bush(pos: Vector3) -> void:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new(); sm.radius = 1.15; sm.height = 1.7; sm.radial_segments = 7; sm.rings = 4
+	mi.mesh = sm; mi.material_override = mat(Color(0.16,0.38,0.16)); mi.position = pos + Vector3(0,0.85,0)
+	add_child(mi) # no collide: hide inside, shoot out (meme FFA)
+
+func _food_cart(pos: Vector3, title: String, color: Color, rot_y := 0.0) -> void:
+	var holder := Node3D.new(); holder.position = pos; holder.rotation_degrees.y = rot_y; add_child(holder)
+	box(Vector3(0,0.95,0), Vector3(2.6,1.1,1.3), mat(Color(0.88,0.84,0.76)), true, holder)      # cart body
+	box(Vector3(0,1.62,0), Vector3(2.7,0.14,1.45), mat(Color(0.55,0.58,0.60)), true, holder)     # counter (stand on it)
+	box(Vector3(-1.15,2.25,0), Vector3(0.09,1.35,0.09), mat(Color(0.30,0.30,0.32)), false, holder)
+	box(Vector3(1.15,2.25,0), Vector3(0.09,1.35,0.09), mat(Color(0.30,0.30,0.32)), false, holder)
+	box(Vector3(0,2.98,0), Vector3(3.3,0.14,2.1), mat(color), true, holder)                       # umbrella/roof: sniper perch
+	for wx in [-0.95,0.95]:
+		var w := MeshInstance3D.new()
+		var cm := CylinderMesh.new(); cm.top_radius = 0.30; cm.bottom_radius = 0.30; cm.height = 0.16; cm.radial_segments = 8
+		w.mesh = cm; w.material_override = mat(Color(0.10,0.10,0.11)); w.rotation_degrees.x = 90
+		w.position = Vector3(wx,0.30,0.62); holder.add_child(w)
+	# grill/food blocks + jars (anticuchos/emoliente look)
+	for i in 5:
+		box(Vector3(-0.95 + i*0.42, 1.78, 0.32), Vector3(0.30,0.14,0.42), mat(Color(0.45,0.22,0.12) if i%2==0 else Color(0.92,0.72,0.30)), false, holder)
+	for i in 3:
+		box(Vector3(0.72 + i*0.34, 1.88, -0.38), Vector3(0.26,0.42,0.26), mat([Color(0.92,0.55,0.15),Color(0.85,0.25,0.30),Color(0.55,0.75,0.30)][i]), false, holder)
+	var l := Label3D.new()
+	l.text = title; l.font_size = 52; l.modulate = Color(1,0.92,0.55); l.outline_size = 10
+	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED; l.position = Vector3(0,3.55,0); holder.add_child(l)
+
 
 func _build_map() -> void:
 	# cs_sanmiguel REDO accurate to Street View 2355 Av. Brigida Silva de Ochoa, San Miguel, Lima.
@@ -533,6 +610,57 @@ func _build_map() -> void:
 	box(Vector3(58,3,0), Vector3(1,6,115), tex_mat("metal_gray", 20.0))
 	box(Vector3(0,2,50), Vector3(130,4,1), mat(Color(0.75,0.72,0.66)))
 
+	# === v0.4 FFA: rooftops via cars/crates, hide spots, aim-up angles ===
+	# Tottus/Sodimac canopy + ledge (gravity gun rare spawn up here)
+	_stairs(Vector3(24.6,0,-21.5), Vector3(0,0,1), 4)                       # crates by fence -> canopy height
+	_platform(Vector3(26.8,4.55,-15.5), Vector3(2.4,0.35,3.2), Color(0.45,0.47,0.50))
+	_platform(Vector3(27.9,5.35,-14), Vector3(2.2,0.3,12), Color(0.25,0.65,0.32)) # on Tottus canopy
+	_stairs(Vector3(27.6,5.5,-10.5), Vector3(0,0,1), 2, 0.95, 1.2, 1.6)
+	_platform(Vector3(27.7,7.55,-6.5), Vector3(2.0,0.35,3.4), Color(0.50,0.52,0.55)) # AC ledge nest
+	sign3d("TECHO TOTTUS", Vector3(27.5,9.0,-8), Color(0.6,1,0.7), 44, -90)
+	# Hostal roof route (west): dumpster -> crates -> roof
+	_dumpster(Vector3(1.5,0,9.0), 90)
+	_stairs(Vector3(-1.5,0,9.8), Vector3(-1,0,0), 5, 1.05, 1.35, 1.8)
+	_platform(Vector3(-9.2,5.6,12.5), Vector3(2.2,0.35,3.0), Color(0.55,0.52,0.48))
+	_stairs(Vector3(-9.2,5.8,14.6), Vector3(0,0,1), 3, 1.05, 1.3, 1.8)
+	sign3d("TECHO HOSTAL", Vector3(-3,11.2,16), Color(1,0.85,0.5), 48)
+	# Pando house roof + cancha wall perch
+	car(Vector3(-29.5,0,-21.5), Color(0.75,0.25,0.22), 0)
+	_stairs(Vector3(-31.8,0,-24.5), Vector3(0,0,-1), 5, 1.05, 1.3, 1.8)
+	_platform(Vector3(-24,2.45,-32), Vector3(4.5,0.3,1.2), Color(0.70,0.68,0.62)) # cancha crossbar perch
+	# Comisaria roof (rare armor up here)
+	_dumpster(Vector3(-31.5,0,27.5), 0)
+	_stairs(Vector3(-34.5,0,29.5), Vector3(-1,0,0), 5, 1.05, 1.35, 1.8)
+	_platform(Vector3(-42,8.75,20), Vector3(7,0.3,6), Color(0.20,0.40,0.26))
+	sign3d("TECHO COMISARIA", Vector3(-42,10.2,20), Color(0.6,1,0.7), 44)
+	# Mercado stall roofs: crate hop stall-to-stall
+	for i in 4:
+		box(Vector3(-9.2 + i*5.5,0.55,-3.2), Vector3(1.1,1.1,1.1), tex_mat("wood",1.0))
+	# Combi roof via car beside it
+	car(Vector3(12.6,0,-14), Color(0.25,0.45,0.75), 0)
+	# Hide spots: sandbags, bushes, containers, alley walls
+	_sandbags(Vector3(16,0,6), 0); _sandbags(Vector3(-6,0,-18), 90); _sandbags(Vector3(4,0,34), 0)
+	_sandbags(Vector3(-20,0,12), 45); _sandbags(Vector3(24,0,32), 90)
+	for bp in [Vector3(6,0,20),Vector3(-16,0,-8),Vector3(-34,0,4),Vector3(10,0,-24),Vector3(-8,0,42),Vector3(20,0,42),Vector3(-44,0,-28)]:
+		_bush(bp)
+	box(Vector3(-18,1.35,26), Vector3(6,2.7,2.5), mat(Color(0.20,0.45,0.65)))   # container (climb via dumpster)
+	_dumpster(Vector3(-14.2,0,26), 90)
+	box(Vector3(-18,2.85,26), Vector3(6.1,0.25,2.6), mat(Color(0.16,0.36,0.55)))
+	box(Vector3(6,1.35,-34), Vector3(6,2.7,2.5), mat(Color(0.80,0.45,0.18)))    # container NE
+	_dumpster(Vector3(9.8,0,-34), 90)
+	box(Vector3(6,2.85,-34), Vector3(6.1,0.25,2.6), mat(Color(0.65,0.36,0.14)))
+	# Street-food carts (NPC vendors spawn behind these in _spawn_npcs)
+	_food_cart(Vector3(-26,0,39.2), "ANTICUCHOS - Dona Rosa", Color(0.85,0.30,0.22))
+	_food_cart(Vector3(-4,0,39.2), "ANTICUCHOS Y PANCITA", Color(0.95,0.70,0.18))
+	_food_cart(Vector3(18,0,39.2), "EMOLIENTE - S/2", Color(0.25,0.60,0.35))
+	_food_cart(Vector3(6.5,0,-2), "SALCHIPAPA - Causa", Color(0.90,0.50,0.15), 90)
+	_food_cart(Vector3(-13,0,-1.5), "PICARONES", Color(0.75,0.30,0.55))
+	_food_cart(Vector3(-21,0,-16), "CEVICHE DE CARRETILLA", Color(0.25,0.55,0.80), 90)
+	_food_cart(Vector3(24.5,0,4), "CHICHA MORADA Y MENU", Color(0.55,0.25,0.65), -90)
+	_food_cart(Vector3(-30,0,32), "JUGOS Y SANDWICHES", Color(0.95,0.80,0.25))
+	roof_spots = [Vector3(27.7,8.2,-6.5),Vector3(-3,10.2,16),Vector3(-42,9.4,20),Vector3(-34,8.6,-27),Vector3(16,3.8,-14),Vector3(-18,3.6,26),Vector3(6,3.6,-34),Vector3(-24,3.2,-32)]
+
+
 	spawns = [Vector3(-28,1,20),Vector3(23,1,-22),Vector3(-24,1,-32),Vector3(16,1,34),Vector3(-44,1,-20),Vector3(8,1,-34),Vector3(-36,1,30),Vector3(24,1,26),Vector3(0,1,0),Vector3(-16,1,-14),Vector3(12,1,22),Vector3(-48,1,2)]
 	waypoints = spawns + [Vector3(16,1,-14),Vector3(16,1,6),Vector3(-1,1,-5),Vector3(-24,1,-18),Vector3(0,1,34),Vector3(24,1,-2),Vector3(-32,1,20),Vector3(4,1,16),Vector3(-12,1,12),Vector3(16,1,-32)]
 	var pickup_spots := [Vector3(-28,0.8,26),Vector3(-24,0.8,-28),Vector3(-30,0.8,14),Vector3(2,0.8,10),
@@ -543,9 +671,14 @@ func _build_map() -> void:
 	for spot in pickup_spots:
 		_add_pickup(RANDOM_POOL[rng.randi_range(0, RANDOM_POOL.size()-1)], spot)
 	_add_pickup("health", Vector3(-31,0.8,20)); _add_pickup("health", Vector3(26,0.8,-8))
-	_add_pickup("armor", Vector3(-31,0.8,23)); _add_pickup("armor", Vector3(-24,0.8,-36))
+	# v0.4 rare: ONE armor (comisaria roof, 90s) + ONE gravity (Tottus ledge, 90s). NPCs drop armor at 15%.
+	_add_pickup("armor", Vector3(-42,9.6,20))
+	_add_pickup("gravity", Vector3(27.7,8.4,-6.5))
+	_add_pickup(RANDOM_POOL[rng.randi_range(0, RANDOM_POOL.size()-1)], Vector3(-3,10.4,16))   # hostal roof gun
+	_add_pickup(RANDOM_POOL[rng.randi_range(0, RANDOM_POOL.size()-1)], Vector3(16,4.0,-14))   # combi roof gun
+	player_spawns = spawns + roof_spots
 
-func _add_pickup(id: String, pos: Vector3) -> void:
+func _add_pickup(id: String, pos: Vector3, temp := false) -> void:
 	var holder := Node3D.new(); holder.position = pos; add_child(holder)
 	var col := Color(0.2,0.9,0.3) if id == "health" else (Color(0.3,0.5,1) if id == "armor" else (Color(1,0.55,0.1) if id == "molotov" else (Color(0.4,0.9,1) if id == "gravity" else Color(0.16,0.16,0.18))))
 	var mi := MeshInstance3D.new()
@@ -561,9 +694,73 @@ func _add_pickup(id: String, pos: Vector3) -> void:
 	l.billboard = BaseMaterial3D.BILLBOARD_ENABLED; l.position.y = 0.75; holder.add_child(l)
 	var respawn := 20.0
 	if id in ["sniper","molotov","he","flash"]: respawn = 35.0
-	elif id == "gravity": respawn = 60.0
-	elif id in ["health","armor"]: respawn = 30.0
-	pickups.append({"id":id,"node":holder,"pos":pos,"timer":0.0,"respawn":respawn,"active":true,"mesh":mi,"label":l,"random":id not in ["health","armor"]})
+	elif id == "gravity": respawn = 90.0 # rare OP
+	elif id == "armor": respawn = 90.0 # rare
+	elif id == "health": respawn = 30.0
+	pickups.append({"id":id,"node":holder,"pos":pos,"timer":0.0,"respawn":respawn,"active":true,"mesh":mi,"label":l,"random":id not in ["health","armor","gravity"],"temp":temp,"expire":45.0})
+
+func _drop_weapon_at(id: String, pos: Vector3) -> void:
+	if id == "" or id in ["knife","crowbar"]: return # melee never drops (CS)
+	_add_pickup(id, pos + Vector3(rng.randf_range(-0.7,0.7), 0.15, rng.randf_range(-0.7,0.7)), true)
+
+func _drop_inventory(pos: Vector3) -> void:
+	for slot in [0,1,3,4]:
+		_drop_weapon_at(inventory[slot], pos)
+
+func _npc_loot(pos: Vector3) -> String:
+	var total := 0
+	for e in NPC_LOOT: total += int(e[1])
+	var roll := rng.randi_range(1, total)
+	for e in NPC_LOOT:
+		roll -= int(e[1])
+		if roll <= 0:
+			if e[0] in ["health","armor"]:
+				_add_pickup(e[0], pos + Vector3(0,0.2,0), true)
+			else:
+				_drop_weapon_at(e[0], pos)
+			return e[0]
+	_add_pickup("health", pos + Vector3(0,0.2,0), true)
+	return "health"
+
+# --- v0.4 street-food NPC vendors (killable, drop loot, respawn) ---
+var NPC_VENDORS := [
+	{"name":"Dona Rosa","food":"Anticuchos","pos":Vector3(-26,0,37.6),"char":15,"line":"¡Anticuchos, anticuchos! ¡Con papa y choclo, casero!"},
+	{"name":"Don Lucho","food":"Pancita","pos":Vector3(-4,0,37.6),"char":1,"line":"¡Pancita y rachi, recien salido, causa!"},
+	{"name":"La Emolientera","food":"Emoliente","pos":Vector3(18,0,37.6),"char":16,"line":"¡Emoliente calientito, para la garua!"},
+	{"name":"El Causa","food":"Salchipapa","pos":Vector3(5.0,0,-2),"char":0,"line":"¡Salchipapa con todas las cremas, pe!"},
+	{"name":"Dona Maria","food":"Picarones","pos":Vector3(-13,0,-3.2),"char":15,"line":"¡Picarones con miel de chancaca, caserita!"},
+	{"name":"El Chino","food":"Ceviche","pos":Vector3(-22.6,0,-16),"char":9,"line":"¡Ceviche de carretilla, leche de tigre gratis!"},
+	{"name":"La Casera","food":"Menu y chicha","pos":Vector3(26.1,0,4),"char":15,"line":"¡Menu completo con chicha morada, joven!"},
+	{"name":"Don Pepe","food":"Jugos","pos":Vector3(-30,0,30.4),"char":13,"line":"¡Jugo de papaya y sandwich de pollo!"},
+]
+
+func _spawn_npcs() -> void:
+	if npcs.size() > 0: return
+	for v in NPC_VENDORS:
+		var body := make_body(int(v["char"]), v["name"] + " - " + v["food"])
+		body.position = v["pos"]
+		body.rotation.y = rng.randf_range(0, TAU)
+		var npc := {"body":body,"name":v["name"],"food":v["food"],"line":v["line"],"home":v["pos"],"hp":60.0,"alive":true,"respawn":0.0,"shout":rng.randf_range(4,14),"bob":rng.randf_range(0,TAU)}
+		body.set_meta("npc", npc); body.set_meta("display_name", npc["name"])
+		npcs.append(npc)
+
+func _update_npcs(delta: float) -> void:
+	for npc in npcs:
+		var body: CharacterBody3D = npc["body"]
+		if not npc["alive"]:
+			npc["respawn"] -= delta
+			if npc["respawn"] <= 0:
+				npc["alive"] = true; npc["hp"] = 60.0; body.visible = true; body.position = npc["home"]
+				feed(npc["name"] + " volvio a su puesto (" + npc["food"] + ")")
+			continue
+		npc["bob"] += delta * 2.2
+		body.position = npc["home"] + Vector3(sin(npc["bob"]*0.5)*0.35, absf(sin(npc["bob"]))*0.05, 0) # serving shuffle
+		if alive and body.global_position.distance_to(player.global_position) < 9.0:
+			body.look_at(Vector3(player.global_position.x, body.global_position.y, player.global_position.z), Vector3.UP)
+			npc["shout"] -= delta
+			if npc["shout"] <= 0:
+				npc["shout"] = rng.randf_range(14, 30)
+				feed(npc["name"] + ": " + npc["line"])
 
 func build_humanoid(char_idx: int, display_name: String) -> Node3D:
 	var c: Dictionary = CHARACTERS[char_idx % CHARACTERS.size()]
@@ -693,6 +890,25 @@ func _lbl(text: String, size := 18, color := Color(1,1,1)) -> Label:
 	var l := Label.new(); l.text = text; l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color); return l
 
+func _sanitize_username(raw: String) -> String:
+	var out := ""
+	for ch in raw.strip_edges():
+		if ch == " " or ch == "-": out += "_"
+		elif ch.is_valid_identifier() or ch.is_valid_int(): out += ch
+	out = out.substr(0, 16).strip_edges()
+	while out.begins_with("_"): out = out.substr(1)
+	return out if out.length() >= 3 else "Jugador"
+
+func _load_username() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load("user://cabinas_strike.cfg") == OK:
+		player_name = _sanitize_username(str(cfg.get_value("player", "username", player_name)))
+
+func _save_username() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("player", "username", player_name)
+	cfg.save("user://cabinas_strike.cfg")
+
 func _build_menu() -> void:
 	menu = PanelContainer.new()
 	menu.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -701,11 +917,11 @@ func _build_menu() -> void:
 	var scroll := ScrollContainer.new(); menu.add_child(scroll)
 	var vb := VBoxContainer.new(); vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(vb)
-	vb.add_child(_lbl("Cabinas Strike 1.6", 52, Color(1,0.85,0.3)))
+	vb.add_child(_lbl("Cabinas Strike 1.6  v0.4", 52, Color(1,0.85,0.3)))
 	vb.add_child(_lbl("San Miguel, Lima - Tottus/Sodimac, Pando, Comisaria, Costanera. Sin comprar armas: estan tiradas en el mapa. LAN sin cuenta.", 16, Color(0.85,0.9,0.85)))
 	var row := HBoxContainer.new(); vb.add_child(row)
-	row.add_child(_lbl("Nombre: "))
-	name_edit = LineEdit.new(); name_edit.text = player_name; name_edit.custom_minimum_size.x = 220; row.add_child(name_edit)
+	row.add_child(_lbl("Nombre de usuario: "))
+	name_edit = LineEdit.new(); name_edit.text = player_name; name_edit.max_length = 16; name_edit.placeholder_text = "Tu usuario (ej. El_Causa)"; name_edit.custom_minimum_size.x = 220; row.add_child(name_edit)
 	row.add_child(_lbl("  Bots (0-32): "))
 	bots_slider = HSlider.new(); bots_slider.min_value = 0; bots_slider.max_value = 32; bots_slider.value = bot_count
 	bots_slider.custom_minimum_size.x = 180; row.add_child(bots_slider)
@@ -787,8 +1003,9 @@ func _build_hud() -> void:
 	hud.add_child(flash_rect)
 
 func start_game(mode: String) -> void:
-	player_name = name_edit.text.strip_edges()
-	if player_name == "": player_name = "Jugador"
+	player_name = _sanitize_username(name_edit.text)
+	name_edit.text = player_name
+	_save_username() # username persists between sessions, no account
 	difficulty = diff_opt.selected
 	map_idx = map_opt.selected
 	melee_choice = "knife" if melee_opt.selected == 1 else "crowbar"
@@ -815,12 +1032,13 @@ func start_game(mode: String) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	player.set_meta("display_name", player_name)
 	scores[player_name] = [0,0]
+	_spawn_npcs()
 	if is_host:
 		for i in bot_count: spawn_bot(i)
 	respawn_player()
 	apply_music(-22.0)
 	voice_line(1)
-	feed("Cabinas Strike 1.6 - " + MAP_OPTIONS[map_idx] + " - armas random en el suelo. ¡Vamos causa!")
+	feed("Cabinas Strike 1.6 v0.4 FFA - " + player_name + " - " + MAP_OPTIONS[map_idx] + ". Techos por carros/cajas, vendedores con botin, chaleco y gravity raros. ¡Vamos causa!")
 
 func spawn_bot(i: int) -> void:
 	var char_idx := rng.randi_range(0, CHARACTERS.size()-1)
@@ -840,7 +1058,8 @@ func respawn_player() -> void:
 	health = 100.0; armor = 0.0; alive = true
 	inventory = ["","beretta",melee_choice,"",""]; reset_ammo(); cur = 1
 	blind_t = 0.0
-	player.position = spawns[rng.randi_range(0,spawns.size()-1)] + Vector3(0,0.6,0)
+	var pool: Array = player_spawns if player_spawns.size() > 0 else spawns
+	player.position = pool[rng.randi_range(0,pool.size()-1)] + Vector3(0,0.6,0)
 	player.velocity = Vector3.ZERO
 	_update_viewmodel()
 
@@ -885,8 +1104,7 @@ func drop_current() -> void:
 	var id: String = inventory[cur]
 	if id == "" or cur == 2: return # melee never drops (CS knife)
 	inventory[cur] = ""
-	_add_pickup(id, player.global_position + -camera.global_transform.basis.z * 1.6 + Vector3(0,0.4,0))
-	pickups[pickups.size()-1]["random"] = false
+	_add_pickup(id, player.global_position + -camera.global_transform.basis.z * 1.6 + Vector3(0,0.4,0), true)
 	cur = 2 if inventory[1] == "" else 1
 	_update_viewmodel(); feed("Soltaste: " + WEAPONS[id]["name"])
 
@@ -924,6 +1142,7 @@ func _physics_process(delta: float) -> void:
 	_player_fire(delta)
 	if is_host:
 		for bot in bots: _bot_update(bot, delta)
+	_update_npcs(delta)
 	_update_pickups(delta, true)
 	_update_projectiles(delta)
 	_update_fires(delta)
@@ -1086,6 +1305,7 @@ func apply_damage(target: CharacterBody3D, dmg: float, attacker: String) -> void
 		health -= remaining
 		sfx("hit", -10.0, 0.8)
 		if health <= 0:
+			_drop_inventory(player.global_position + Vector3(0,0.5,0)) # CS: drop guns on death
 			alive = false; deaths += 1; respawn_t = 2.5
 			if scores.has(player_name): scores[player_name][1] += 1
 			if scores.has(attacker): scores[attacker][0] += 1
@@ -1099,12 +1319,23 @@ func apply_damage(target: CharacterBody3D, dmg: float, attacker: String) -> void
 		bot["hp"] -= dmg
 		bot["react"] = minf(bot["react"], 0.15)
 		if bot["hp"] <= 0:
+			_drop_weapon_at(bot["weapon"], target.global_position + Vector3(0,0.5,0)) # drop gun on death
 			bot["alive"] = false; bot["respawn"] = 2.5; bot["deaths"] += 1
 			target.visible = false; target.position = Vector3(0,-20,0)
 			if scores.has(bot["name"]): scores[bot["name"]][1] += 1
 			if scores.has(attacker): scores[attacker][0] += 1
 			if attacker == player_name: kills += 1; voice_line(4)
 			feed(attacker + "  ✚  " + bot["name"])
+		return
+	if target.has_meta("npc"):
+		var npc: Dictionary = target.get_meta("npc")
+		if not npc["alive"]: return
+		npc["hp"] -= dmg
+		if npc["hp"] <= 0:
+			npc["alive"] = false; npc["respawn"] = 30.0
+			var loot := _npc_loot(target.global_position + Vector3(0,0.5,0))
+			target.visible = false; target.position = Vector3(0,-20,0)
+			feed(attacker + "  ✚  " + npc["name"] + " (" + npc["food"] + ") - botin: " + ("CHALECO" if loot=="armor" else ("SALUD" if loot=="health" else WEAPONS[loot]["name"])))
 		return
 	if target.has_meta("peer_id"):
 		rpc_id(int(target.get_meta("peer_id")), "take_damage", dmg, attacker)
@@ -1206,6 +1437,10 @@ func _aoe(pos: Vector3, radius: float, dmg: float, attacker: String) -> void:
 		if bot["alive"]:
 			var d := pos.distance_to(bot["body"].global_position + Vector3(0,1,0))
 			if d < radius: apply_damage(bot["body"], dmg * (1.0 - d / (radius * 1.6)), attacker)
+	for npc in npcs:
+		if npc["alive"]:
+			var d2 := pos.distance_to(npc["body"].global_position + Vector3(0,1,0))
+			if d2 < radius: apply_damage(npc["body"], dmg * (1.0 - d2 / (radius * 1.6)), attacker)
 
 func _update_fires(delta: float) -> void:
 	for i in range(fires.size()-1, -1, -1):
@@ -1217,12 +1452,20 @@ func _update_fires(delta: float) -> void:
 		for bot in bots:
 			if bot["alive"] and f["pos"].distance_to(bot["body"].global_position) < 3.4:
 				apply_damage(bot["body"], 14.0 * delta, f["owner"])
+		for npc in npcs:
+			if npc["alive"] and f["pos"].distance_to(npc["body"].global_position) < 3.4:
+				apply_damage(npc["body"], 14.0 * delta, f["owner"])
 		if f["t"] <= 0:
 			f["node"].queue_free(); fires.remove_at(i)
 
 func _update_pickups(delta: float, can_pick: bool) -> void:
 	var t := Time.get_ticks_msec() * 0.003
-	for pk in pickups:
+	for pi in range(pickups.size()-1, -1, -1):
+		var pk: Dictionary = pickups[pi]
+		if pk.get("temp", false) and pk["active"]:
+			pk["expire"] -= delta
+			if pk["expire"] <= 0:
+				pk["node"].queue_free(); pickups.remove_at(pi); continue
 		if not pk["active"]:
 			pk["timer"] -= delta
 			if pk["timer"] <= 0:
@@ -1236,8 +1479,11 @@ func _update_pickups(delta: float, can_pick: bool) -> void:
 		pk["node"].position.y = pk["pos"].y + sin(t + pk["pos"].x) * 0.12
 		if can_pick and alive and player.global_position.distance_to(pk["pos"]) < 1.7:
 			if _give_pickup(pk["id"]):
-				pk["active"] = false; pk["timer"] = pk["respawn"]; pk["node"].visible = false
 				sfx("pickup", -8.0)
+				if pk.get("temp", false):
+					pk["node"].queue_free(); pickups.remove_at(pi) # dropped/loot: gone once taken
+				else:
+					pk["active"] = false; pk["timer"] = pk["respawn"]; pk["node"].visible = false
 
 func _give_pickup(id: String) -> bool:
 	if id == "health":
@@ -1252,6 +1498,8 @@ func _give_pickup(id: String) -> bool:
 		ammo[id][1] += WEAPONS[id]["res"] / 2
 		feed("Municion: " + WEAPONS[id]["name"]); return true
 	var replaced: String = inventory[slot]
+	if replaced != "" and replaced != id and in_game and alive:
+		_drop_weapon_at(replaced, player.global_position + Vector3(0,0.4,0))
 	inventory[slot] = id
 	ammo[id] = [WEAPONS[id]["mag"], WEAPONS[id]["res"]]
 	cur = slot
@@ -1270,6 +1518,7 @@ func _bot_update(bot: Dictionary, delta: float) -> void:
 		bot["respawn"] -= delta
 		if bot["respawn"] <= 0:
 			bot["alive"] = true; bot["hp"] = 100.0
+			bot["weapon"] = ["beretta","mp5","akm","arad","mgp","shotgun","m16","sig"][rng.randi_range(0,7)]
 			body.visible = true
 			body.position = spawns[rng.randi_range(0,spawns.size()-1)] + Vector3(0,0.6,0)
 		return
@@ -1361,7 +1610,7 @@ func _update_hud() -> void:
 		slots += ("[" + str(i+1) + "]" + (WEAPONS[inventory[i]]["name"].split(" ")[0] if inventory[i] != "" else "-") + "  ")
 	var ammo_text := "∞" if w["mag"] == 0 else str(ammo[id][0]) + " / " + str(ammo[id][1])
 	var state := "" if alive else "  MUERTO - respawn en %.1f" % respawn_t
-	hud_label.text = "❤ %d   🛡 %d   |   %s   %s%s%s\n%s" % [maxi(0,int(health)), int(armor), w["name"], ammo_text, "  RECARGANDO..." if reload_t > 0 else "", state, slots]
+	hud_label.text = "%s   ❤ %d   🛡 %d   |   %s   %s%s%s\n%s" % [player_name, maxi(0,int(health)), int(armor), w["name"], ammo_text, "  RECARGANDO..." if reload_t > 0 else "", state, slots]
 	score_label.visible = Input.is_key_pressed(KEY_TAB)
 	if score_label.visible:
 		var lines := ["PUNTAJE - Cabinas Strike 1.6 / cs_sanmiguel (FFA)"]
