@@ -1,0 +1,33 @@
+Key,SourceString,es-PE
+map.cs_barranco.name,Barranco,Barranco
+map.cs_barranco.loading,"Cargando Barranco… ¡oe, alista tu fierro!","Cargando Barranco… ¡oe, alista tu fierro!"
+map.cs_barranco.zone.puente,Puente de los Suspiros,Puente de los Suspiros
+map.cs_barranco.zone.bajada,Bajada de Baños,Bajada de Baños
+map.cs_barranco.zone.parque,Parque Municipal,Parque Municipal
+map.cs_barranco.zone.iglesia,Iglesia La Santísima Cruz,Iglesia La Santísima Cruz
+map.cs_barranco.zone.grau,Avenida Grau,Avenida Grau
+map.cs_barranco.zone.osma,Pedro de Osma,Pedro de Osma
+map.cs_barranco.zone.metropolitano,Metropolitano,Metropolitano
+map.cs_barranco.zone.comisaria,Comisaría PNP,Comisaría PNP
+map.cs_barranco.zone.yuyos,Playa Los Yuyos,Playa Los Yuyos
+map.cs_barranco.zone.barranquito,Playa Barranquito,Playa Barranquito
+map.cs_barranco.zone.malecon,Malecón,Malecón
+map.cs_barranco.callout.puente,"¡Están en el puente, causa!","¡Están en el puente, causa!"
+map.cs_barranco.callout.bajada,¡Bajan por la Bajada de Baños!,¡Bajan por la Bajada de Baños!
+map.cs_barranco.callout.parque,¡Pelea en el parque!,¡Pelea en el parque!
+map.cs_barranco.callout.iglesia,¡Francotirador en la iglesia!,¡Francotirador en la iglesia!
+map.cs_barranco.callout.grau,"¡Combi en Grau, cuidado!","¡Combi en Grau, cuidado!"
+map.cs_barranco.callout.playa,¡Están en la arena!,¡Están en la arena!
+map.cs_barranco.vendor.anticuchos,"¡Anticuchos, anticuchos!","¡Anticuchos, anticuchos!"
+map.cs_barranco.vendor.emoliente,¡Emoliente calientito!,¡Emoliente calientito!
+map.cs_barranco.vendor.salchipapa,"¡Salchipapa, oe!","¡Salchipapa, oe!"
+map.cs_barranco.vendor.picarones,¡Picarones con miel!,¡Picarones con miel!
+map.cs_barranco.vendor.ceviche,¡Ceviche de carretilla!,¡Ceviche de carretilla!
+map.cs_barranco.vendor.chicha,¡Chicha morada helada!,¡Chicha morada helada!
+map.cs_barranco.vendor.raspadilla,"¡Raspadilla, raspadilla!","¡Raspadilla, raspadilla!"
+map.cs_barranco.vendor.churros,¡Churros recién hechos!,¡Churros recién hechos!
+map.cs_barranco.lighting.garua,Mañana de garúa,Mañana de garúa
+map.cs_barranco.lighting.dorada,Hora dorada,Hora dorada
+map.cs_barranco.lighting.noche,Noche de faroles — linterna con F,Noche de faroles — linterna con F
+map.cs_barranco.hint.hijack,"Sube y maneja: combis, taxis y mototaxis","Sube y maneja: combis, taxis y mototaxis"
+map.cs_barranco.hint.rooftop,Salta por los carros para llegar a los techos,Salta por los carros para llegar a los techos
