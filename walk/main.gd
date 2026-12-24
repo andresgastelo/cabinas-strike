@@ -436,6 +436,30 @@ func build_props() -> void:
 			f.add_child(l)
 	src.free()
 
+func cab(x: float, y: float, h := 0.0) -> Vector3:      # cabina floor plan: x along the front, y into the shop
+	return Transform3D(Basis(Vector3.UP, Z.cabina[2]), g(Z.cabina, 0.006)) * Vector3(x, h, -y)
+
+func build_cabina() -> void:
+	var f := layer("CABINA_walk_in")
+	var s: Node3D = (load("res://cabina/cabina.glb") as PackedScene).instantiate()
+	s.transform = Transform3D(Basis(Vector3.UP, Z.cabina[2]), g(Z.cabina, 0.006))      # 6 mm above the sidewalk
+	f.add_child(s)
+	for mi in s.find_children("*", "MeshInstance3D", true, false):
+		if not String(mi.name).begins_with("DECO"): solid_mesh(mi)
+		batch("Cabina", mi.mesh, mi.global_transform)
+		mi.mesh = null
+	flush_batches(f, 0.0)
+	for n in s.find_children("LIGHT_*", "", true, false):
+		var l := OmniLight3D.new()
+		l.light_color = Color(0.86, 0.95, 1.0)
+		l.light_energy = 1.3
+		l.omni_range = 5.5
+		l.omni_attenuation = 1.3
+		l.distance_fade_enabled = true
+		l.distance_fade_begin = 40.0
+		f.add_child(l)
+		l.global_position = n.global_position - Vector3(0, 0.15, 0)
+
 func put(d: Dictionary, nm: String, t: Transform3D) -> void:
 	var k := [nm, floori(t.origin.x / 120.0), floori(t.origin.z / 120.0)]
 	if not d.has(k): d[k] = []
@@ -543,6 +567,7 @@ func _ready() -> void:
 	build_heroes()
 	build_fill()
 	build_props()
+	build_cabina()
 	build_player()
 	print("BUILT in %d ms, lots %d" % [Time.get_ticks_msec() - t, Z.lots.size()])
 	for a in OS.get_cmdline_user_args():
@@ -564,6 +589,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 			KEY_1: go("estacio")
 			KEY_2: go("comisaria")
 			KEY_3: go("mercado")
+			KEY_4: player.position = cab(1.6, -3.5, 0.3)
 
 func _physics_process(dt: float) -> void:
 	if player == null: return
@@ -582,7 +608,7 @@ func _physics_process(dt: float) -> void:
 	player.move_and_slide()
 	if player.position.y < -20.0: go("estacio")
 	if not auto and Engine.get_physics_frames() % 20 == 0:
-		hud.text = "%s\n%d FPS   WASD move, Shift run, Space jump, 1 2 3 places, Esc mouse" % [street(), Engine.get_frames_per_second()]
+		hud.text = "%s\n%d FPS   WASD move, Shift run, Space jump, 1 2 3 4 places, Esc mouse" % [street(), Engine.get_frames_per_second()]
 
 # ---------- automatic checks ----------
 func walktest() -> void:
@@ -632,6 +658,25 @@ func walktest() -> void:
 		var d := Vector2(player.position.x - a.x, player.position.z - a.z).length()
 		ok = ok and d < 29.0 and player.position.y > -0.05
 		print("WALL %s: started %.2f, stopped after %.1f m (30 m if nothing stops it), height %.2f, facade expected at %.1f m" % [t[0], a.y, d, player.position.y, t[2]])
+	# in through the cabina front door, past the counter and every row, out of the back and in again
+	auto_dir = Vector3.ZERO
+	player.position = cab(1.6, -3.5, 0.3)
+	var bad := 0
+	for w in [[1.6, 1.0], [-0.35, 1.5], [-0.3, 3.3], [-1.95, 3.5], [-1.95, 6.9], [-1.9, 7.5], [1.9, 7.6], [1.6, 8.3], [1.6, 14.0], [1.6, 8.3], [1.95, 7.6], [1.95, 4.2], [1.6, 1.0], [1.6, -3.5]]:
+		var n := 0
+		while n < 300:
+			var d := cab(w[0], w[1]) - player.position
+			d.y = 0
+			if d.length() < 0.15: break
+			auto_dir = d.normalized() * 3.0
+			await get_tree().physics_frame
+			n += 1
+		if n >= 300:
+			bad += 1
+			print("CABINA stuck going to ", w, " at ", player.position)
+			player.position = cab(w[0], w[1], 0.1)
+	ok = ok and bad == 0
+	print("CABINA front door to back yard and back: stuck %d" % bad)
 	# push against 60 random filler houses
 	var through := 0
 	for i in 60:
@@ -663,6 +708,8 @@ func views() -> Array:
 		r.append(["route%d" % r.size(), a, (v2(q[0][i + 8]) - a).normalized()])
 	r.append(["comisaria", v2(Z.stops.comisaria) + Vector2(6, -3), Vector2(-0.8, 0.6)])
 	r.append(["mercado", v2(Z.stops.mercado) + Vector2(-6, -1), Vector2(0.8, 0.6)])
+	for q in [["cabina_street", cab(4.5, -6.5), cab(0, 2)], ["cabina_in", cab(1.7, 0.6), cab(-1.2, 7)], ["cabina_back", cab(-1.9, 7.6), cab(1.0, 0)]]:
+		r.append([q[0], Vector2(q[1].x, -q[1].z), Vector2(q[2].x - q[1].x, -(q[2].z - q[1].z)).normalized()])
 	for k in ["PROP_KIOSK", "PROP_BUS_STOP"]:        # street props, seen from about 6 m
 		for p in Z.props:
 			if p[0] == k and v2([p[1], p[2]]).distance_to(v2(Z.stops.mercado)) < 260.0:

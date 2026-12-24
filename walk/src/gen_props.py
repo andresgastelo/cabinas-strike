@@ -5,7 +5,7 @@ SIZE = dict(KIOSK=1.3, BUS_STOP=2.4, HELADERO_CART=1.2, EMOLIENTE_CART=1.1, SECU
 def seg(p, a, b):
     dx, dy = b[0] - a[0], b[1] - a[1]; q = dx * dx + dy * dy or 1; t = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / q)); return math.dist(p, (a[0] + t * dx, a[1] + t * dy))
 rd = lambda p, r: min(seg(p, a, b) for a, b in zip(r['pts'], r['pts'][1:]))
-near = [p[:2] for p in Z['poles'] + Z['trees']]; busy = []; heroes = list(Z['stops'].values())
+near = [p[:2] for p in Z['poles'] + Z['trees']]; busy = []; heroes = list(Z['stops'].values()); C = Z['cabina']; busy.append(((C[0], C[1]), 4.2))      # keep the cabina door clear
 def free(p, k, hero=19):
     s = SIZE.get(k, .5)
     return all(math.dist(p, q) > s + .5 for q in near) and all(math.dist(p, q[0]) > s + q[1] + .6 for q in busy) and all(math.dist(p, h) > hero for h in heroes) and all(rd(p, r) > r['w'] / 2 + min(s, .75) * .9 for r in R)

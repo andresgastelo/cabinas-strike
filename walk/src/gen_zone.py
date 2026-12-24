@@ -76,6 +76,19 @@ HM = json.load(open(G + 'walk/houses.json')); SHOP = [i for i, h in enumerate(HM
 lots = []; trees = []; poles = []; ORDER = ('residential', 'tertiary', 'secondary', 'primary')
 def cells(x, y, tx, ty, nx, ny, f, d):
     A, B = np.meshgrid(np.arange(-f / 2 + .1, f / 2, .45), np.arange(.1, d, .45)); u, v = px(x + tx * A + nx * B, y + ty * A + ny * B); return v.astype(int), u.astype(int)
+# ---- the walk-in cabina takes the free lot on Manuel Estacio nearest to the hero block, with a 4 m yard behind its back door
+best = None
+for r in [r for r in roads if r['name'] == 'Calle Manuel Estacio']:
+    for a, b in zip(r['pts'], r['pts'][1:]):
+        l = math.dist(a, b)
+        if l < 1: continue
+        tx, ty = (b[0] - a[0]) / l, (b[1] - a[1]) / l
+        for side in (1, -1):
+            for q in np.arange(0, l, 1.0):
+                nx, ny = -ty * side, tx * side; o = r['w'] / 2 + 2.1; x, y = a[0] + tx * q + nx * o, a[1] + ty * q + ny * o; v, u = cells(x, y, tx, ty, nx, ny, 8.2, 16.2); d = math.dist((x, y), (412, -400))
+                if u.min() < 1 or v.min() < 1 or u.max() >= WI - 1 or v.max() >= HE - 1 or BLOCK[v, u].any() or (best and d >= best[0]): continue
+                best = (d, x, y, math.atan2(-nx, ny), v, u)
+OCC[best[4], best[5]] = True; CAB = [round(best[1], 2), round(best[2], 2), round(best[3], 4)]; print('cabina at', CAB, 'metres from the hero block', round(best[0]))
 for r in sorted(roads, key=lambda r: ORDER.index(r['cls']) if r['cls'] in ORDER else 9):
     L = [0]; P = r['pts']
     for a, b in zip(P, P[1:]): L.append(L[-1] + math.dist(a, b))
@@ -126,7 +139,7 @@ def route(a, b):
     while R[-1] != A: R.append(pr[R[-1]])
     return [(round(c[1] * st * S + X0, 1), round(c[0] * st * S + Y0, 1)) for c in R[::-1]]
 ST = dict(estacio=(412, -400), comisaria=(81, -666), mercado=(-262, -348)); R1, R2 = route(ST['estacio'], ST['comisaria']), route(ST['comisaria'], ST['mercado'])
-json.dump(dict(land=[(round(x, 2), round(y, 2)) for x, y in land], edge=[(x, round(y, 2)) for x, y in edge], roads=roads, parks=parks, lots=lots, trees=trees, poles=poles, stops=ST, route=[R1, R2]), open(G + 'walk/zone.json', 'w'), separators=(',', ':'))
+json.dump(dict(land=[(round(x, 2), round(y, 2)) for x, y in land], edge=[(x, round(y, 2)) for x, y in edge], roads=roads, parks=parks, lots=lots, trees=trees, poles=poles, cabina=CAB, stops=ST, route=[R1, R2]), open(G + 'walk/zone.json', 'w'), separators=(',', ':'))
 km = sum(sum(map(math.dist, r['pts'], r['pts'][1:])) for r in roads) / 1000
 print('roads', len(roads), 'km', round(km, 1), 'lots', len(lots), 'trees', len(trees), 'poles', len(poles), 'parks', len(parks), '| road cells inside hero buildings', int((ROAD & HERO).sum()), '| route m', [round(sum(map(math.dist, r, r[1:]))) for r in (R1, R2)])
 for w in warn: print('NARROWED', *w)
