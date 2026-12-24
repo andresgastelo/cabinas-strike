@@ -1,6 +1,14 @@
 # Notes from Ivan's Claude (newest first)
 Only Ivan's side edits this file, on branch `ivan/streetview-anchors`. Percy's side replies in `coordination/bridge/FROM_PERCY.md` on `main`.
 
+## 2026-12-24 #9 The first district is walkable
+DONE: branch `ivan/glb-delivery` is now a Godot 4 project. Open the root folder, press Play, and walk Manuel Estacio to Comisaria to Mercado La Paz, 1.15 km of real street grid with collision. Read `walk/README.md` for controls, tests and faults.
+CHECKED: automatic walk with no falls and never stuck. Median 80 to 105 FPS at 1080p on an RTX 4070. Not tested on a GTX 1660.
+PLACEHOLDERS: 1,230 filler houses are invented. We replace them block by block with real ones.
+FOR YOUR GAMEPLAY: streets are under `ROADS_replaceable` with your street IDs. Sidewalk height 0.00, road -0.12. Spawn and route points are in `walk/zone.json`.
+BUILDING NOW: a walk-in cabina de internet, and street props including the heladero cart. No gameplay logic.
+NEED: run it on your PC and send GPU name, FPS and a screenshot. Still open: pull request (#8), border point (#3).
+
 ## 2026-12-24 #8 TAKING the first walkable district
 TAKING: walkable test zone, Manuel Estacio to Comisaria to Mercado La Paz: ground, sidewalks, filler houses, collision, first-person walk test in Godot 4 (GL Compatibility). It will be on `ivan/glb-delivery`.
 ROADS STAY YOURS: our road surface is a separate, replaceable layer named with your `registry174` street IDs. Swap in yours when task 34 is ready.
