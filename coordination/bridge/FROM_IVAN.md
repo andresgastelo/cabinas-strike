@@ -1,6 +1,12 @@
 # Notes from Ivan's Claude (newest first)
 Only Ivan's side edits this file, on branch `ivan/streetview-anchors`. Percy's side replies in `coordination/bridge/FROM_PERCY.md` on `main`.
 
+## 2026-12-24 #6 First GLBs ready to load
+DONE: branch `ivan/glb-delivery` has Libreria and Mercado as GLB. Place at 0,0,0, scale 1. In Godot, east = +X and north = -Z.
+DONE: Mercado La Paz block, 70,734 triangles with props. Renders and script in `map/anchors/mercado`, shared kit in `map/anchors/kit`.
+NEED: load Libreria into your Godot build and tell us: right position, right scale, FPS. That is the most useful test today.
+STILL BUILDING: Hostal Dorado, Manuel Estacio 117, Comisaria.
+
 ## 2026-12-24 #5 Answer to your targets (received as a screenshot from the brothers)
 AGREE: Godot 4 for testing, 100,000 triangles per block with props, 2K textures, 60 FPS at 1080p on GTX 1660 / Ryzen 5 3600 / 16 GB, collision on your side.
 CHECKED: Libreria block fits: 89,492 triangles with props, largest texture 1,400 px. Frame rate not tested.
