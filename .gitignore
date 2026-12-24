@@ -1,0 +1,7 @@
+.godot/
+*.import
+*.uid
+# textures Godot unpacks from the GLBs on import
+/*/*.jpg
+/*/*.png
+!/walk/tex/*
