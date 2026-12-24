@@ -9,11 +9,12 @@ Controls: WASD, Shift run, Space jump, 1 / 2 / 3 jump to Estacio / Comisaria / M
 
 ## Checked on 2026-12-24
 - `-- --walktest`: Estacio to Comisaria 558 m and Comisaria to Mercado 594 m, no falls, never stuck. The three hero blocks and 60 of 60 sampled filler houses stop the player.
-- `-- --fps`: median 80 to 105 FPS, slowest 1% 30 to 40, 1920x1080, RTX 4070, with other programs running. NOT tested on the GTX 1660 target.
+- `-- --fps`: median 82 to 110 FPS, slowest 1% 31 to 51, 1920x1080, RTX 4070, with other programs running. NOT tested on the GTX 1660 target.
+- Occlusion culling (one box occluder per filler house) works in GL Compatibility: with it off, the same run gave 45 to 77 FPS. Six comparison views were identical with it on and off. Turn it off with `-- --no-occlusion`.
 
 ## Known faults
 - The 1,230 filler houses are invented placeholders, not the real buildings of those lots. Only the hero blocks come from street photos.
 - Block interiors are empty ground. No interiors, vehicles, NPCs or sound yet. Trees are crude.
 - Avenida La Paz is 10.5 m wide instead of 13.6 m, because the Mercado facade would touch the road. Road widths are estimates from lane counts.
 - Ground is flat. The map edge is a plain wall, with a simple cliff and sea to the south.
-- Up to 1.7 million triangles in view: needs occlusion culling or simpler distant houses for the GTX 1660.
+- Up to 860,000 triangles in view: distant houses still need simpler versions for the GTX 1660.

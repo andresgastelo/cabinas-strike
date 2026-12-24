@@ -3,6 +3,8 @@ extends Node3D
 # Built at load from walk/zone.json. Map metres: x east, y north. Godot: (x, height, -y).
 # Tests: godot --path . -- --walktest | --shots=DIR | --fps
 const ROAD_Y := -0.12          # sidewalk top is 0, the level the hero buildings were made for
+const CELL := 60.0
+const FLOORS := [2, 3, 3, 2, 3, 2, 4, 3, 4, 3, 4, 1]   # storeys of HOUSE_00..11, for the occluders
 const HEROES := ["estacio_117", "comisaria", "mercado"]
 const NO_COLLIDE := ["cable", "leaf", "glass", "net", "grime", "streak", "dry", "yucca", "curt"]
 var Z: Dictionary
@@ -288,13 +290,20 @@ func build_fill() -> void:
 	for l in Z.lots:
 		var nm := "HOUSE_%02d" % int(l[5])
 		var b := Basis(Vector3.UP, l[2]) * Basis.from_scale(Vector3(l[3], 1, l[4]))
-		batch("Houses_%d_%d" % [floori(l[0] / 120.0), floori(l[1] / 120.0)], meshes[nm][0], Transform3D(b, g(l)))
+		batch("Houses_%d_%d" % [floori(l[0] / CELL), floori(l[1] / CELL)], meshes[nm][0], Transform3D(b, g(l)))
 		var c := CollisionShape3D.new()
 		var bs := BoxShape3D.new()
 		bs.size = Vector3(8.0 * l[3], 14.0, 12.0 * l[4])
 		c.shape = bs
 		c.transform = Transform3D(Basis(Vector3.UP, l[2]), g(l, 7.0)) * Transform3D(Basis(), Vector3(0, 0, -6.0 * l[4]))
 		body.add_child(c)
+		var h: float = 2.9 + 2.65 * (FLOORS[int(l[5])] - 1)      # hides what stands behind the house
+		var oc := OccluderInstance3D.new()
+		var ob := BoxOccluder3D.new()
+		ob.size = Vector3(8.0 * l[3] - 0.1, h, 12.0 * l[4] - 0.8)
+		oc.occluder = ob
+		oc.transform = Transform3D(Basis(Vector3.UP, l[2]), g(l, h / 2.0)) * Transform3D(Basis(), Vector3(0, 0, -6.0 * l[4]))
+		f.add_child(oc)
 	flush_batches(f, 600.0)
 	for p in Z.trees: put(groups, "PROP_TREE", Transform3D(Basis(Vector3.UP, p[2]).scaled(Vector3.ONE * p[3]), g(p)))
 	for p in Z.poles:
@@ -440,6 +449,7 @@ func _ready() -> void:
 		if a == "--walktest": walktest()
 		elif a.begins_with("--shots="): shots(a.trim_prefix("--shots="))
 		elif a == "--fps": fps()
+		elif a == "--no-occlusion": get_viewport().use_occlusion_culling = false
 	if not auto: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(ev: InputEvent) -> void:
