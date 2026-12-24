@@ -1,0 +1,5 @@
+import sys; exec(open(sys.argv[sys.argv.index('--')+1]+'/tools/kit.py',encoding='utf-8').read())
+s=Side('BLD_Test',11); module(s,-9,shops=GEN1) if 'GEN1' in globals() else module(s,-9,shops=[(.4,3.4,'shut','blue',None,0),(11.7,14.6,'open','orange','s_multi',.6)])
+g=Side('ROAD',0); g.q('asphalt',[(-60,-10,0),(60,-10,0),(60,9,0),(-60,9,0)]); g.box('sidewalk',-60,60,9,14,-.1,.15); stripe(g,-30,30,0,.12,'painty')
+car('VEH_1',-4,7,math.radians(-90),'car1'); pole(6,9.5,-1); tree(12,10,5)
+finish('kit_test',-12.0843402,-77.0774185,27.2,{'front':((0,0,2.5),90,80,4)})
