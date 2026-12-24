@@ -979,6 +979,17 @@ func shots(dir: String) -> void:
 	auto = true
 	set_physics_process(false)
 	hud.visible = false
+	for a in OS.get_cmdline_user_args():           # --cams=FILE: [name, x, y, eye height, target x, y, height] list
+		if not a.begins_with("--cams="): continue
+		for c in JSON.parse_string(FileAccess.get_file_as_string(a.trim_prefix("--cams="))):
+			var from := Vector2(c[1], c[2])
+			var to := Vector2(c[4], c[5])
+			look(from, (to - from).normalized(), atan2(c[6] - c[3], from.distance_to(to)))
+			player.position.y = c[3] - 1.64
+			for i in 14: await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("%s/cam_%s.png" % [dir, c[0]])
+		only = "none"
 	for v in views():
 		if only != "" and not v[0] in only.split(","): continue
 		look(v[1], v[2], 0.04)
