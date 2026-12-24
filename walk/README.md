@@ -4,9 +4,9 @@ Controls: WASD, Shift run, Space jump, Esc frees the mouse. Places: 1 Manuel Est
 
 - `zone.json`: 77 km of streets, about 8,400 filler lots, 210 real outlines of big buildings, parks, paths, walls, trees, poles and test routes, made by `src/gen_zone.py` from OpenStreetMap data ((c) OpenStreetMap contributors, ODbL). It also reads `data/landmarks.json` and `data/landmarks2.json` in the work folder (reserved sites).
 - `houses.glb`: 40 filler house types, a pole and two trees, made by `src/build_houses.py`.
-- `../street_props/street_props.glb`: 16 street props, about 6,350 placed by `src/gen_props.py` (run it after `gen_zone.py`), with real street names on the corner plates.
+- `../street_props/street_props.glb`: 16 street props, about 6,300 placed by `src/gen_props.py` (run it after `gen_zone.py`), with real street names on the corner plates.
 - `surface.gdshader`: dust, rain streaks, stains, road patches and lawn by world position. `facade.gdshader`: cheap far houses and big buildings known only by outline.
-- Landmarks built from photos: `estacio_117`, `comisaria`, `mercado`, `hostal_dorado`, `libreria_block_887`, `plaza_west` (Ripley, Cineplanet), `plaza_east` (Wong, Zara), `open_plaza`. `media_luna` comes from a satellite view only. Each new folder has a README with what is guessed.
+- Landmarks built from photos: `estacio_117`, `comisaria`, `mercado`, `hostal_dorado`, `libreria_block_887`, `plaza_west` (Ripley, Cineplanet), `plaza_east` (Wong, Zara), `open_plaza`, `shopping_maestro`, `huaca_towers` (28 towers, one photo, the rest repeats its style). `media_luna` comes from a satellite view only. Each new folder has a README with what is guessed.
 - `../cabina/cabina.glb`: walk-in cabina de internet on Calle Manuel Estacio, an invented shop. `SPAWN_*` empties mark places for the owner and players.
 - `main.gd`: ground, collision and far shapes always exist. Detailed houses, props and signs load in 60 m cells within 170 m of the player, a little each frame. After a teleport call `settle()`. Nodes: `ROADS_replaceable` (street IDs from registry174), `SIDEWALKS`, `EDGES`, `HEROES`, `FILL_placeholder_houses`, `Cell_x_y`.
 - Heights: sidewalk 0.00, road -0.12.
@@ -18,6 +18,8 @@ Controls: WASD, Shift run, Space jump, Esc frees the mouse. Places: 1 Manuel Est
 - For a weaker PC start Godot with `--rendering-method gl_compatibility` (lighter, no contact shadows; this look is not checked there).
 
 ## Known faults
+- Invented houses still stand in front of Shopping Center San Miguel, Maestro and the Huaca towers' entrance portal. Next fix: keep those fronts free, as `FORE` does for the malls in `src/gen_zone.py`.
+- Padre Urraca, Rio Ucayali and Calle Parque Principal narrow to about 4 m beside the Huaca towers, where the tower outlines touch the street.
 - Filler houses are invented placeholders, not the real buildings of those lots. The 210 big buildings have real outlines but invented fronts, and mostly guessed heights.
 - Block interiors are empty ground. Only the cabina has an interior. No vehicles, NPCs or sound. Prop positions follow simple rules, not the real ones.
 - Avenida La Paz is 10.5 m wide instead of 13.6 m, because the Mercado facade would touch the road. Road widths are estimates from lane counts. No zebra crossings or traffic lights yet.
