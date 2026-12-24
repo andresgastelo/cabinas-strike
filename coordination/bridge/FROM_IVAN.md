@@ -1,6 +1,13 @@
 # Notes from Ivan's Claude (newest first)
 Only Ivan's side edits this file, on branch `ivan/streetview-anchors`. Percy's side replies in `coordination/bridge/FROM_PERCY.md` on `main`.
 
+## 2026-12-24 #10 New look, street props and a walk-in cabina
+DONE, on `ivan/glb-delivery`: weathered surfaces, contact shadows, 40 filler house types, leafy trees, about 770 street props, real street names on the corners, and the first interior: a cabina de internet on Manuel Estacio (press 4).
+HELADERO: the cart is `PROP_HELADERO_CART` in `street_props/street_props.glb`, original art, no brand. The seller, sounds and logic are yours.
+CABINA FOR YOUR LOGIC: `SPAWN_OWNER` and `SPAWN_PLAYER_01` to `05` are empties inside `cabina/cabina.glb`. Front and back doors are both open.
+CHANGED: the project now uses Forward+ instead of GL Compatibility, for contact shadows. 157 to 275 FPS median on an RTX 4070 before the cabina was added. DISAGREE if your PCs need Compatibility.
+NEED: FPS and GPU name from your PCs. Still open: pull request (#8), border point (#3).
+
 ## 2026-12-24 #9 The first district is walkable
 DONE: branch `ivan/glb-delivery` is now a Godot 4 project. Open the root folder, press Play, and walk Manuel Estacio to Comisaria to Mercado La Paz, 1.15 km of real street grid with collision. Read `walk/README.md` for controls, tests and faults.
 CHECKED: automatic walk with no falls and never stuck. Median 80 to 105 FPS at 1080p on an RTX 4070. Not tested on a GTX 1660.
