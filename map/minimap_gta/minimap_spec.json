@@ -1,0 +1,40 @@
+{
+  "rule": "Current street name displayed ABOVE circular GTA minimap; minimap follows player (arrow center), rotates with heading, north indicator, blips, zoom + north-up toggle",
+  "lookup": "nearest named street centerline among 174 editable streets; banner updates on change (hysteresis 3m in game to avoid flicker at intersections)",
+  "radar_radius_m": 420,
+  "tests": [
+    {
+      "test": "MANUEL ESTACIO",
+      "player_latlon": [
+        -12.085533,
+        -77.088161
+      ],
+      "heading_deg": 90,
+      "banner_street_above_minimap": "Calle Manuel Estacio",
+      "distance_to_centerline_m": 0.0
+    },
+    {
+      "test": "BRIGIDA SILVA",
+      "player_latlon": [
+        -12.083363,
+        -77.08952
+      ],
+      "heading_deg": 45,
+      "banner_street_above_minimap": "Avenida Brigida Silva de Ochoa",
+      "distance_to_centerline_m": 0.0
+    },
+    {
+      "test": "LA MARINA / PLAZA",
+      "player_latlon": [
+        -12.078761,
+        -77.079438
+      ],
+      "heading_deg": 135,
+      "banner_street_above_minimap": "Avenida de La Marina",
+      "distance_to_centerline_m": 0.0
+    }
+  ],
+  "streets": 174,
+  "segments": 1851,
+  "ue5_hud": "UMG: circular masked map texture from level geometry, material UV offset = player XY / world size, rotation = -heading; TextBlock above radar = CurrentStreetName from street registry (ST_001..ST_174)"
+}

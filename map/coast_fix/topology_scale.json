@@ -1,0 +1,51 @@
+{
+ "projection": "EPSG:32718 approx local meters, 1 unit = 1 m",
+ "origin_latlon": [
+  -12.0835,
+  -77.0885
+ ],
+ "ways": 874,
+ "segments": 3566,
+ "unique_nodes_in_radius": 2843,
+ "shared_intersection_nodes": 922,
+ "node_degree_histogram": {
+  "1": 1921,
+  "2": 723,
+  "3": 133,
+  "4": 62,
+  "5": 4
+ },
+ "connected_components": 10,
+ "largest_component_ways": 863,
+ "isolated_ways": 7,
+ "brigida_la_marina_shared_nodes": [
+  [
+   -12.077984,
+   -77.08716
+  ],
+  [
+   -12.078144,
+   -77.08716
+  ],
+  [
+   -12.078147,
+   -77.086993
+  ],
+  [
+   -12.077987,
+   -77.086992
+  ]
+ ],
+ "cliff_profile_m": {
+  "malacon_top_z": 38,
+  "cliff_steps_z": [
+   38,
+   28,
+   18,
+   9
+  ],
+  "beach_z": 2,
+  "ocean_z": 0,
+  "note": "Costa Verde stepped cliff, geomalla terraces, bajadas cut through"
+ }
+}

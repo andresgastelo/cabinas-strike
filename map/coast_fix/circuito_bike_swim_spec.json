@@ -1,0 +1,38 @@
+{
+ "circuito_de_playas": {
+  "route": "below Costa Verde cliff, NW-SE through San Miguel, accesses Escardo/Jorge Chavez/Universitaria",
+  "lanes": "2-3, drivable, connects bajadas to beach parking",
+  "z_m": 3
+ },
+ "bike_paths": {
+  "coastal": "Ciclovia Costa Verde parallel ocean-side Circuito, Callao-Chorrillos corridor",
+  "city": [
+   "Av La Marina",
+   "Av Universitaria",
+   "Brigida Silva connector",
+   "Costanera/malecon"
+  ],
+  "width_m": 2.5,
+  "color": "green with white bike glyphs"
+ },
+ "cyclist_npcs": {
+  "spawn": "mainly bike lanes coast+city, everywhere lower density",
+  "cap": 8,
+  "behavior": "GTA SA/VC: ride lane direction, avoid peds/cars, flee gunfire, dismount/fall when hit, bike becomes loot/rideable, respawn 5s elsewhere not death spot",
+  "variants": [
+   "road cyclist",
+   "delivery cyclist",
+   "casual male/female",
+   "helmet/no helmet"
+  ]
+ },
+ "ocean_swim": {
+  "zone": "marked swim polygon z=0, enter from playa z=2",
+  "mechanics": "swim surface/dive, stamina, waves push shore, weapons holstered, exit beach/circuito stairs"
+ },
+ "off_map": {
+  "boundary": "radius polygon + ocean swim limit",
+  "rule": "crossing = death, loot drop, auto respawn 5s random spawn inside map not death spot"
+ },
+ "double_audit": "Gemini >9 AND ChatGPT >9 AND Percy recognition before LOCK"
+}

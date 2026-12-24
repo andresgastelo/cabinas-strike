@@ -1,0 +1,445 @@
+{
+ "scope": "FULL radius: all OSM ways in polygon",
+ "ways": 865,
+ "segments": 3207,
+ "named_streets": 170,
+ "roads_mesh": {
+  "verts": 25656,
+  "faces": 9621
+ },
+ "sidewalks_mesh": {
+  "verts": 35696,
+  "faces": 13386
+ },
+ "markings_mesh": {
+  "verts": 27684,
+  "faces": 7869
+ },
+ "lane_dashes": 4582,
+ "edge_line_segments": 948,
+ "crosswalks": [
+  {
+   "at": [
+    -12.090701,
+    -77.084854
+   ],
+   "arterial": "Avenida Costanera",
+   "crossing": [
+    "Avenida Costanera",
+    "Avenida Juan Bertolotto Negro",
+    "Jirón Independencia",
+    "trunk_link"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.087714,
+    -77.08859
+   ],
+   "arterial": "Avenida La Paz",
+   "crossing": [
+    "Avenida La Paz",
+    "Calle Mariscal Andres Avelino Caceres"
+   ],
+   "width_m": 18,
+   "stripes": 14
+  },
+  {
+   "at": [
+    -12.077651,
+    -77.080935
+   ],
+   "arterial": "Avenida Universitaria",
+   "crossing": [
+    "Avenida Universitaria",
+    "primary_link"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.077676,
+    -77.088591
+   ],
+   "arterial": "Avenida de La Marina",
+   "crossing": [
+    "Avenida Parque de las Leyendas",
+    "Avenida de La Marina",
+    "primary_link"
+   ],
+   "width_m": 16,
+   "stripes": 13
+  },
+  {
+   "at": [
+    -12.077748,
+    -77.085193
+   ],
+   "arterial": "Avenida de La Marina",
+   "crossing": [
+    "Avenida Monseñor Jorge Dintilhac",
+    "Avenida de La Marina"
+   ],
+   "width_m": 16,
+   "stripes": 13
+  },
+  {
+   "at": [
+    -12.086091,
+    -77.083301
+   ],
+   "arterial": "Avenida Universitaria",
+   "crossing": [
+    "Avenida Universitaria",
+    "Jirón Diego Quispe Tito"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.088446,
+    -77.090159
+   ],
+   "arterial": "Avenida Costanera",
+   "crossing": [
+    "Avenida Costanera",
+    "Jirón Comandante Ladislao Espinar"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.087247,
+    -77.089604
+   ],
+   "arterial": "Avenida La Paz",
+   "crossing": [
+    "Avenida La Paz",
+    "Jirón Comandante Ladislao Espinar"
+   ],
+   "width_m": 18,
+   "stripes": 14
+  },
+  {
+   "at": [
+    -12.087405,
+    -77.084081
+   ],
+   "arterial": "Avenida Universitaria",
+   "crossing": [
+    "Avenida Universitaria",
+    "Calle Coronel Leoncio Prado",
+    "Calle Manuel Estacio"
+   ],
+   "width_m": 16,
+   "stripes": 13
+  },
+  {
+   "at": [
+    -12.078256,
+    -77.082582
+   ],
+   "arterial": "Avenida de La Marina",
+   "crossing": [
+    "Avenida de La Marina",
+    "primary_link",
+    "service"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.078768,
+    -77.081823
+   ],
+   "arterial": "Avenida Universitaria",
+   "crossing": [
+    "Avenida Universitaria",
+    "primary_link"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.078421,
+    -77.08066
+   ],
+   "arterial": "Avenida de La Marina",
+   "crossing": [
+    "Avenida de La Marina",
+    "primary_link"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.077434,
+    -77.081439
+   ],
+   "arterial": "Avenida Universitaria",
+   "crossing": [
+    "Avenida Universitaria",
+    "primary_link"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.078097,
+    -77.082075
+   ],
+   "arterial": "Avenida de La Marina",
+   "crossing": [
+    "Avenida de La Marina",
+    "primary_link"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.077926,
+    -77.09068
+   ],
+   "arterial": "Avenida de La Marina",
+   "crossing": [
+    "Avenida de La Marina",
+    "primary_link"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.078137,
+    -77.087632
+   ],
+   "arterial": "Avenida de La Marina",
+   "crossing": [
+    "Avenida de La Marina",
+    "primary_link"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.08973,
+    -77.080286
+   ],
+   "arterial": "Jirón Coronel Francisco Bolognesi",
+   "crossing": [
+    "Avenida Tacna",
+    "Jirón Coronel Francisco Bolognesi"
+   ],
+   "width_m": 16,
+   "stripes": 13
+  },
+  {
+   "at": [
+    -12.087334,
+    -77.079011
+   ],
+   "arterial": "Jirón Coronel Francisco Bolognesi",
+   "crossing": [
+    "Jirón Coronel Francisco Bolognesi",
+    "Jirón Santa Ana"
+   ],
+   "width_m": 16,
+   "stripes": 13
+  },
+  {
+   "at": [
+    -12.078387,
+    -77.080029
+   ],
+   "arterial": "Avenida de La Marina",
+   "crossing": [
+    "Avenida de La Marina",
+    "Calle Martinez"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.085191,
+    -77.094121
+   ],
+   "arterial": "Avenida La Paz",
+   "crossing": [
+    "Avenida La Paz",
+    "Pasaje de Zela"
+   ],
+   "width_m": 18,
+   "stripes": 14
+  },
+  {
+   "at": [
+    -12.086088,
+    -77.092151
+   ],
+   "arterial": "Avenida La Paz",
+   "crossing": [
+    "Avenida La Paz",
+    "Calle Ricardo Palma"
+   ],
+   "width_m": 18,
+   "stripes": 14
+  },
+  {
+   "at": [
+    -12.085745,
+    -77.09292
+   ],
+   "arterial": "Avenida La Paz",
+   "crossing": [
+    "Avenida La Paz",
+    "Calle Nicolás de Piérola y Villena"
+   ],
+   "width_m": 18,
+   "stripes": 14
+  },
+  {
+   "at": [
+    -12.089012,
+    -77.085769
+   ],
+   "arterial": "Avenida La Paz",
+   "crossing": [
+    "Avenida La Paz",
+    "Calle Comendante Juan Moore"
+   ],
+   "width_m": 18,
+   "stripes": 14
+  },
+  {
+   "at": [
+    -12.088347,
+    -77.087214
+   ],
+   "arterial": "Avenida La Paz",
+   "crossing": [
+    "Avenida La Paz",
+    "Calle Uno"
+   ],
+   "width_m": 18,
+   "stripes": 14
+  },
+  {
+   "at": [
+    -12.089696,
+    -77.087823
+   ],
+   "arterial": "Avenida Costanera",
+   "crossing": [
+    "Avenida Costanera",
+    "Calle Uno"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.086839,
+    -77.090507
+   ],
+   "arterial": "Avenida La Paz",
+   "crossing": [
+    "Avenida La Paz",
+    "Calle Nueva"
+   ],
+   "width_m": 18,
+   "stripes": 14
+  },
+  {
+   "at": [
+    -12.076582,
+    -77.0806
+   ],
+   "arterial": "Avenida Universitaria",
+   "crossing": [
+    "Avenida Universitaria",
+    "primary_link"
+   ],
+   "width_m": 22,
+   "stripes": 18
+  },
+  {
+   "at": [
+    -12.089761,
+    -77.084268
+   ],
+   "arterial": "Avenida La Paz",
+   "crossing": [
+    "Avenida La Paz",
+    "Jirón Federico Gallese Taricchi",
+    "Jirón Independencia"
+   ],
+   "width_m": 18,
+   "stripes": 14
+  }
+ ],
+ "crosswalk_count": 28,
+ "widths_m": {
+  "trunk": 26,
+  "primary": 22,
+  "secondary": 18,
+  "tertiary": 14,
+  "residential": 9,
+  "unclassified": 9,
+  "living_street": 7,
+  "service": 5,
+  "pedestrian": 6,
+  "primary_link": 10,
+  "secondary_link": 9,
+  "tertiary_link": 8,
+  "trunk_link": 12
+ },
+ "sidewalk_widths_m": {
+  "trunk": 3.2,
+  "primary": 3.2,
+  "secondary": 2.8,
+  "tertiary": 2.4,
+  "residential": 1.8,
+  "unclassified": 1.8,
+  "living_street": 1.2,
+  "service": 0.0,
+  "pedestrian": 0.0,
+  "primary_link": 1.5,
+  "secondary_link": 1.5,
+  "tertiary_link": 1.5,
+  "trunk_link": 1.5
+ },
+ "sidewalk_height_m": 0.16,
+ "asphalt_top_z": 0.02,
+ "arterials_marked": [
+  "La Marina",
+  "Universitaria",
+  "La Paz",
+  "Bolognesi",
+  "Costanera"
+ ],
+ "anchors": [
+  "PLAZA SAN MIGUEL",
+  "CINEPLANET",
+  "WONG",
+  "TOTTUS",
+  "SODIMAC",
+  "MERCADO LA PAZ (Av. La Paz 830)",
+  "COMISARIA PNP",
+  "LIBRERIA SAN MIGUEL 887 (Bolognesi)",
+  "HOSTAL DORADO VIP 312 (Brigida Silva)",
+  "MANUEL ESTACIO 117"
+ ],
+ "note": "OSM centerlines exact, projected meters from origin -12.0835,-77.0885; crosswalk stripes at real arterial node intersections near anchors"
+}

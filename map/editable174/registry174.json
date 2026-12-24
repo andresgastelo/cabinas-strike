@@ -1,0 +1,4234 @@
+{
+ "streets": [
+  {
+   "street_id": "ST_001",
+   "object_name": "ST_001_Alameda_Julio_C_Tello",
+   "osm_name": "Alameda Julio C. Tello",
+   "ways": 1,
+   "segments": 9,
+   "length_m": 387.2,
+   "highway_classes": [
+    "pedestrian"
+   ],
+   "centroid_m": [
+    933.4,
+    -385.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_001  (only this street)"
+  },
+  {
+   "street_id": "ST_002",
+   "object_name": "ST_002_Alberto_Arca_Parro",
+   "osm_name": "Alberto Arca Parro",
+   "ways": 2,
+   "segments": 4,
+   "length_m": 378.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    224.9,
+    -184.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_002  (only this street)"
+  },
+  {
+   "street_id": "ST_003",
+   "object_name": "ST_003_Avenida_Brigida_Silva_de_Ochoa",
+   "osm_name": "Avenida Brigida Silva de Ochoa",
+   "ways": 10,
+   "segments": 62,
+   "length_m": 1706.2,
+   "highway_classes": [
+    "tertiary"
+   ],
+   "centroid_m": [
+    -20.9,
+    220.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_003  (only this street)"
+  },
+  {
+   "street_id": "ST_004",
+   "object_name": "ST_004_Avenida_Costanera",
+   "osm_name": "Avenida Costanera",
+   "ways": 8,
+   "segments": 73,
+   "length_m": 1799.4,
+   "highway_classes": [
+    "primary"
+   ],
+   "centroid_m": [
+    -258.7,
+    -517.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_004  (only this street)"
+  },
+  {
+   "street_id": "ST_005",
+   "object_name": "ST_005_Avenida_Jose_de_la_Riva_Aguero",
+   "osm_name": "Avenida José de la Riva Agüero",
+   "ways": 12,
+   "segments": 70,
+   "length_m": 1515.3,
+   "highway_classes": [
+    "residential",
+    "tertiary"
+   ],
+   "centroid_m": [
+    364.5,
+    321.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_005  (only this street)"
+  },
+  {
+   "street_id": "ST_006",
+   "object_name": "ST_006_Avenida_Juan_Bertolotto_Negro",
+   "osm_name": "Avenida Juan Bertolotto Negro",
+   "ways": 1,
+   "segments": 9,
+   "length_m": 379.8,
+   "highway_classes": [
+    "secondary"
+   ],
+   "centroid_m": [
+    483.6,
+    -834.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_006  (only this street)"
+  },
+  {
+   "street_id": "ST_007",
+   "object_name": "ST_007_Avenida_La_Paz",
+   "osm_name": "Avenida La Paz",
+   "ways": 14,
+   "segments": 71,
+   "length_m": 1802.1,
+   "highway_classes": [
+    "secondary"
+   ],
+   "centroid_m": [
+    -287.4,
+    -337.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_007  (only this street)"
+  },
+  {
+   "street_id": "ST_008",
+   "object_name": "ST_008_Avenida_Lima",
+   "osm_name": "Avenida Lima",
+   "ways": 4,
+   "segments": 19,
+   "length_m": 674.1,
+   "highway_classes": [
+    "tertiary"
+   ],
+   "centroid_m": [
+    789.5,
+    -518.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_008  (only this street)"
+  },
+  {
+   "street_id": "ST_009",
+   "object_name": "ST_009_Avenida_Los_Patriotas",
+   "osm_name": "Avenida Los Patriotas",
+   "ways": 2,
+   "segments": 8,
+   "length_m": 691.0,
+   "highway_classes": [
+    "secondary"
+   ],
+   "centroid_m": [
+    -759.2,
+    579.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_009  (only this street)"
+  },
+  {
+   "street_id": "ST_010",
+   "object_name": "ST_010_Avenida_Monsenor_Jorge_Dintilhac",
+   "osm_name": "Avenida Monseñor Jorge Dintilhac",
+   "ways": 5,
+   "segments": 38,
+   "length_m": 1117.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    305.7,
+    371.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_010  (only this street)"
+  },
+  {
+   "street_id": "ST_011",
+   "object_name": "ST_011_Avenida_Parque_de_las_Leyendas",
+   "osm_name": "Avenida Parque de las Leyendas",
+   "ways": 4,
+   "segments": 19,
+   "length_m": 522.6,
+   "highway_classes": [
+    "secondary"
+   ],
+   "centroid_m": [
+    -2.1,
+    679.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_011  (only this street)"
+  },
+  {
+   "street_id": "ST_012",
+   "object_name": "ST_012_Avenida_Rafael_Escardo",
+   "osm_name": "Avenida Rafael Escardó",
+   "ways": 11,
+   "segments": 30,
+   "length_m": 836.0,
+   "highway_classes": [
+    "secondary",
+    "tertiary"
+   ],
+   "centroid_m": [
+    -605.4,
+    512.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_012  (only this street)"
+  },
+  {
+   "street_id": "ST_013",
+   "object_name": "ST_013_Avenida_Tacna",
+   "osm_name": "Avenida Tacna",
+   "ways": 4,
+   "segments": 14,
+   "length_m": 626.9,
+   "highway_classes": [
+    "tertiary"
+   ],
+   "centroid_m": [
+    838.1,
+    -659.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_013  (only this street)"
+  },
+  {
+   "street_id": "ST_014",
+   "object_name": "ST_014_Avenida_Universitaria",
+   "osm_name": "Avenida Universitaria",
+   "ways": 34,
+   "segments": 126,
+   "length_m": 2982.1,
+   "highway_classes": [
+    "living_street",
+    "primary",
+    "residential"
+   ],
+   "centroid_m": [
+    776.0,
+    539.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_014  (only this street)"
+  },
+  {
+   "street_id": "ST_015",
+   "object_name": "ST_015_Avenida_de_La_Marina",
+   "osm_name": "Avenida de La Marina",
+   "ways": 39,
+   "segments": 180,
+   "length_m": 4208.7,
+   "highway_classes": [
+    "primary",
+    "tertiary"
+   ],
+   "centroid_m": [
+    225.0,
+    618.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_015  (only this street)"
+  },
+  {
+   "street_id": "ST_016",
+   "object_name": "ST_016_Avenida_de_La_Marina_2535",
+   "osm_name": "Avenida de La Marina 2535",
+   "ways": 1,
+   "segments": 16,
+   "length_m": 454.6,
+   "highway_classes": [
+    "primary"
+   ],
+   "centroid_m": [
+    -289.1,
+    615.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_016  (only this street)"
+  },
+  {
+   "street_id": "ST_017",
+   "object_name": "ST_017_Avenida_del_Pacifico",
+   "osm_name": "Avenida del Pacifico",
+   "ways": 5,
+   "segments": 23,
+   "length_m": 647.3,
+   "highway_classes": [
+    "tertiary"
+   ],
+   "centroid_m": [
+    -301.9,
+    10.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_017  (only this street)"
+  },
+  {
+   "street_id": "ST_018",
+   "object_name": "ST_018_Boulevard_Mantaro",
+   "osm_name": "Boulevard Mantaro",
+   "ways": 1,
+   "segments": 17,
+   "length_m": 390.3,
+   "highway_classes": [
+    "pedestrian"
+   ],
+   "centroid_m": [
+    661.4,
+    815.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_018  (only this street)"
+  },
+  {
+   "street_id": "ST_019",
+   "object_name": "ST_019_Calle_16",
+   "osm_name": "Calle 16",
+   "ways": 4,
+   "segments": 8,
+   "length_m": 288.6,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -1056.1,
+    96.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_019  (only this street)"
+  },
+  {
+   "street_id": "ST_020",
+   "object_name": "ST_020_Calle_7",
+   "osm_name": "Calle 7",
+   "ways": 2,
+   "segments": 11,
+   "length_m": 243.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    876.9,
+    704.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_020  (only this street)"
+  },
+  {
+   "street_id": "ST_021",
+   "object_name": "ST_021_Calle_A",
+   "osm_name": "Calle A",
+   "ways": 1,
+   "segments": 6,
+   "length_m": 124.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    845.0,
+    894.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_021  (only this street)"
+  },
+  {
+   "street_id": "ST_022",
+   "object_name": "ST_022_Calle_A_Palma",
+   "osm_name": "Calle A. Palma",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 10.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -36.5,
+    163.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_022  (only this street)"
+  },
+  {
+   "street_id": "ST_023",
+   "object_name": "ST_023_Calle_Agustin_Tobar_de_Albertis",
+   "osm_name": "Calle Agustin Tobar de Albertis",
+   "ways": 3,
+   "segments": 4,
+   "length_m": 153.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    472.3,
+    97.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_023  (only this street)"
+  },
+  {
+   "street_id": "ST_024",
+   "object_name": "ST_024_Calle_Agustin_Gamarra",
+   "osm_name": "Calle Agustín Gamarra",
+   "ways": 5,
+   "segments": 5,
+   "length_m": 34.4,
+   "highway_classes": [
+    "secondary"
+   ],
+   "centroid_m": [
+    -899.0,
+    -139.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_024  (only this street)"
+  },
+  {
+   "street_id": "ST_025",
+   "object_name": "ST_025_Calle_Amalia_Puga_de_Lozada",
+   "osm_name": "Calle Amalia Puga de Lozada",
+   "ways": 4,
+   "segments": 7,
+   "length_m": 392.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    729.8,
+    -28.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_025  (only this street)"
+  },
+  {
+   "street_id": "ST_026",
+   "object_name": "ST_026_Calle_Angelica_Palma",
+   "osm_name": "Calle Angélica Palma",
+   "ways": 1,
+   "segments": 2,
+   "length_m": 219.1,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    61.8,
+    115.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_026  (only this street)"
+  },
+  {
+   "street_id": "ST_027",
+   "object_name": "ST_027_Calle_B",
+   "osm_name": "Calle B",
+   "ways": 2,
+   "segments": 3,
+   "length_m": 147.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    846.8,
+    508.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_027  (only this street)"
+  },
+  {
+   "street_id": "ST_028",
+   "object_name": "ST_028_Calle_Beatriz_Cisneros",
+   "osm_name": "Calle Beatriz Cisneros",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 215.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    152.0,
+    35.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_028  (only this street)"
+  },
+  {
+   "street_id": "ST_029",
+   "object_name": "ST_029_Calle_Boyaca",
+   "osm_name": "Calle Boyacá",
+   "ways": 1,
+   "segments": 4,
+   "length_m": 98.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -673.0,
+    203.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_029  (only this street)"
+  },
+  {
+   "street_id": "ST_030",
+   "object_name": "ST_030_Calle_C",
+   "osm_name": "Calle C",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 30.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    998.3,
+    311.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_030  (only this street)"
+  },
+  {
+   "street_id": "ST_031",
+   "object_name": "ST_031_Calle_Cardenal_Jaun_Gualberto_Guevara",
+   "osm_name": "Calle Cardenal Jaun Gualberto Guevara",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 67.6,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -578.4,
+    485.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_031  (only this street)"
+  },
+  {
+   "street_id": "ST_032",
+   "object_name": "ST_032_Calle_Carlos_Pareja",
+   "osm_name": "Calle Carlos Pareja",
+   "ways": 2,
+   "segments": 3,
+   "length_m": 249.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    482.6,
+    -273.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_032  (only this street)"
+  },
+  {
+   "street_id": "ST_033",
+   "object_name": "ST_033_Calle_Carolina_Freyre",
+   "osm_name": "Calle Carolina Freyre",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 218.1,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    588.9,
+    246.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_033  (only this street)"
+  },
+  {
+   "street_id": "ST_034",
+   "object_name": "ST_034_Calle_Chamaya",
+   "osm_name": "Calle Chamaya",
+   "ways": 2,
+   "segments": 4,
+   "length_m": 138.8,
+   "highway_classes": [
+    "pedestrian",
+    "residential"
+   ],
+   "centroid_m": [
+    678.5,
+    868.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_034  (only this street)"
+  },
+  {
+   "street_id": "ST_035",
+   "object_name": "ST_035_Calle_Comendante_Juan_Moore",
+   "osm_name": "Calle Comendante Juan Moore",
+   "ways": 2,
+   "segments": 8,
+   "length_m": 238.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    341.5,
+    -510.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_035  (only this street)"
+  },
+  {
+   "street_id": "ST_036",
+   "object_name": "ST_036_Calle_Coronel_Jose_Joaquin_Inclan",
+   "osm_name": "Calle Coronel José Joaquín Inclan",
+   "ways": 2,
+   "segments": 8,
+   "length_m": 297.3,
+   "highway_classes": [
+    "tertiary"
+   ],
+   "centroid_m": [
+    -317.0,
+    -335.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_036  (only this street)"
+  },
+  {
+   "street_id": "ST_037",
+   "object_name": "ST_037_Calle_Coronel_Leoncio_Prado",
+   "osm_name": "Calle Coronel Leoncio Prado",
+   "ways": 1,
+   "segments": 7,
+   "length_m": 238.4,
+   "highway_classes": [
+    "primary"
+   ],
+   "centroid_m": [
+    417.2,
+    -566.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_037  (only this street)"
+  },
+  {
+   "street_id": "ST_038",
+   "object_name": "ST_038_Calle_Cristobal_de_Mena",
+   "osm_name": "Calle Cristóbal de Mena",
+   "ways": 1,
+   "segments": 5,
+   "length_m": 208.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    128.8,
+    306.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_038  (only this street)"
+  },
+  {
+   "street_id": "ST_039",
+   "object_name": "ST_039_Calle_Diego_Quispe_Tito",
+   "osm_name": "Calle Diego Quispe Tito",
+   "ways": 2,
+   "segments": 9,
+   "length_m": 377.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    222.8,
+    -125.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_039  (only this street)"
+  },
+  {
+   "street_id": "ST_040",
+   "object_name": "ST_040_Calle_El_Solitario_de_Sayan",
+   "osm_name": "Calle El Solitario de Sayán",
+   "ways": 1,
+   "segments": 5,
+   "length_m": 436.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -855.7,
+    496.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_040  (only this street)"
+  },
+  {
+   "street_id": "ST_041",
+   "object_name": "ST_041_Calle_Ermelinda_Carrera_y_del_Valle",
+   "osm_name": "Calle Ermelinda Carrera y del Valle",
+   "ways": 1,
+   "segments": 2,
+   "length_m": 188.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    862.4,
+    -43.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_041  (only this street)"
+  },
+  {
+   "street_id": "ST_042",
+   "object_name": "ST_042_Calle_Eugenio_de_la_Torre",
+   "osm_name": "Calle Eugenio de la Torre",
+   "ways": 1,
+   "segments": 12,
+   "length_m": 353.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -538.7,
+    497.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_042  (only this street)"
+  },
+  {
+   "street_id": "ST_043",
+   "object_name": "ST_043_Calle_Federico_Gerdes",
+   "osm_name": "Calle Federico Gerdes",
+   "ways": 1,
+   "segments": 4,
+   "length_m": 234.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    527.3,
+    -47.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_043  (only this street)"
+  },
+  {
+   "street_id": "ST_044",
+   "object_name": "ST_044_Calle_Fidel_Olivos_Escudero",
+   "osm_name": "Calle Fidel Olivos Escudero",
+   "ways": 1,
+   "segments": 2,
+   "length_m": 93.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    277.0,
+    847.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_044  (only this street)"
+  },
+  {
+   "street_id": "ST_045",
+   "object_name": "ST_045_Calle_Francisco_Antonio_de_Zela",
+   "osm_name": "Calle Francisco Antonio de Zela",
+   "ways": 2,
+   "segments": 6,
+   "length_m": 204.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -539.0,
+    -133.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_045  (only this street)"
+  },
+  {
+   "street_id": "ST_046",
+   "object_name": "ST_046_Calle_Fray_Martin_de_Murua",
+   "osm_name": "Calle Fray Martín de Murúa",
+   "ways": 2,
+   "segments": 5,
+   "length_m": 280.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -304.6,
+    720.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_046  (only this street)"
+  },
+  {
+   "street_id": "ST_047",
+   "object_name": "ST_047_Calle_Hermanos_Katari",
+   "osm_name": "Calle Hermanos Katari",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 74.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -733.2,
+    659.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_047  (only this street)"
+  },
+  {
+   "street_id": "ST_048",
+   "object_name": "ST_048_Calle_Ines_Huaylas_Yupanqui",
+   "osm_name": "Calle Ines Huaylas Yupanqui",
+   "ways": 3,
+   "segments": 7,
+   "length_m": 211.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -198.8,
+    376.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_048  (only this street)"
+  },
+  {
+   "street_id": "ST_049",
+   "object_name": "ST_049_Calle_Jorge_Chavez",
+   "osm_name": "Calle Jorge Chávez",
+   "ways": 7,
+   "segments": 13,
+   "length_m": 279.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -596.3,
+    -5.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_049  (only this street)"
+  },
+  {
+   "street_id": "ST_050",
+   "object_name": "ST_050_Calle_Josefina_Sanchez",
+   "osm_name": "Calle Josefina Sanchez",
+   "ways": 1,
+   "segments": 4,
+   "length_m": 155.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    821.2,
+    186.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_050  (only this street)"
+  },
+  {
+   "street_id": "ST_051",
+   "object_name": "ST_051_Calle_Jose_Gabriel_Aguilar",
+   "osm_name": "Calle José Gabriel Aguilar",
+   "ways": 3,
+   "segments": 5,
+   "length_m": 434.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -833.2,
+    542.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_051  (only this street)"
+  },
+  {
+   "street_id": "ST_052",
+   "object_name": "ST_052_Calle_Juan_de_Betanzos",
+   "osm_name": "Calle Juan de Betanzos",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 174.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    577.3,
+    96.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_052  (only this street)"
+  },
+  {
+   "street_id": "ST_053",
+   "object_name": "ST_053_Calle_Juana_Riofrio",
+   "osm_name": "Calle Juana Riofrio",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 199.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    648.3,
+    398.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_053  (only this street)"
+  },
+  {
+   "street_id": "ST_054",
+   "object_name": "ST_054_Calle_Juana_Toribio_Ara",
+   "osm_name": "Calle Juana Toribio Ara",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 97.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    75.9,
+    -4.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_054  (only this street)"
+  },
+  {
+   "street_id": "ST_055",
+   "object_name": "ST_055_Calle_Juana_de_Dios_Manrique_de_Luna",
+   "osm_name": "Calle Juana de Dios Manrique de Luna",
+   "ways": 1,
+   "segments": 6,
+   "length_m": 238.6,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    260.7,
+    309.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_055  (only this street)"
+  },
+  {
+   "street_id": "ST_056",
+   "object_name": "ST_056_Calle_La_Madrilena",
+   "osm_name": "Calle La Madrileña",
+   "ways": 2,
+   "segments": 6,
+   "length_m": 186.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    1021.4,
+    -544.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_056  (only this street)"
+  },
+  {
+   "street_id": "ST_057",
+   "object_name": "ST_057_Calle_La_Sevillana",
+   "osm_name": "Calle La Sevillana",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 8.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    1071.6,
+    -658.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_057  (only this street)"
+  },
+  {
+   "street_id": "ST_058",
+   "object_name": "ST_058_Calle_Las_Campanillas",
+   "osm_name": "Calle Las Campanillas",
+   "ways": 2,
+   "segments": 3,
+   "length_m": 139.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    871.3,
+    -182.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_058  (only this street)"
+  },
+  {
+   "street_id": "ST_059",
+   "object_name": "ST_059_Calle_Las_Chiras",
+   "osm_name": "Calle Las Chiras",
+   "ways": 2,
+   "segments": 6,
+   "length_m": 142.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    831.1,
+    -241.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_059  (only this street)"
+  },
+  {
+   "street_id": "ST_060",
+   "object_name": "ST_060_Calle_Las_Cucardas",
+   "osm_name": "Calle Las Cucardas",
+   "ways": 2,
+   "segments": 5,
+   "length_m": 140.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    756.1,
+    -222.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_060  (only this street)"
+  },
+  {
+   "street_id": "ST_061",
+   "object_name": "ST_061_Calle_Laura_Rodriguez_Dulanto",
+   "osm_name": "Calle Laura Rodriguez Dulanto",
+   "ways": 1,
+   "segments": 5,
+   "length_m": 240.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    388.6,
+    -12.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_061  (only this street)"
+  },
+  {
+   "street_id": "ST_062",
+   "object_name": "ST_062_Calle_Lima",
+   "osm_name": "Calle Lima",
+   "ways": 1,
+   "segments": 6,
+   "length_m": 146.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -944.6,
+    53.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_062  (only this street)"
+  },
+  {
+   "street_id": "ST_063",
+   "object_name": "ST_063_Calle_Los_Aymaras",
+   "osm_name": "Calle Los Aymaras",
+   "ways": 1,
+   "segments": 2,
+   "length_m": 202.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -837.8,
+    306.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_063  (only this street)"
+  },
+  {
+   "street_id": "ST_064",
+   "object_name": "ST_064_Calle_Los_Chimus",
+   "osm_name": "Calle Los Chimus",
+   "ways": 1,
+   "segments": 4,
+   "length_m": 229.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -864.8,
+    212.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_064  (only this street)"
+  },
+  {
+   "street_id": "ST_065",
+   "object_name": "ST_065_Calle_Los_Huancas",
+   "osm_name": "Calle Los Huancas",
+   "ways": 2,
+   "segments": 7,
+   "length_m": 318.1,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -986.2,
+    232.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_065  (only this street)"
+  },
+  {
+   "street_id": "ST_066",
+   "object_name": "ST_066_Calle_Los_Nazcas",
+   "osm_name": "Calle Los Nazcas",
+   "ways": 2,
+   "segments": 5,
+   "length_m": 370.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -906.7,
+    506.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_066  (only this street)"
+  },
+  {
+   "street_id": "ST_067",
+   "object_name": "ST_067_Calle_Los_Yungas",
+   "osm_name": "Calle Los Yungas",
+   "ways": 1,
+   "segments": 4,
+   "length_m": 311.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -836.3,
+    168.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_067  (only this street)"
+  },
+  {
+   "street_id": "ST_068",
+   "object_name": "ST_068_Calle_Luis_Banchero_Rossi",
+   "osm_name": "Calle Luis Banchero Rossi",
+   "ways": 1,
+   "segments": 6,
+   "length_m": 294.6,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -359.7,
+    706.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_068  (only this street)"
+  },
+  {
+   "street_id": "ST_069",
+   "object_name": "ST_069_Calle_Luis_Miro_Quesada_de_Guerra",
+   "osm_name": "Calle Luis Miró Quesada de Guerra",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 171.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    223.3,
+    426.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_069  (only this street)"
+  },
+  {
+   "street_id": "ST_070",
+   "object_name": "ST_070_Calle_Luis_de_la_Cuba",
+   "osm_name": "Calle Luis de la Cuba",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 77.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    897.5,
+    355.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_070  (only this street)"
+  },
+  {
+   "street_id": "ST_071",
+   "object_name": "ST_071_Calle_Luisa_Dammert",
+   "osm_name": "Calle Luisa Dammert",
+   "ways": 1,
+   "segments": 6,
+   "length_m": 199.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    596.6,
+    383.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_071  (only this street)"
+  },
+  {
+   "street_id": "ST_072",
+   "object_name": "ST_072_Calle_Manuel_Estacio",
+   "osm_name": "Calle Manuel Estacio",
+   "ways": 2,
+   "segments": 8,
+   "length_m": 550.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    283.1,
+    -339.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_072  (only this street)"
+  },
+  {
+   "street_id": "ST_073",
+   "object_name": "ST_073_Calle_Manuel_Raygada",
+   "osm_name": "Calle Manuel Raygada",
+   "ways": 2,
+   "segments": 2,
+   "length_m": 136.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    948.4,
+    393.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_073  (only this street)"
+  },
+  {
+   "street_id": "ST_074",
+   "object_name": "ST_074_Calle_Manuela_Marticorena",
+   "osm_name": "Calle Manuela Marticorena",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 128.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    987.6,
+    105.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_074  (only this street)"
+  },
+  {
+   "street_id": "ST_075",
+   "object_name": "ST_075_Calle_Maranga",
+   "osm_name": "Calle Maranga",
+   "ways": 1,
+   "segments": 5,
+   "length_m": 134.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -715.2,
+    613.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_075  (only this street)"
+  },
+  {
+   "street_id": "ST_076",
+   "object_name": "ST_076_Calle_Mariana_Echevarria_de_Santiago_Ulloa_y_Tagle",
+   "osm_name": "Calle Mariana Echevarría de Santiago Ulloa y Tagle",
+   "ways": 2,
+   "segments": 6,
+   "length_m": 240.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    499.6,
+    -103.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_076  (only this street)"
+  },
+  {
+   "street_id": "ST_077",
+   "object_name": "ST_077_Calle_Mariscal_Andres_Avelino_Caceres",
+   "osm_name": "Calle Mariscal Andres Avelino Caceres",
+   "ways": 2,
+   "segments": 6,
+   "length_m": 301.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    49.3,
+    -339.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_077  (only this street)"
+  },
+  {
+   "street_id": "ST_078",
+   "object_name": "ST_078_Calle_Martinez",
+   "osm_name": "Calle Martinez",
+   "ways": 2,
+   "segments": 8,
+   "length_m": 321.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    877.6,
+    422.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_078  (only this street)"
+  },
+  {
+   "street_id": "ST_079",
+   "object_name": "ST_079_Calle_Maria_Egusquiza_de_Galvez",
+   "osm_name": "Calle María Egúsquiza de Gálvez",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 202.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -17.7,
+    -33.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_079  (only this street)"
+  },
+  {
+   "street_id": "ST_080",
+   "object_name": "ST_080_Calle_Maria_Escobar_de_Chavez",
+   "osm_name": "Calle María Escobar de Chávez",
+   "ways": 2,
+   "segments": 8,
+   "length_m": 305.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    423.5,
+    446.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_080  (only this street)"
+  },
+  {
+   "street_id": "ST_081",
+   "object_name": "ST_081_Calle_Mercedes_Gallagher_de_Parks",
+   "osm_name": "Calle Mercedes Gallagher de Parks",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 213.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    227.0,
+    517.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_081  (only this street)"
+  },
+  {
+   "street_id": "ST_082",
+   "object_name": "ST_082_Calle_Miramar",
+   "osm_name": "Calle Miramar",
+   "ways": 1,
+   "segments": 5,
+   "length_m": 237.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    246.5,
+    -471.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_082  (only this street)"
+  },
+  {
+   "street_id": "ST_083",
+   "object_name": "ST_083_Calle_Monsenor_Fidel_Tubino",
+   "osm_name": "Calle Monseñor Fidel Tubino",
+   "ways": 1,
+   "segments": 5,
+   "length_m": 269.1,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    230.5,
+    714.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_083  (only this street)"
+  },
+  {
+   "street_id": "ST_084",
+   "object_name": "ST_084_Calle_Napo",
+   "osm_name": "Calle Napo",
+   "ways": 1,
+   "segments": 13,
+   "length_m": 128.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    761.1,
+    898.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_084  (only this street)"
+  },
+  {
+   "street_id": "ST_085",
+   "object_name": "ST_085_Calle_Nicolas_de_Pierola_y_Villena",
+   "osm_name": "Calle Nicolás de Piérola y Villena",
+   "ways": 4,
+   "segments": 14,
+   "length_m": 432.6,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -484.7,
+    -243.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_085  (only this street)"
+  },
+  {
+   "street_id": "ST_086",
+   "object_name": "ST_086_Calle_Nueva",
+   "osm_name": "Calle Nueva",
+   "ways": 3,
+   "segments": 6,
+   "length_m": 196.2,
+   "highway_classes": [
+    "living_street",
+    "residential"
+   ],
+   "centroid_m": [
+    -166.9,
+    -260.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_086  (only this street)"
+  },
+  {
+   "street_id": "ST_087",
+   "object_name": "ST_087_Calle_Padre_Urraca",
+   "osm_name": "Calle Padre Urraca",
+   "ways": 1,
+   "segments": 8,
+   "length_m": 295.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -309.1,
+    470.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_087  (only this street)"
+  },
+  {
+   "street_id": "ST_088",
+   "object_name": "ST_088_Calle_Petronila_Alvarez",
+   "osm_name": "Calle Petronila Alvarez",
+   "ways": 1,
+   "segments": 4,
+   "length_m": 120.6,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    740.0,
+    215.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_088  (only this street)"
+  },
+  {
+   "street_id": "ST_089",
+   "object_name": "ST_089_Calle_Puquina",
+   "osm_name": "Calle Puquina",
+   "ways": 3,
+   "segments": 4,
+   "length_m": 194.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -637.8,
+    259.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_089  (only this street)"
+  },
+  {
+   "street_id": "ST_090",
+   "object_name": "ST_090_Calle_Ricardo_Palma",
+   "osm_name": "Calle Ricardo Palma",
+   "ways": 2,
+   "segments": 5,
+   "length_m": 197.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -339.5,
+    -162.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_090  (only this street)"
+  },
+  {
+   "street_id": "ST_091",
+   "object_name": "ST_091_Calle_Rosa_Perez_Liendo",
+   "osm_name": "Calle Rosa Perez Liendo",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 128.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    478.7,
+    381.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_091  (only this street)"
+  },
+  {
+   "street_id": "ST_092",
+   "object_name": "ST_092_Calle_Rosa_Perez_Liendo",
+   "osm_name": "Calle Rosa Pérez Liendo",
+   "ways": 1,
+   "segments": 2,
+   "length_m": 128.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    458.9,
+    254.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_092  (only this street)"
+  },
+  {
+   "street_id": "ST_093",
+   "object_name": "ST_093_Calle_Rosalia_Lavalle_de_Morales",
+   "osm_name": "Calle Rosalia Lavalle de Morales",
+   "ways": 1,
+   "segments": 5,
+   "length_m": 229.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    43.6,
+    65.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_093  (only this street)"
+  },
+  {
+   "street_id": "ST_094",
+   "object_name": "ST_094_Calle_Sor_Edecia",
+   "osm_name": "Calle Sor Edecia",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 159.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -383.4,
+    398.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_094  (only this street)"
+  },
+  {
+   "street_id": "ST_095",
+   "object_name": "ST_095_Calle_Tambo_de_Huascar",
+   "osm_name": "Calle Tambo de Huáscar",
+   "ways": 2,
+   "segments": 4,
+   "length_m": 277.8,
+   "highway_classes": [
+    "footway",
+    "residential"
+   ],
+   "centroid_m": [
+    -814.0,
+    466.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_095  (only this street)"
+  },
+  {
+   "street_id": "ST_096",
+   "object_name": "ST_096_Calle_Trinidad_Maria_Enriquez",
+   "osm_name": "Calle Trinidad Maria Enriquez",
+   "ways": 2,
+   "segments": 10,
+   "length_m": 275.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    912.3,
+    105.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_096  (only this street)"
+  },
+  {
+   "street_id": "ST_097",
+   "object_name": "ST_097_Calle_Tungasuca",
+   "osm_name": "Calle Tungasuca",
+   "ways": 3,
+   "segments": 9,
+   "length_m": 295.1,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -120.5,
+    463.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_097  (only this street)"
+  },
+  {
+   "street_id": "ST_098",
+   "object_name": "ST_098_Calle_Uno",
+   "osm_name": "Calle Uno",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 163.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    106.8,
+    -610.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_098  (only this street)"
+  },
+  {
+   "street_id": "ST_099",
+   "object_name": "ST_099_Calle_Ventura_Calamaqui",
+   "osm_name": "Calle Ventura Calamaqui",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 161.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    163.4,
+    442.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_099  (only this street)"
+  },
+  {
+   "street_id": "ST_100",
+   "object_name": "ST_100_Calle_Villar_Cordova",
+   "osm_name": "Calle Villar Córdova",
+   "ways": 1,
+   "segments": 8,
+   "length_m": 248.1,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    272.2,
+    766.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_100  (only this street)"
+  },
+  {
+   "street_id": "ST_101",
+   "object_name": "ST_101_Calle_Virginia_Candamo_de_la_Puente",
+   "osm_name": "Calle Virginia Candamo de la Puente",
+   "ways": 4,
+   "segments": 10,
+   "length_m": 402.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    469.3,
+    -103.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_101  (only this street)"
+  },
+  {
+   "street_id": "ST_102",
+   "object_name": "ST_102_Carabobo",
+   "osm_name": "Carabobo",
+   "ways": 2,
+   "segments": 5,
+   "length_m": 179.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -659.4,
+    151.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_102  (only this street)"
+  },
+  {
+   "street_id": "ST_103",
+   "object_name": "ST_103_Chacabuco",
+   "osm_name": "Chacabuco",
+   "ways": 2,
+   "segments": 7,
+   "length_m": 122.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -657.4,
+    64.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_103  (only this street)"
+  },
+  {
+   "street_id": "ST_104",
+   "object_name": "ST_104_Circuito_de_Playas",
+   "osm_name": "Circuito de Playas",
+   "ways": 19,
+   "segments": 73,
+   "length_m": 4199.6,
+   "highway_classes": [
+    "trunk"
+   ],
+   "centroid_m": [
+    -156.7,
+    -697.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_104  (only this street)"
+  },
+  {
+   "street_id": "ST_105",
+   "object_name": "ST_105_Correa",
+   "osm_name": "Correa",
+   "ways": 1,
+   "segments": 4,
+   "length_m": 131.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    542.4,
+    385.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_105  (only this street)"
+  },
+  {
+   "street_id": "ST_106",
+   "object_name": "ST_106_Dean_Saavedra",
+   "osm_name": "Deán Saavedra",
+   "ways": 1,
+   "segments": 11,
+   "length_m": 419.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -284.7,
+    532.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_106  (only this street)"
+  },
+  {
+   "street_id": "ST_107",
+   "object_name": "ST_107_Jiron_Alfonso_Ugarte",
+   "osm_name": "Jirón Alfonso Ugarte",
+   "ways": 4,
+   "segments": 5,
+   "length_m": 421.1,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    748.6,
+    -740.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_107  (only this street)"
+  },
+  {
+   "street_id": "ST_108",
+   "object_name": "ST_108_Jiron_Arica",
+   "osm_name": "Jirón Arica",
+   "ways": 2,
+   "segments": 10,
+   "length_m": 666.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    784.1,
+    -751.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_108  (only this street)"
+  },
+  {
+   "street_id": "ST_109",
+   "object_name": "ST_109_Jiron_Bernardo_Alcedo",
+   "osm_name": "Jirón Bernardo Alcedo",
+   "ways": 1,
+   "segments": 6,
+   "length_m": 144.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -728.9,
+    -60.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_109  (only this street)"
+  },
+  {
+   "street_id": "ST_110",
+   "object_name": "ST_110_Jiron_Caminos_del_Inca",
+   "osm_name": "Jirón Caminos del Inca",
+   "ways": 2,
+   "segments": 8,
+   "length_m": 312.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    864.7,
+    300.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_110  (only this street)"
+  },
+  {
+   "street_id": "ST_111",
+   "object_name": "ST_111_Jiron_Comandante_Ladislao_Espinar",
+   "osm_name": "Jirón Comandante Ladislao Espinar",
+   "ways": 5,
+   "segments": 9,
+   "length_m": 447.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -81.6,
+    -332.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_111  (only this street)"
+  },
+  {
+   "street_id": "ST_112",
+   "object_name": "ST_112_Jiron_Coronel_Francisco_Bolognesi",
+   "osm_name": "Jirón Coronel Francisco Bolognesi",
+   "ways": 2,
+   "segments": 15,
+   "length_m": 665.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    941.6,
+    -599.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_112  (only this street)"
+  },
+  {
+   "street_id": "ST_113",
+   "object_name": "ST_113_Jiron_Diego_Quispe_Tito",
+   "osm_name": "Jirón Diego Quispe Tito",
+   "ways": 1,
+   "segments": 2,
+   "length_m": 74.4,
+   "highway_classes": [
+    "primary"
+   ],
+   "centroid_m": [
+    585.6,
+    -295.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_113  (only this street)"
+  },
+  {
+   "street_id": "ST_114",
+   "object_name": "ST_114_Jiron_Federico_Gallese_Taricchi",
+   "osm_name": "Jirón Federico Gallese Taricchi",
+   "ways": 3,
+   "segments": 10,
+   "length_m": 494.5,
+   "highway_classes": [
+    "secondary"
+   ],
+   "centroid_m": [
+    675.2,
+    -812.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_114  (only this street)"
+  },
+  {
+   "street_id": "ST_115",
+   "object_name": "ST_115_Jiron_General_Jose_de_La_Mar",
+   "osm_name": "Jirón General José de La Mar",
+   "ways": 3,
+   "segments": 7,
+   "length_m": 419.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    577.0,
+    -612.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_115  (only this street)"
+  },
+  {
+   "street_id": "ST_116",
+   "object_name": "ST_116_Jiron_Gran_Mariscal_Antonio_Jose_de_Sucre",
+   "osm_name": "Jirón Gran Mariscal Antonio José de Sucre",
+   "ways": 1,
+   "segments": 5,
+   "length_m": 204.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    1020.7,
+    -850.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_116  (only this street)"
+  },
+  {
+   "street_id": "ST_117",
+   "object_name": "ST_117_Jiron_Gran_Mariscal_Ramon_Castilla",
+   "osm_name": "Jirón Gran Mariscal Ramón Castilla",
+   "ways": 4,
+   "segments": 23,
+   "length_m": 1010.6,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    845.0,
+    -327.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_117  (only this street)"
+  },
+  {
+   "street_id": "ST_118",
+   "object_name": "ST_118_Jiron_Independencia",
+   "osm_name": "Jirón Independencia",
+   "ways": 8,
+   "segments": 34,
+   "length_m": 1153.9,
+   "highway_classes": [
+    "primary",
+    "residential"
+   ],
+   "centroid_m": [
+    606.0,
+    -386.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_118  (only this street)"
+  },
+  {
+   "street_id": "ST_119",
+   "object_name": "ST_119_Jiron_Jorge_Chavez",
+   "osm_name": "Jirón Jorge Chavez",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 148.4,
+   "highway_classes": [
+    "secondary"
+   ],
+   "centroid_m": [
+    -717.0,
+    -220.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_119  (only this street)"
+  },
+  {
+   "street_id": "ST_120",
+   "object_name": "ST_120_Jiron_Libertad",
+   "osm_name": "Jirón Libertad",
+   "ways": 8,
+   "segments": 59,
+   "length_m": 1760.8,
+   "highway_classes": [
+    "tertiary"
+   ],
+   "centroid_m": [
+    -241.5,
+    -200.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_120  (only this street)"
+  },
+  {
+   "street_id": "ST_121",
+   "object_name": "ST_121_Jiron_Los_Mochicas",
+   "osm_name": "Jirón Los Mochicas",
+   "ways": 1,
+   "segments": 2,
+   "length_m": 108.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -1004.4,
+    448.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_121  (only this street)"
+  },
+  {
+   "street_id": "ST_122",
+   "object_name": "ST_122_Jiron_Manco_Segundo",
+   "osm_name": "Jirón Manco Segundo",
+   "ways": 3,
+   "segments": 14,
+   "length_m": 784.9,
+   "highway_classes": [
+    "residential",
+    "tertiary"
+   ],
+   "centroid_m": [
+    -712.2,
+    369.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_122  (only this street)"
+  },
+  {
+   "street_id": "ST_123",
+   "object_name": "ST_123_Jiron_Mariscal_Agustin_Gamarra",
+   "osm_name": "Jirón Mariscal Agustín Gamarra",
+   "ways": 2,
+   "segments": 9,
+   "length_m": 255.0,
+   "highway_classes": [
+    "secondary"
+   ],
+   "centroid_m": [
+    -865.8,
+    -64.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_123  (only this street)"
+  },
+  {
+   "street_id": "ST_124",
+   "object_name": "ST_124_Jiron_Maypu",
+   "osm_name": "Jirón Maypu",
+   "ways": 4,
+   "segments": 7,
+   "length_m": 182.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -723.5,
+    110.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_124  (only this street)"
+  },
+  {
+   "street_id": "ST_125",
+   "object_name": "ST_125_Jiron_Miguel_Grau",
+   "osm_name": "Jirón Miguel Grau",
+   "ways": 1,
+   "segments": 6,
+   "length_m": 412.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    963.6,
+    -778.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_125  (only this street)"
+  },
+  {
+   "street_id": "ST_126",
+   "object_name": "ST_126_Jiron_Pascual_de_Andagoya",
+   "osm_name": "Jirón Pascual de Andagoya",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 163.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -920.4,
+    181.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_126  (only this street)"
+  },
+  {
+   "street_id": "ST_127",
+   "object_name": "ST_127_Jiron_Pedro_Benvenutto_Murrieta",
+   "osm_name": "Jirón Pedro Benvenutto Murrieta",
+   "ways": 4,
+   "segments": 25,
+   "length_m": 805.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    678.5,
+    275.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_127  (only this street)"
+  },
+  {
+   "street_id": "ST_128",
+   "object_name": "ST_128_Jiron_Prolongacion_Ayacucho",
+   "osm_name": "Jirón Prolongación Ayacucho",
+   "ways": 6,
+   "segments": 28,
+   "length_m": 1062.6,
+   "highway_classes": [
+    "tertiary"
+   ],
+   "centroid_m": [
+    486.9,
+    186.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_128  (only this street)"
+  },
+  {
+   "street_id": "ST_129",
+   "object_name": "ST_129_Jiron_Prolongacion_Cuzco",
+   "osm_name": "Jirón Prolongación Cuzco",
+   "ways": 7,
+   "segments": 39,
+   "length_m": 1158.3,
+   "highway_classes": [
+    "tertiary"
+   ],
+   "centroid_m": [
+    478.0,
+    28.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_129  (only this street)"
+  },
+  {
+   "street_id": "ST_130",
+   "object_name": "ST_130_Jiron_Rosa_Mercedes_Ayarza_de_Morales",
+   "osm_name": "Jirón Rosa Mercedes Ayarza de Morales",
+   "ways": 2,
+   "segments": 11,
+   "length_m": 271.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    959.2,
+    426.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_130  (only this street)"
+  },
+  {
+   "street_id": "ST_131",
+   "object_name": "ST_131_Jiron_Santa_Ana",
+   "osm_name": "Jirón Santa Ana",
+   "ways": 4,
+   "segments": 9,
+   "length_m": 429.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    793.5,
+    -300.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_131  (only this street)"
+  },
+  {
+   "street_id": "ST_132",
+   "object_name": "ST_132_Jiron_Teniente_Cesar_Lopez_Rojas",
+   "osm_name": "Jirón Teniente César Lopez Rojas",
+   "ways": 2,
+   "segments": 5,
+   "length_m": 253.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -184.7,
+    709.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_132  (only this street)"
+  },
+  {
+   "street_id": "ST_133",
+   "object_name": "ST_133_Jose_Domingo_Choquehuanca",
+   "osm_name": "Jose Domingo Choquehuanca",
+   "ways": 1,
+   "segments": 7,
+   "length_m": 219.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -438.5,
+    374.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_133  (only this street)"
+  },
+  {
+   "street_id": "ST_134",
+   "object_name": "ST_134_Los_Cauchos",
+   "osm_name": "Los Cauchos",
+   "ways": 2,
+   "segments": 6,
+   "length_m": 139.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    777.0,
+    -153.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_134  (only this street)"
+  },
+  {
+   "street_id": "ST_135",
+   "object_name": "ST_135_M_Gallagher_de_Parks",
+   "osm_name": "M Gallagher de Parks",
+   "ways": 1,
+   "segments": 10,
+   "length_m": 311.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    569.9,
+    501.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_135  (only this street)"
+  },
+  {
+   "street_id": "ST_136",
+   "object_name": "ST_136_Macarena",
+   "osm_name": "Macarena",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 92.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    1058.2,
+    -576.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_136  (only this street)"
+  },
+  {
+   "street_id": "ST_137",
+   "object_name": "ST_137_Madrilena",
+   "osm_name": "Madrileña",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 43.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    1060.3,
+    -518.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_137  (only this street)"
+  },
+  {
+   "street_id": "ST_138",
+   "object_name": "ST_138_Margarita_Praxedes_Munoz",
+   "osm_name": "Margarita Praxedes Muñoz",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 203.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -57.0,
+    1.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_138  (only this street)"
+  },
+  {
+   "street_id": "ST_139",
+   "object_name": "ST_139_Maria_Jesus_Alvarado",
+   "osm_name": "María Jesús Alvarado",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 34.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    889.4,
+    18.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_139  (only this street)"
+  },
+  {
+   "street_id": "ST_140",
+   "object_name": "ST_140_Maria_Jose_de_Arce",
+   "osm_name": "María José de Arce",
+   "ways": 2,
+   "segments": 11,
+   "length_m": 401.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -414.7,
+    329.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_140  (only this street)"
+  },
+  {
+   "street_id": "ST_141",
+   "object_name": "ST_141_Monsenor_Luis_Lituma_Portocarrero",
+   "osm_name": "Monseñor Luis Lituma Portocarrero",
+   "ways": 2,
+   "segments": 9,
+   "length_m": 287.2,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    92.6,
+    701.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_141  (only this street)"
+  },
+  {
+   "street_id": "ST_142",
+   "object_name": "ST_142_Morales",
+   "osm_name": "Morales",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 16.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -71.2,
+    120.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_142  (only this street)"
+  },
+  {
+   "street_id": "ST_143",
+   "object_name": "ST_143_Pablo_Ramirez_Taboada",
+   "osm_name": "Pablo Ramirez Taboada",
+   "ways": 1,
+   "segments": 2,
+   "length_m": 128.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    301.7,
+    834.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_143  (only this street)"
+  },
+  {
+   "street_id": "ST_144",
+   "object_name": "ST_144_Padre_Guatemala",
+   "osm_name": "Padre Guatemala",
+   "ways": 1,
+   "segments": 14,
+   "length_m": 415.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -289.8,
+    472.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_144  (only this street)"
+  },
+  {
+   "street_id": "ST_145",
+   "object_name": "ST_145_Padre_Urraca",
+   "osm_name": "Padre Urraca",
+   "ways": 11,
+   "segments": 35,
+   "length_m": 655.7,
+   "highway_classes": [
+    "residential",
+    "service",
+    "tertiary"
+   ],
+   "centroid_m": [
+    -408.3,
+    139.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_145  (only this street)"
+  },
+  {
+   "street_id": "ST_146",
+   "object_name": "ST_146_Pasaje_1",
+   "osm_name": "Pasaje 1",
+   "ways": 2,
+   "segments": 3,
+   "length_m": 56.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -1022.0,
+    100.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_146  (only this street)"
+  },
+  {
+   "street_id": "ST_147",
+   "object_name": "ST_147_Pasaje_2",
+   "osm_name": "Pasaje 2",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 28.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -1002.9,
+    75.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_147  (only this street)"
+  },
+  {
+   "street_id": "ST_148",
+   "object_name": "ST_148_Pasaje_3",
+   "osm_name": "Pasaje 3",
+   "ways": 2,
+   "segments": 3,
+   "length_m": 57.3,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -1033.5,
+    74.9
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_148  (only this street)"
+  },
+  {
+   "street_id": "ST_149",
+   "object_name": "ST_149_Pasaje_Carlos_Loayza",
+   "osm_name": "Pasaje Carlos Loayza",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 99.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    193.6,
+    817.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_149  (only this street)"
+  },
+  {
+   "street_id": "ST_150",
+   "object_name": "ST_150_Pasaje_De_Las_Casas",
+   "osm_name": "Pasaje De Las Casas",
+   "ways": 1,
+   "segments": 6,
+   "length_m": 142.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -506.3,
+    397.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_150  (only this street)"
+  },
+  {
+   "street_id": "ST_151",
+   "object_name": "ST_151_Pasaje_Fatima",
+   "osm_name": "Pasaje Fatima",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 41.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -1085.5,
+    83.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_151  (only this street)"
+  },
+  {
+   "street_id": "ST_152",
+   "object_name": "ST_152_Pasaje_Hiraoka",
+   "osm_name": "Pasaje Hiraoka",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 58.5,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -385.0,
+    692.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_152  (only this street)"
+  },
+  {
+   "street_id": "ST_153",
+   "object_name": "ST_153_Pasaje_Jose_Liborno",
+   "osm_name": "Pasaje Jose Liborno",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 158.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -251.1,
+    383.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_153  (only this street)"
+  },
+  {
+   "street_id": "ST_154",
+   "object_name": "ST_154_Pasaje_Las_Palmeras",
+   "osm_name": "Pasaje Las Palmeras",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 69.5,
+   "highway_classes": [
+    "living_street"
+   ],
+   "centroid_m": [
+    292.6,
+    -653.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_154  (only this street)"
+  },
+  {
+   "street_id": "ST_155",
+   "object_name": "ST_155_Pasaje_Las_Rosas",
+   "osm_name": "Pasaje Las Rosas",
+   "ways": 2,
+   "segments": 5,
+   "length_m": 103.0,
+   "highway_classes": [
+    "living_street"
+   ],
+   "centroid_m": [
+    319.1,
+    -678.1
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_155  (only this street)"
+  },
+  {
+   "street_id": "ST_156",
+   "object_name": "ST_156_Pasaje_Las_Violetas",
+   "osm_name": "Pasaje Las Violetas",
+   "ways": 2,
+   "segments": 3,
+   "length_m": 96.0,
+   "highway_classes": [
+    "living_street"
+   ],
+   "centroid_m": [
+    194.4,
+    -614.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_156  (only this street)"
+  },
+  {
+   "street_id": "ST_157",
+   "object_name": "ST_157_Pasaje_Los_Claveles",
+   "osm_name": "Pasaje Los Claveles",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 39.9,
+   "highway_classes": [
+    "living_street"
+   ],
+   "centroid_m": [
+    275.0,
+    -691.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_157  (only this street)"
+  },
+  {
+   "street_id": "ST_158",
+   "object_name": "ST_158_Pasaje_Los_Jazmines",
+   "osm_name": "Pasaje Los Jazmines",
+   "ways": 2,
+   "segments": 2,
+   "length_m": 100.0,
+   "highway_classes": [
+    "living_street"
+   ],
+   "centroid_m": [
+    233.4,
+    -614.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_158  (only this street)"
+  },
+  {
+   "street_id": "ST_159",
+   "object_name": "ST_159_Pasaje_Los_Lirios",
+   "osm_name": "Pasaje Los Lirios",
+   "ways": 2,
+   "segments": 4,
+   "length_m": 101.4,
+   "highway_classes": [
+    "living_street"
+   ],
+   "centroid_m": [
+    261.2,
+    -638.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_159  (only this street)"
+  },
+  {
+   "street_id": "ST_160",
+   "object_name": "ST_160_Pasaje_Los_Nardos",
+   "osm_name": "Pasaje Los Nardos",
+   "ways": 1,
+   "segments": 6,
+   "length_m": 138.9,
+   "highway_classes": [
+    "living_street"
+   ],
+   "centroid_m": [
+    235.1,
+    -692.0
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_160  (only this street)"
+  },
+  {
+   "street_id": "ST_161",
+   "object_name": "ST_161_Pasaje_Miramar",
+   "osm_name": "Pasaje Miramar",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 154.6,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    145.7,
+    -623.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_161  (only this street)"
+  },
+  {
+   "street_id": "ST_162",
+   "object_name": "ST_162_Pasaje_Pedro_Benvenutto_Murrieta",
+   "osm_name": "Pasaje Pedro Benvenutto Murrieta",
+   "ways": 3,
+   "segments": 4,
+   "length_m": 203.1,
+   "highway_classes": [
+    "footway",
+    "pedestrian"
+   ],
+   "centroid_m": [
+    365.3,
+    324.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_162  (only this street)"
+  },
+  {
+   "street_id": "ST_163",
+   "object_name": "ST_163_Pasaje_San_Luis",
+   "osm_name": "Pasaje San Luis",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 157.4,
+   "highway_classes": [
+    "primary"
+   ],
+   "centroid_m": [
+    345.4,
+    -717.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_163  (only this street)"
+  },
+  {
+   "street_id": "ST_164",
+   "object_name": "ST_164_Pasaje_Santa_Maria_Reyna",
+   "osm_name": "Pasaje Santa María Reyna",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 41.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -1063.0,
+    133.3
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_164  (only this street)"
+  },
+  {
+   "street_id": "ST_165",
+   "object_name": "ST_165_Pasaje_de_Zela",
+   "osm_name": "Pasaje de Zela",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 150.0,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -646.6,
+    -253.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_165  (only this street)"
+  },
+  {
+   "street_id": "ST_166",
+   "object_name": "ST_166_Pedro_Benvenutto_Murrieta",
+   "osm_name": "Pedro Benvenutto Murrieta",
+   "ways": 1,
+   "segments": 1,
+   "length_m": 6.9,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    85.2,
+    388.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_166  (only this street)"
+  },
+  {
+   "street_id": "ST_167",
+   "object_name": "ST_167_Prolongacion_Avenida_Mariscal_Jose_de_la_Mar",
+   "osm_name": "Prolongación Avenida Mariscal José de la Mar",
+   "ways": 4,
+   "segments": 4,
+   "length_m": 78.1,
+   "highway_classes": [
+    "secondary"
+   ],
+   "centroid_m": [
+    932.7,
+    951.8
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_167  (only this street)"
+  },
+  {
+   "street_id": "ST_168",
+   "object_name": "ST_168_Prolongacion_Lima",
+   "osm_name": "Prolongación Lima",
+   "ways": 3,
+   "segments": 9,
+   "length_m": 726.8,
+   "highway_classes": [
+    "tertiary"
+   ],
+   "centroid_m": [
+    120.2,
+    -193.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_168  (only this street)"
+  },
+  {
+   "street_id": "ST_169",
+   "object_name": "ST_169_Prolongacion_Manco_Segundo",
+   "osm_name": "Prolongación Manco Segundo",
+   "ways": 1,
+   "segments": 7,
+   "length_m": 318.7,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -130.7,
+    239.5
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_169  (only this street)"
+  },
+  {
+   "street_id": "ST_170",
+   "object_name": "ST_170_Quechuas",
+   "osm_name": "Quechuas",
+   "ways": 1,
+   "segments": 5,
+   "length_m": 211.8,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -913.3,
+    339.6
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_170  (only this street)"
+  },
+  {
+   "street_id": "ST_171",
+   "object_name": "ST_171_Rio_Ucayali",
+   "osm_name": "Rio Ucayali",
+   "ways": 3,
+   "segments": 6,
+   "length_m": 136.8,
+   "highway_classes": [
+    "pedestrian",
+    "residential"
+   ],
+   "centroid_m": [
+    596.6,
+    878.2
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_171  (only this street)"
+  },
+  {
+   "street_id": "ST_172",
+   "object_name": "ST_172_Rosendo_Badani",
+   "osm_name": "Rosendo Badani",
+   "ways": 1,
+   "segments": 3,
+   "length_m": 123.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    403.0,
+    -152.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_172  (only this street)"
+  },
+  {
+   "street_id": "ST_173",
+   "object_name": "ST_173_Santos_Atahualpa",
+   "osm_name": "Santos Atahualpa",
+   "ways": 1,
+   "segments": 2,
+   "length_m": 57.4,
+   "highway_classes": [
+    "residential"
+   ],
+   "centroid_m": [
+    -506.9,
+    325.7
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_173  (only this street)"
+  },
+  {
+   "street_id": "ST_174",
+   "object_name": "ST_174_Zoila_Caceres",
+   "osm_name": "Zoila Caceres",
+   "ways": 2,
+   "segments": 3,
+   "length_m": 139.0,
+   "highway_classes": [
+    "footway",
+    "pedestrian"
+   ],
+   "centroid_m": [
+    987.4,
+    192.4
+   ],
+   "editable": true,
+   "locked": false,
+   "children": [
+    "ROAD",
+    "SIDEWALKS",
+    "CENTERLINE",
+    "LABEL"
+   ],
+   "edit_hint": "Outliner/World Outliner search: ST_174  (only this street)"
+  }
+ ],
+ "assets": [
+  "PLAZA_SAN_MIGUEL",
+  "CINEPLANET",
+  "WONG",
+  "TOTTUS",
+  "SODIMAC",
+  "MERCADO_LA_PAZ",
+  "COMISARIA_PNP",
+  "LIBRERIA_SAN_MIGUEL_887",
+  "HOSTAL_DORADO_VIP_312",
+  "MANUEL_ESTACIO_117",
+  "PARQUE_MEDIA_LUNA"
+ ],
+ "manuel_estacio": {
+  "street_id": "ST_072",
+  "object_name": "ST_072_Calle_Manuel_Estacio",
+  "osm_name": "Calle Manuel Estacio",
+  "ways": 2,
+  "segments": 8,
+  "length_m": 550.2,
+  "highway_classes": [
+   "residential"
+  ],
+  "centroid_m": [
+   283.1,
+   -339.8
+  ],
+  "editable": true,
+  "locked": false,
+  "children": [
+   "ROAD",
+   "SIDEWALKS",
+   "CENTERLINE",
+   "LABEL"
+  ],
+  "edit_hint": "Outliner/World Outliner search: ST_072  (only this street)"
+ },
+ "structure": "WORLD_SAN_MIGUEL_OPEN_WORLD > STREETS_174 (174 parents, ROAD+SIDEWALKS each) / ASSETS / TERRAIN",
+ "how_to_edit_one_street": "Search object_name (e.g. ST_072_Calle_Manuel_Estacio) in Blender Outliner or UE5 World Outliner; select parent to move whole street, ROAD child to edit asphalt only, SIDEWALKS child for sidewalks. No other street is touched."
+}

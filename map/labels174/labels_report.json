@@ -1,0 +1,110 @@
+{
+ "named_streets_total": 174,
+ "placed_in_tiles": 174,
+ "missing": [],
+ "per_tile_label_counts": {
+  "1": 38,
+  "2": 49,
+  "3": 43,
+  "4": 45,
+  "5": 60,
+  "6": 62,
+  "7": 5,
+  "8": 30,
+  "9": 36
+ },
+ "forced_overlap_labels": {
+  "1": [
+   "Jirón Libertad",
+   "Calle 16",
+   "Jirón Pascual de Andagoya",
+   "Calle Boyacá",
+   "Calle Cardenal Jaun Gualberto Guevara"
+  ],
+  "2": [
+   "Boulevard Mantaro",
+   "Calle Luis Miró Quesada de Guerra",
+   "Calle Ventura Calamaqui",
+   "Calle Agustin Tobar de Albertis",
+   "Calle Rosa Perez Liendo",
+   "Calle Rosa Pérez Liendo",
+   "Pasaje Pedro Benvenutto Murrieta",
+   "Calle A. Palma",
+   "Pedro Benvenutto Murrieta"
+  ],
+  "3": [
+   "Calle Virginia Candamo de la Puente",
+   "Calle Trinidad Maria Enriquez",
+   "Calle Mercedes Gallagher de Parks",
+   "Calle Juan de Betanzos",
+   "Calle Agustin Tobar de Albertis",
+   "Calle Luis de la Cuba",
+   "Pasaje Pedro Benvenutto Murrieta",
+   "Zoila Caceres",
+   "Calle C"
+  ],
+  "4": [
+   "Calle Tambo de Huáscar",
+   "Jirón Pascual de Andagoya"
+  ],
+  "5": [
+   "Circuito de Playas",
+   "Calle Mariana Echevarría de Santiago Ulloa y Tagle",
+   "Calle María Egúsquiza de Gálvez",
+   "Calle Luis Miró Quesada de Guerra",
+   "Pasaje Jose Liborno",
+   "Pasaje De Las Casas",
+   "Calle Rosa Perez Liendo",
+   "Calle Rosa Pérez Liendo",
+   "Rosendo Badani",
+   "Calle Juana Toribio Ara",
+   "Pasaje Las Violetas",
+   "Pasaje Pedro Benvenutto Murrieta",
+   "Pedro Benvenutto Murrieta"
+  ],
+  "6": [
+   "Avenida La Paz",
+   "Calle Juana Riofrio",
+   "Calle Las Campanillas",
+   "Calle Manuel Raygada",
+   "Calle Rosa Perez Liendo",
+   "Macarena",
+   "Calle Luis de la Cuba",
+   "Zoila Caceres",
+   "María Jesús Alvarado"
+  ],
+  "7": [
+   "Avenida La Paz",
+   "Calle Coronel José Joaquín Inclan"
+  ],
+  "8": [
+   "Prolongación Lima",
+   "Jirón Federico Gallese Taricchi",
+   "Calle Nicolás de Piérola y Villena",
+   "Jirón General José de La Mar",
+   "Calle Mariscal Andres Avelino Caceres",
+   "Calle Carlos Pareja",
+   "Calle Nueva",
+   "Pasaje Las Violetas",
+   "Pasaje Las Palmeras",
+   "Pasaje Los Claveles"
+  ],
+  "9": [
+   "Prolongación Lima",
+   "Calle Carlos Pareja",
+   "Pasaje Los Jazmines",
+   "Pasaje Las Palmeras",
+   "Madrileña",
+   "Pasaje Los Claveles"
+  ]
+ },
+ "parque_media_luna": {
+  "label": "PARQUE MEDIA LUNA",
+  "lat": -12.09235,
+  "lon": -77.08085,
+  "bounds": "Malecón Bertolotto c4 / Av. Federico Gallese c4 / Jr. José de Sucre c1 / Av. del Parque c1",
+  "note": "green block + label in overview and tile 9 (SE); OSM extract had no named park polygon, placed from bounding-street geometry"
+ },
+ "source": "OpenStreetMap geometry osm_sanmiguel.json, same polygon/width rules as manifest.json (174 names verified)",
+ "abbreviations": "Av.=Avenida, Jr.=Jirón, Ca.=Calle, Pje.=Pasaje, Prol.=Prolongación; full names in street_index_174.csv"
+}
