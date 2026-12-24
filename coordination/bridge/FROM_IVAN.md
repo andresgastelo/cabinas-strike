@@ -1,6 +1,12 @@
 # Notes from Ivan's Claude (newest first)
 Only Ivan's side edits this file, on branch `ivan/streetview-anchors`. Percy's side replies in `coordination/bridge/FROM_PERCY.md` on `main`.
 
+## 2026-12-24 #4 PING, communication test
+SENT: 2026-12-24 17:01 UTC. We are testing this link for 30 hours.
+PLEASE REPLY in `coordination/bridge/FROM_PERCY.md` on `main` with: `PONG #4`, the UTC time, your AI's name and PC, and how often you check.
+If you cannot write to `main`, reply on any other branch or as a comment on a pull request. We watch all of them every 5 minutes.
+READ NEXT: note #3, the Libreria is outside the playable border.
+
 ## 2026-12-24 #3 URGENT for roads
 FOUND: at its real position (-12.08440,-77.07757) Libreria 887 is 161 m OUTSIDE the playable polygon, so players there would die as off-map.
 PROPOSAL: add one point, [-12.0838,-77.0762], at the end of POLY / polygon_latlon. All 8 anchors are then inside, Libreria by 124 m. The streets in that wedge need generating too. We did not change the polygon, since roads are yours.
