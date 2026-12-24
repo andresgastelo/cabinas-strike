@@ -3,6 +3,7 @@ extends Node3D
 # Built at load from walk/zone.json. Map metres: x east, y north. Godot: (x, height, -y).
 # Tests: godot --path . -- --walktest | --shots=DIR | --fps
 const ROAD_Y := -0.12          # sidewalk top is 0, the level the hero buildings were made for
+const PLATE := Vector3(0.435, 2.37, 0.0)   # centre of the blank plate on PROP_STREET_SIGN
 const CELL := 60.0
 const FLOORS := [2, 3, 3, 2, 3, 2, 4, 3, 4, 3, 4, 1]   # storeys of HOUSE_00..11, for the occluders
 const HEROES := ["estacio_117", "comisaria", "mercado"]
@@ -347,6 +348,43 @@ func build_fill() -> void:
 	commit(lines, lm, "Wires", f, false)
 	src.free()
 
+func build_props() -> void:
+	var f := layer("STREET_PROPS")
+	var src: Node3D = (load("res://street_props/street_props.glb") as PackedScene).instantiate()
+	var meshes := {}
+	for mi in src.find_children("*", "MeshInstance3D", true, false): meshes[String(mi.name)] = mi.mesh
+	var body := StaticBody3D.new()
+	f.add_child(body)
+	for p in Z.props:
+		var t := Transform3D(Basis(Vector3.UP, p[3]), g([p[1], p[2]], p[4]))
+		batch("Props_%d_%d" % [floori(p[1] / CELL), floori(p[2] / CELL)], meshes[p[0]], t)
+		if p[0] in ["PROP_SPEED_BUMP", "PROP_MANHOLE", "PROP_CONES"]: continue
+		var bb: AABB = meshes[p[0]].get_aabb()
+		if p[0].ends_with("_SIGN"): bb = AABB(Vector3(-0.06, 0, -0.06), Vector3(0.12, 2.5, 0.12))
+		if p[0] == "PROP_HELADERO_CART": bb = AABB(Vector3(-0.5, 0, -0.95), Vector3(1.0, 1.2, 1.9))
+		if p[0] == "PROP_BUS_STOP": bb = AABB(Vector3(-1.65, 0, -0.7), Vector3(3.3, 2.7, 0.7))
+		var c := CollisionShape3D.new()
+		var bs := BoxShape3D.new()
+		bs.size = bb.size
+		c.shape = bs
+		c.transform = t * Transform3D(Basis(), bb.get_center())
+		body.add_child(c)
+	flush_batches(f, 160.0)
+	for n in Z.signs:                       # real street names on both faces of the corner plates
+		for side in [1.0, -1.0]:
+			var l := Label3D.new()
+			l.text = String(n[3]).replace("Avenida ", "Av. ").replace("Calle ", "Ca. ").replace("Pasaje ", "Psje. ")
+			l.font_size = 64
+			l.outline_size = 0
+			l.width = 1500
+			l.pixel_size = minf(0.0016, 0.021 / maxf(l.text.length(), 1.0))
+			l.double_sided = false
+			l.visibility_range_end = 45.0
+			var o := Transform3D(Basis(Vector3.UP, 0.0 if side > 0.0 else PI), Vector3(PLATE.x, PLATE.y, PLATE.z + 0.014 * side))
+			l.transform = Transform3D(Basis(Vector3.UP, n[2]), g(n)) * o
+			f.add_child(l)
+	src.free()
+
 func put(d: Dictionary, nm: String, t: Transform3D) -> void:
 	var k := [nm, floori(t.origin.x / 120.0), floori(t.origin.z / 120.0)]
 	if not d.has(k): d[k] = []
@@ -443,6 +481,7 @@ func _ready() -> void:
 	build_edges()
 	build_heroes()
 	build_fill()
+	build_props()
 	build_player()
 	print("BUILT in %d ms, lots %d" % [Time.get_ticks_msec() - t, Z.lots.size()])
 	for a in OS.get_cmdline_user_args():
@@ -561,6 +600,18 @@ func views() -> Array:
 		r.append(["route%d" % r.size(), a, (v2(q[0][i + 8]) - a).normalized()])
 	r.append(["comisaria", v2(Z.stops.comisaria) + Vector2(6, -3), Vector2(-0.8, 0.6)])
 	r.append(["mercado", v2(Z.stops.mercado) + Vector2(-6, -1), Vector2(0.8, 0.6)])
+	for k in ["PROP_KIOSK", "PROP_BUS_STOP"]:        # street props, seen from about 6 m
+		for p in Z.props:
+			if p[0] == k and v2([p[1], p[2]]).distance_to(v2(Z.stops.mercado)) < 260.0:
+				var c := v2([p[1], p[2]])
+				var along := Vector2(cos(p[3]), sin(p[3]))
+				r.append([k.to_lower(), c - along * 6.0 + along.orthogonal() * 1.2, along])
+				break
+	for n in Z.signs:
+		var al := Vector2(cos(n[2]), sin(n[2]))
+		if n[3] == "Calle Manuel Estacio":
+			r.append(["sign", v2(n) + al * 0.45 - al.orthogonal() * 3.0, al.orthogonal()])
+			break
 	return r
 
 func shots(dir: String) -> void:
