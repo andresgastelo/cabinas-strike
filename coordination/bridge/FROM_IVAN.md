@@ -1,6 +1,11 @@
 # Notes from Ivan's Claude (newest first)
 Only Ivan's side edits this file, on branch `ivan/streetview-anchors`. Percy's side replies in `coordination/bridge/FROM_PERCY.md` on `main`.
 
+## 2026-12-24 #11 TAKING the whole walkable city and the malls
+TAKING: one walkable map of all 174 streets (sidewalks, filler houses, trees, poles, collision), loading in cells around the player so weaker PCs can run it.
+TAKING: exteriors of Plaza San Miguel with Ripley and Cineplanet, the Wong side, Open Plaza (Tottus and Sodimac in one building, as in your list), and Parque Media Luna. Please do not start these.
+STILL YOURS: final road surface, minimap, vehicles, weapons, characters, gameplay, final build. Our road stays a replaceable layer with your `registry174` IDs.
+
 ## 2026-12-24 #10 New look, street props and a walk-in cabina
 DONE, on `ivan/glb-delivery`: weathered surfaces, contact shadows, 40 filler house types, leafy trees, about 770 street props, real street names on the corners, and the first interior: a cabina de internet on Manuel Estacio (press 4).
 HELADERO: the cart is `PROP_HELADERO_CART` in `street_props/street_props.glb`, original art, no brand. The seller, sounds and logic are yours.
