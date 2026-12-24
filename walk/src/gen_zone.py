@@ -72,6 +72,7 @@ for e in ways:
 PARK = np.array(im, bool); south = (np.arange(HE)[:, None] * S + Y0) < np.interp(np.arange(WI) * S + X0, cx, cy)[None]
 BLOCK = (dist(ROAD) <= 1.7) | (HD < .5) | PARK | ~LAND | south; OCC = np.zeros_like(BLOCK)
 # ---- lots along every street front, plus poles and trees on the sidewalk
+HM = json.load(open(G + 'walk/houses.json')); SHOP = [i for i, h in enumerate(HM) if h['shop']]; HOME = [i for i, h in enumerate(HM) if not h['shop']]; LOW = [i for i, h in enumerate(HM) if h['floors'] < 3 and not h['back']]
 lots = []; trees = []; poles = []; ORDER = ('residential', 'tertiary', 'secondary', 'primary')
 def cells(x, y, tx, ty, nx, ny, f, d):
     A, B = np.meshgrid(np.arange(-f / 2 + .1, f / 2, .45), np.arange(.1, d, .45)); u, v = px(x + tx * A + nx * B, y + ty * A + ny * B); return v.astype(int), u.astype(int)
@@ -91,8 +92,8 @@ for r in sorted(roads, key=lambda r: ORDER.index(r['cls']) if r['cls'] in ORDER 
                 for d in (14, 12, 9, 6.5):
                     v, u = cells(x, y, tx, ty, nx, ny, f, d)
                     if u.min() < 1 or v.min() < 1 or u.max() >= WI - 1 or v.max() >= HE - 1 or (BLOCK[v, u] | OCC[v, u]).any(): continue
-                    OCC[v, u] = True; ok = True; k = random.randrange(11) if r['cls'] not in ORDER[1:] else random.choice((4, 6, 10, 8, 1, 2, 4, 6))
-                    if d < 7 and random.random() < .6: k = 11
+                    OCC[v, u] = True; ok = True; k = random.choice(SHOP if random.random() < (.6 if r['cls'] in ORDER[1:] else .08) else HOME)
+                    if d < 10 and (HM[k]['back'] or d < 7): k = random.choice(LOW)
                     lots.append((round(x, 2), round(y, 2), round(math.atan2(-nx, ny), 4), round(f / 8, 3), round(d / 12, 3), k)); break   # angle: house back axis (+Y) turned onto (nx, ny)
                 if ok: break
             s += f if ok else 1.0
@@ -101,7 +102,7 @@ for r in sorted(roads, key=lambda r: ORDER.index(r['cls']) if r['cls'] in ORDER 
             a, b = at(q), at(q + 1); l = math.dist(a, b) or 1; nx, ny = -(b[1] - a[1]) / l * side, (b[0] - a[0]) / l * side; o = r['w'] / 2 + .55; x, y = a[0] + nx * o, a[1] + ny * o; u, v = map(int, px(x, y))
             if not (1 < u < WI - 1 and 1 < v < HE - 1) or ROAD[v, u] or HD[v, u] < 9 or not LAND[v, u]: continue
             if side == 1 and round((q - 9) / 17) % 2 == 0: poles.append((round(x, 2), round(y, 2), round(math.atan2(-nx, ny), 3), r['name']))
-            elif random.random() < .4: trees.append((round(x, 2), round(y, 2), round(random.uniform(0, 6.2), 2), round(random.uniform(.75, 1.2), 2)))
+            elif random.random() < .4: trees.append((round(x, 2), round(y, 2), round(math.atan2(-nx, ny) + random.randrange(4) * 1.5708, 3), round(random.uniform(.8, 1.15), 2)))
 for p in parks:
     a = np.array(p); lo, hi = a.min(0), a.max(0)
     for _ in range(int(min(60, (hi - lo).prod() / 110))):

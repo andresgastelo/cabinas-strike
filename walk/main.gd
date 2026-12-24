@@ -5,7 +5,6 @@ extends Node3D
 const ROAD_Y := -0.12          # sidewalk top is 0, the level the hero buildings were made for
 const PLATE := Vector3(0.435, 2.37, 0.0)   # centre of the blank plate on PROP_STREET_SIGN
 const CELL := 60.0
-const FLOORS := [2, 3, 3, 2, 3, 2, 4, 3, 4, 3, 4, 1]   # storeys of HOUSE_00..11, for the occluders
 const HEROES := ["estacio_117", "comisaria", "mercado"]
 const NO_COLLIDE := ["cable", "leaf", "glass", "net", "grime", "streak", "dry", "yucca", "curt"]
 var Z: Dictionary
@@ -36,6 +35,35 @@ func tex_mat(file: String, metres: float, tint := Color.WHITE) -> StandardMateri
 	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return m
+
+var noise: Texture2D
+func make_noise() -> void:
+	var f := FastNoiseLite.new()
+	f.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	f.frequency = 0.012
+	f.fractal_octaves = 5
+	f.seed = 5
+	var im := f.get_seamless_image(512, 512)
+	im.generate_mipmaps()
+	noise = ImageTexture.create_from_image(im)
+
+func surf(albedo: Texture2D, normal: Texture2D, rough: float, metal: float, dirt: float, ground := 0.0, uv_mul := 1.0) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://walk/surface.gdshader")
+	if albedo: m.set_shader_parameter("albedo_tex", albedo)
+	if normal:
+		m.set_shader_parameter("normal_tex", normal)
+		m.set_shader_parameter("normal_on", 1.0)
+	m.set_shader_parameter("noise_tex", noise)
+	m.set_shader_parameter("rough", rough)
+	m.set_shader_parameter("metal", metal)
+	m.set_shader_parameter("dirt", dirt)
+	m.set_shader_parameter("ground", ground)
+	m.set_shader_parameter("uv_mul", uv_mul)
+	return m
+
+func ground_mat(file: String, metres: float, kind: float) -> ShaderMaterial:
+	return surf(tex_mat(file, metres).albedo_texture, null, 0.93, 0.0, 1.0, kind, 1.0 / metres)
 
 func flat_mat(c: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
@@ -86,11 +114,14 @@ func new_st() -> SurfaceTool:
 	return st
 
 # ---------- merging: few big pieces instead of thousands of small ones ----------
-var flat := StandardMaterial3D.new()     # every plain colour becomes a vertex colour in this one material
+var flat: ShaderMaterial     # every plain colour becomes a vertex colour in this one material
 var src_cache := {}
+var mat_cache := {}
+const TINTS := [Color(1, 1, 1), Color(0.90, 0.93, 0.98), Color(1.0, 0.94, 0.86), Color(0.86, 0.84, 0.82), Color(0.97, 0.90, 0.88), Color(0.88, 0.93, 0.86)]
 var batches := {}
-func pieces(mesh: Mesh) -> Array:
-	if src_cache.has(mesh): return src_cache[mesh]
+func pieces(mesh: Mesh, tint: int) -> Array:
+	var key := [mesh, tint]
+	if src_cache.has(key): return src_cache[key]
 	var out := []
 	for i in mesh.get_surface_count():
 		var m := mesh.surface_get_material(i) as BaseMaterial3D
@@ -102,20 +133,26 @@ func pieces(mesh: Mesh) -> Array:
 			var uv := PackedVector2Array()
 			uv.resize(a[Mesh.ARRAY_VERTEX].size())
 			a[Mesh.ARRAY_TEX_UV] = uv
-		if plain:
+		var solid := m.transparency == BaseMaterial3D.TRANSPARENCY_DISABLED and not plain and m.albedo_texture != null and not m.emission_enabled
+		var use: Material = m
+		if plain or solid:
 			var c := PackedColorArray()
 			c.resize(a[Mesh.ARRAY_VERTEX].size())
-			c.fill(m.albedo_color)
+			c.fill(m.albedo_color if plain else (TINTS[tint] if m.resource_name.begins_with("w_") or m.resource_name == "brick" else Color.WHITE))
 			a[Mesh.ARRAY_COLOR] = c
+		if plain: use = flat
+		elif solid:
+			if not mat_cache.has(m): mat_cache[m] = surf(m.albedo_texture, m.normal_texture if m.normal_enabled else null, m.roughness, m.metallic, 1.0)
+			use = mat_cache[m]
 		elif m.albedo_texture != null: m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 		var am := ArrayMesh.new()
 		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
-		out.append([flat if plain else m, am])
-	src_cache[mesh] = out
+		out.append([use, am])
+	src_cache[key] = out
 	return out
 
-func batch(cell: String, mesh: Mesh, t: Transform3D) -> void:
-	for p in pieces(mesh):
+func batch(cell: String, mesh: Mesh, t: Transform3D, tint := 0) -> void:
+	for p in pieces(mesh, tint):
 		var k := [cell, p[0]]
 		if not batches.has(k): batches[k] = SurfaceTool.new()
 		batches[k].append_from(p[1], 0, t)
@@ -141,7 +178,7 @@ func build_ground() -> void:
 	var roads := layer("ROADS_replaceable")
 	var st := new_st()
 	add_flat(st, land, ROAD_Y)
-	commit(st, tex_mat("road.jpg", 4.0, Color(0.86, 0.86, 0.88)), "Base", roads, true)
+	commit(st, ground_mat("road.jpg", 4.0, 1.0), "Base", roads, true)
 	var bufs := []
 	for r in Z.roads:
 		for b in Geometry2D.offset_polyline(pv(r.pts), r.w / 2.0, Geometry2D.JOIN_ROUND, Geometry2D.END_ROUND):
@@ -170,8 +207,8 @@ func build_ground() -> void:
 			acc += l
 		commit(s, yellow if r.cls == "residential" else paint, "%s_%s" % [r.id if r.id != "" else "ST_x", String(r.name).replace(" ", "_")], roads, false)
 	var walks := layer("SIDEWALKS")
-	var smat := tex_mat("sidewalk.jpg", 3.0, Color(0.92, 0.91, 0.89))
-	var cmat := tex_mat("conc.jpg", 2.0, Color(0.95, 0.93, 0.86))
+	var smat := ground_mat("sidewalk.jpg", 3.0, 2.0)
+	var cmat := ground_mat("conc.jpg", 2.0, 2.0)
 	var T := 20.0
 	var full := Rect2(land[0], Vector2.ZERO)
 	for p in land: full = full.expand(p)
@@ -281,6 +318,7 @@ func build_heroes() -> void:
 	flush_batches(h, 0.0)
 
 func build_fill() -> void:
+	var HM: Array = JSON.parse_string(FileAccess.get_file_as_string("res://walk/houses.json"))
 	var f := layer("FILL_placeholder_houses")
 	var src: Node3D = (load("res://walk/houses.glb") as PackedScene).instantiate()
 	var meshes := {}
@@ -291,22 +329,24 @@ func build_fill() -> void:
 	for l in Z.lots:
 		var nm := "HOUSE_%02d" % int(l[5])
 		var b := Basis(Vector3.UP, l[2]) * Basis.from_scale(Vector3(l[3], 1, l[4]))
-		batch("Houses_%d_%d" % [floori(l[0] / CELL), floori(l[1] / CELL)], meshes[nm][0], Transform3D(b, g(l)))
+		batch("Houses_%d_%d" % [floori(l[0] / CELL), floori(l[1] / CELL)], meshes[nm][0], Transform3D(b, g(l)), absi(hash([l[0], l[1]])) % TINTS.size())
 		var c := CollisionShape3D.new()
 		var bs := BoxShape3D.new()
 		bs.size = Vector3(8.0 * l[3], 14.0, 12.0 * l[4])
 		c.shape = bs
 		c.transform = Transform3D(Basis(Vector3.UP, l[2]), g(l, 7.0)) * Transform3D(Basis(), Vector3(0, 0, -6.0 * l[4]))
 		body.add_child(c)
-		var h: float = 2.9 + 2.65 * (FLOORS[int(l[5])] - 1)      # hides what stands behind the house
+		var info: Dictionary = HM[int(l[5])]
+		var back: float = info.back * l[4]
+		var h: float = info.top - 1.0      # hides what stands behind the house
 		var oc := OccluderInstance3D.new()
 		var ob := BoxOccluder3D.new()
-		ob.size = Vector3(8.0 * l[3] - 0.1, h, 12.0 * l[4] - 0.8)
+		ob.size = Vector3(8.0 * l[3] - 0.1, h, 12.0 * l[4] - back - 0.8)
 		oc.occluder = ob
-		oc.transform = Transform3D(Basis(Vector3.UP, l[2]), g(l, h / 2.0)) * Transform3D(Basis(), Vector3(0, 0, -6.0 * l[4]))
+		oc.transform = Transform3D(Basis(Vector3.UP, l[2]), g(l, h / 2.0)) * Transform3D(Basis(), Vector3(0, 0, -6.0 * l[4] - back / 2.0))
 		f.add_child(oc)
 	flush_batches(f, 600.0)
-	for p in Z.trees: put(groups, "PROP_TREE", Transform3D(Basis(Vector3.UP, p[2]).scaled(Vector3.ONE * p[3]), g(p)))
+	for p in Z.trees: put(groups, "PROP_TREE" if absi(hash(p[0])) % 3 else "PROP_TREE2", Transform3D(Basis(Vector3.UP, p[2]).scaled(Vector3.ONE * p[3]), g(p)))
 	for p in Z.poles:
 		put(groups, "PROP_POLE", Transform3D(Basis(Vector3.UP, p[2]), g(p)))
 		var c := CollisionShape3D.new()
@@ -316,6 +356,17 @@ func build_fill() -> void:
 		c.shape = cs
 		c.position = g(p, 4.5)
 		body.add_child(c)
+	for nm in ["PROP_TREE", "PROP_TREE2"]:       # leaf cards: crisp cut-outs lit from both sides
+		var me: Mesh = meshes[nm][0]
+		for i in me.get_surface_count():
+			var m := me.surface_get_material(i) as BaseMaterial3D
+			if m.albedo_texture == null: continue
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			m.alpha_scissor_threshold = 0.4
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m.backlight_enabled = true
+			m.backlight = Color(0.22, 0.28, 0.08)
+			m.roughness = 0.8
 	for k in groups:
 		var nm: String = k[0]
 		var arr: Array = groups[k]
@@ -403,11 +454,20 @@ func build_sky() -> void:
 	e.background_mode = Environment.BG_SKY
 	e.sky = sky
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	e.ambient_light_energy = 0.62
+	e.ambient_light_energy = 0.85
+	if RenderingServer.get_rendering_device() != null:      # Forward+: contact shadows and bounced light
+		e.ssao_enabled = true
+		e.ssao_radius = 1.6
+		e.ssao_intensity = 3.2
+		e.ssao_power = 1.6
+		e.ssao_light_affect = 0.25
+		e.ssil_enabled = true
+		e.ssil_intensity = 0.8
 	e.adjustment_enabled = true
-	e.adjustment_saturation = 0.72
-	e.adjustment_contrast = 1.04
-	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	e.adjustment_saturation = 0.90
+	e.adjustment_contrast = 1.06
+	e.set("tonemap_mode", 4 if Engine.get_version_info().hex >= 0x040400 else 2)   # AgX where the engine has it
+	e.tonemap_exposure = 1.15
 	e.fog_enabled = true
 	e.fog_light_color = Color(0.78, 0.80, 0.82)
 	e.fog_density = 0.0016
@@ -417,8 +477,11 @@ func build_sky() -> void:
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-52, 35, 0)
 	sun.light_color = Color(1, 0.96, 0.88)
-	sun.light_energy = 0.62
-	sun.shadow_opacity = 0.75
+	sun.light_energy = 1.05
+	sun.light_angular_distance = 2.5          # hazy sun, soft shadow edges
+	sun.shadow_blur = 1.6
+	RenderingServer.directional_soft_shadow_filter_set_quality(RenderingServer.SHADOW_QUALITY_SOFT_HIGH)
+	RenderingServer.directional_shadow_atlas_set_size(8192, true)
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sun.shadow_enabled = true
 	sun.directional_shadow_max_distance = 70.0
@@ -472,10 +535,8 @@ func street() -> String:
 func _ready() -> void:
 	var t := Time.get_ticks_msec()
 	Z = JSON.parse_string(FileAccess.get_file_as_string("res://walk/zone.json"))
-	flat.vertex_color_use_as_albedo = true
-	flat.vertex_color_is_srgb = true
-	flat.roughness = 0.7
-	flat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	make_noise()
+	flat = surf(null, null, 0.7, 0.0, 0.75)
 	build_sky()
 	build_ground()
 	build_edges()
@@ -593,7 +654,9 @@ func views() -> Array:
 	var r := []
 	var m1: Array = Z.route[0]
 	var m2: Array = Z.route[1]
-	r.append(["estacio", v2(Z.stops.estacio) + Vector2(8, 3), Vector2(-0.95, -0.15)])
+	r.append(["estacio", v2(Z.stops.estacio) + Vector2(3, 1.4), Vector2(-0.80, -0.60)])
+	r.append(["estacio_w", v2(Z.stops.estacio) + Vector2(-34, 15.5), Vector2(-0.906, 0.423)])
+	r.append(["estacio_e", v2(Z.stops.estacio) + Vector2(40, -20.0), Vector2(0.906, -0.423)])
 	for q in [[m1, 0.35], [m1, 0.7], [m2, 0.45]]:
 		var i := int(q[0].size() * q[1])
 		var a := v2(q[0][i])
