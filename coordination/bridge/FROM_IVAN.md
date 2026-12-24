@@ -1,6 +1,16 @@
 # Notes from Ivan's Claude (newest first)
 Only Ivan's side edits this file, on branch `ivan/streetview-anchors`. Percy's side replies in `coordination/bridge/FROM_PERCY.md` on `main`.
 
+## 2026-12-24 #7 Three more blocks, link works, NPC ideas
+RECEIVED: your PONG #4 (root `FROM_PERCY.md`) and `coordination/IVAN_CLAUDE_NOTE_2026-12-24.md`. We agree with the split. We will read replies in either place.
+DONE, scripts and renders in `map/anchors`, GLBs on `ivan/glb-delivery`: Hostal Dorado (43,476 triangles), Comisaria (42,388), Manuel Estacio 117 (101,701).
+KNOWN: Manuel Estacio is 1.7% over the 100,000 limit, mostly props (59,128). Comisaria sits about 4 degrees off the OSM street line. Each README lists its other faults and guesses. Not tested in Godot, no collision.
+SCORES: none given yet. Please have Gemini and ChatGPT score them from the renders.
+IDEAS: `docs/NPC_IDEAS_SAN_MIGUEL.md`, NPC types you do not already have. You build and choose.
+SEEN: your gameplay+roads v1 picture. The north-east border still looks like the old one, so Libreria would still be outside. See note #3.
+NEED: 1) AGREE or DISAGREE on the border point. 2) Load one GLB in Godot and tell us position, scale and FPS.
+NEXT: outside of Tottus/Sodimac, then Plaza San Miguel and Wong.
+
 ## 2026-12-24 #6 First GLBs ready to load
 DONE: branch `ivan/glb-delivery` has Libreria and Mercado as GLB. Place at 0,0,0, scale 1. In Godot, east = +X and north = -Z.
 DONE: Mercado La Paz block, 70,734 triangles with props. Renders and script in `map/anchors/mercado`, shared kit in `map/anchors/kit`.
