@@ -72,8 +72,8 @@ for cat,(V,F) in buckets.items(): mesh_obj('ROADS_'+cat.upper(),V,F,M[cat])
 ANCH=[('PLAZA SAN MIGUEL',-12.077018,-77.082918,90,60),('CINEPLANET',-12.075801,-77.083796,45,30),
       ('WONG',-12.076708,-77.081219,45,30),('TOTTUS',-12.079288,-77.088409,55,40),('SODIMAC',-12.079084,-77.088812,55,40),
       ('MERCADO LA PAZ\n(Mercado San Miguel/Modelo, Av. La Paz 830)',-12.086238,-77.090535,60,45),
-      ('COMISARIA PNP',-12.089524,-77.087873,40,30),('LIBRERIA SAN MIGUEL 887\n(Bolognesi block)',-12.0875,-77.0805,35,25),
-      ('HOSTAL DORADO VIP 312\n(Brigida Silva)',-12.0805,-77.0880,30,22),('MANUEL ESTACIO 117',-12.0862,-77.0865,30,20)]
+      ('COMISARIA PNP',-12.089524,-77.087873,40,30),('LIBRERIA SAN MIGUEL 887\n(Bolognesi block)',-12.08440,-77.07757,35,25),
+      ('HOSTAL DORADO VIP 312\n(Brigida Silva)',-12.07975,-77.08749,30,22),('MANUEL ESTACIO 117',-12.08721,-77.08472,30,20)]
 for name,la,lo,sx,sy in ANCH:
     x,y=xy(la,lo); bpy.ops.mesh.primitive_cube_add(location=(x,y,4)); o=bpy.context.object; o.name='ANCHOR_'+name.split('\n')[0]
     o.dimensions=(sx,sy,8); bpy.ops.object.transform_apply(scale=True)

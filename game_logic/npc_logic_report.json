@@ -1,18 +1,18 @@
 {
   "npc_total": 200,
   "counts": {
-    "pedestrian": 121,
-    "PNP": 14,
-    "cyclist": 25,
     "vendor": 31,
-    "surfista": 9
+    "pedestrian": 121,
+    "cyclist": 23,
+    "surfista": 11,
+    "PNP": 14
   },
   "pnp_pct": 7.0,
-  "fight_prob_12pct_count": 22,
-  "gun_prob_4pct_count": 11,
-  "dog_walk_10pct": 15,
-  "stroller_3pct": 3,
-  "stray_5pct_per100": 5,
+  "fight_prob_12pct_count": 16,
+  "gun_prob_4pct_count": 6,
+  "dog_walk_10pct": 22,
+  "stroller_3pct": 2,
+  "stray_5pct_per100": 1,
   "attacker_npc": 1,
   "bots_max": 10,
   "respawn_s": 5,

@@ -1,16 +1,17 @@
 import random, json, math
+from pathlib import Path
+OUT=Path(__file__).resolve().parent
 random.seed(42)
 # Master rules simulation: 200 NPCs
 N=200
-types=[]
-for i in range(N):
-    r=random.random()
-    if r<0.07: t="PNP"
-    elif r<0.07+0.15: t="vendor"
-    elif r<0.07+0.15+0.08: t="cyclist"
-    elif r<0.07+0.15+0.08+0.05: t="surfista"
-    else: t="pedestrian"
-    types.append(t)
+PNP_SHARE=0.07
+def make_types(n, rng=random):
+    """PNP is a fixed quota (master rule: exactly 7%), the rest stays random."""
+    pnp=math.floor(PNP_SHARE*n+0.5)
+    out=["PNP"]*pnp+rng.choices(["vendor","cyclist","surfista","pedestrian"],weights=[15,8,5,65],k=n-pnp)
+    rng.shuffle(out)
+    return out
+types=make_types(N)
 from collections import Counter
 c=Counter(types)
 # probabilities
@@ -25,7 +26,7 @@ report={"npc_total":N,"counts":dict(c),"pnp_pct":round(c["PNP"]/N*100,1),
 "dog_walk_10pct":dog,"stroller_3pct":stroller,"stray_5pct_per100":stray,
 "attacker_npc":attacker,"bots_max":10,"respawn_s":5,"respawn_elsewhere":True,
 "vendors_loot":True,"pnp_chase_attacker":True,"music":"cabinas-audio 21 tracks"}
-open("/home/hatch/workspace/cabinas-bufito-npc/npc_logic_report.json","w").write(json.dumps(report,indent=2))
+(OUT/"npc_logic_report.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
 print(json.dumps(report))
 # render proof
 from PIL import Image, ImageDraw
@@ -46,5 +47,5 @@ f"fight-back {fight}  armed {gun} (kill=steal gun)  dog-walk {dog}  stroller {st
 "Bots max 10 + difficulty | respawn 5s elsewhere | loot steal | G drop | no buy guns",
 "Music: cabinas-audio (21 tracks) wired to radio/vendors"]
 for i,l in enumerate(lines): d.text((40,880+i*28),l,fill=(240,240,240))
-img.save("/home/hatch/workspace/cabinas-bufito-npc/npc_logic_proof.png")
+img.save(OUT/"npc_logic_proof.png")
 print("PROOF_DONE")

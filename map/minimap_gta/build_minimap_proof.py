@@ -45,7 +45,7 @@ TESTS=[("MANUEL ESTACIO","Calle Manuel Estacio",90),
        ("BRIGIDA SILVA","Avenida Brigida Silva de Ochoa",45),
        ("LA MARINA / PLAZA","Avenida de La Marina",135)]
 BLIPS=[("PLAZA",-12.077018,-77.082918,(255,210,0)),("TOTTUS",-12.079475,-77.088510,(255,80,80)),
-       ("LIBRERIA",-12.0875,-77.0805,(80,255,140)),("MERCADO",-12.086238,-77.090535,(255,140,0)),
+       ("LIBRERIA",-12.08440,-77.07757,(80,255,140)),("MERCADO",-12.086238,-77.090535,(255,140,0)),
        ("PLAYA",-12.0905,-77.0950,(80,200,255))]
 F="/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"; F2="/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 def font(s,b=True): return ImageFont.truetype(F if b else F2,s)
