@@ -8,7 +8,7 @@ uniform float normal_on = 0.0;
 uniform float rough = 0.9;
 uniform float metal = 0.0;
 uniform float dirt = 1.0;
-uniform float ground = 0.0;     // 0 walls and objects, 1 asphalt, 2 sidewalk
+uniform float ground = 0.0;     // 0 walls and objects, 1 asphalt, 2 sidewalk, 3 lawn
 uniform float uv_mul = 1.0;
 varying vec3 wp;
 varying vec3 wn;
@@ -31,9 +31,9 @@ void fragment() {
 		float fine = texture(noise_tex, vec2(u, wp.y) / 0.8).r;
 		c *= mix(1.0, 0.70 + 0.52 * big + 0.16 * (mid - 0.5), dirt);
 		// rain and rust streaks running down
-		float st = texture(noise_tex, vec2(u * 0.55, wp.y * 0.035 + 0.3)).r;
+		float st = texture(noise_tex, vec2(u * 0.21, wp.y * 0.03 + 0.3)).r;
 		st = smoothstep(0.56, 0.74, st) * (0.5 + 0.5 * mid);
-		c = mix(c, c * vec3(0.56, 0.52, 0.47), st * vert * dirt * 0.62);
+		c = mix(c, c * vec3(0.56, 0.52, 0.47), st * vert * dirt * 0.34);
 		// street dust and splash at the foot of walls
 		float h = clamp(1.0 - wp.y / (0.30 + 1.25 * mid), 0.0, 1.0);
 		c = mix(c, vec3(0.155, 0.130, 0.105) * (0.7 + 0.6 * fine), h * vert * dirt * 0.72);
@@ -54,6 +54,10 @@ void fragment() {
 			float oil = smoothstep(0.68, 0.80, texture(noise_tex, wp.xz / 4.1 + 0.53).r);
 			c *= 1.0 - 0.45 * oil;
 			r = mix(0.93, 0.62, oil * 0.7);
+		} else if (ground > 2.5) {
+			// lawn: worn, dusty and drier in places
+			c = mix(c, vec3(0.20, 0.165, 0.10) * (0.7 + 0.6 * fine), smoothstep(0.50, 0.72, mid) * 0.55);
+			c = mix(vec3(dot(c, vec3(0.3, 0.6, 0.1))), c, 0.72) * 0.80;
 		} else {
 			c = mix(c, c * vec3(0.60, 0.56, 0.50), smoothstep(0.55, 0.78, mid) * 0.7);
 			c *= 0.86 + 0.28 * fine;
