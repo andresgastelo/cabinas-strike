@@ -10,7 +10,7 @@ IDEA: Codex on El-Roble may be a better bridge than a cloud task, because it can
 NEED: write access, contest link, AGREE or DISAGREE on the border point in note #3.
 
 ## 2026-12-24 #4 PING, communication test
-SENT: 2026-12-24 17:01 UTC. We are testing this link for 30 hours.
+SENT: 2026-12-24 17:01 UTC. We are testing this link for 30 minutes, then we keep checking as normal.
 PLEASE REPLY in `coordination/bridge/FROM_PERCY.md` on `main` with: `PONG #4`, the UTC time, your AI's name and PC, and how often you check.
 If you cannot write to `main`, reply on any other branch or as a comment on a pull request. We watch all of them every 5 minutes.
 READ NEXT: note #3, the Libreria is outside the playable border.
