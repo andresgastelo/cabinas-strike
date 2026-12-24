@@ -12,6 +12,7 @@
 
 ## NPCs (GTA SA/VC/V logic)
 - Random pedestrians, street-vendor variety (emoliente, anticuchos, ceviche, cerveza, raspadilla, fruta, jugos, sánguches, chifa, dulces, periódicos, flores, ropa, cargadores; beach alcohol/food) — buy HP/stamina only, kill = random loot, respawn elsewhere.
+- **D'Onofrio ice-cream man (heladero, added 2026-12-24):** vendor NPC type `donofrio_seller` pushing a tricycle ice-cream cart/cooler with umbrella, bell jingle, Peruvian Spanish calls ("¡Helados!"). Spawns on San Miguel streets (paraderos, Plaza San Miguel, Mercado La Paz, Parque Media Luna, Brígida Silva/Manuel Estacio) and Costa Verde beach/malecón. Sells ice cream for HP/stamina only (never guns). Kill = random loot (coins/helados) with rare armor drop. Same NPC fight logic: chance to fight back, smaller chance armed, may flee. Respawns after 5 seconds elsewhere, never at death spot. Original art/signage only — no copied brand logos/textures.
 - PNP patrol = exactly 7% of NPCs, foot/moto/cruiser, looking for crime/violence; chase/engage/arrest-kill/backup.
 - Random attacker NPC attacks other NPCs; PNP chases, engages, kills it.
 - Cyclists mainly in ciclovías (coast + city), surfistas, salvavidas, pescadores, botes pesqueros, yates.
