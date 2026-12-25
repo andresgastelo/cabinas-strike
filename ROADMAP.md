@@ -1,0 +1,8 @@
+# Delivery gates
+
+1. **Recover** — Desktop returns verified HDD inventory and Git comparison. Cloud reviews the recovered project and publishes a reconciled branch through review. No destructive synchronization.
+2. **Boot** — reproduce editor build, load the actual map, record missing packages and capture a baseline packaged Development run. Add automated checks for startup, input and spawn.
+3. **One credible block** — ST_072 and its junctions first. Verify dated road edges, widths, slopes, curb heights, entrances and facade proportions. Replace repetitive boxes with recessed doors, balconies, varied roofs, local signs, worn PBR surfaces and believable street activity. Check overcast lighting, contact shadows, texture scale and distance transitions. Compare matched walking views and motion to the GTA IV minimum. Record estimates and failed comparisons. No city-wide duplication until accepted.
+4. **Playable loop** — inspect existing implementation first. Proposed UE boundaries are GameMode for server rules, GameState/PlayerState for replicated scores, Character components for movement, inventory and damage, AIController for bots, UMG for Spanish HUD and street radar. Test two LAN clients, 0/10 bots, pickups and drops, five-second safe respawn and out-of-bounds recovery.
+5. **Populate and scale** — navigation, vendors including heladero, civilian reactions, police, vehicles, passengers, coast, sound and remaining blocks. Validate performance after each density increase.
+6. **Release** — repeat clean Win64 cook, installation, settings, network, soak and traversal tests. Sign off rights, geography, gameplay recordings and frame times on the same build.
