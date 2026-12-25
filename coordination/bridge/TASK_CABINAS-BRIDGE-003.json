@@ -1,0 +1,8 @@
+{
+  "task_id": "CABINAS-BRIDGE-003",
+  "type": "audit",
+  "machine": "EL-ROBLE",
+  "status": "AWAITING_CLAIM",
+  "objective": "Follow LOCAL_TASKS.md P0. Verify V, discover existing project roots, preserve files under development and compare Git state without syncing.",
+  "result": "coordination/bridge/RESULTS_CABINAS-BRIDGE-003.md"
+}

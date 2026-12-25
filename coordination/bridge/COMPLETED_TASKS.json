@@ -1,0 +1,18 @@
+{
+  "updated_utc": "2026-12-25T18:12:42Z",
+  "completed": [
+    {
+      "id": "ue5-remake-branch",
+      "detail": "Created from main c4f8751, verified ref"
+    },
+    {
+      "id": "coordination-records",
+      "detail": "9 sanitized records ensured under coordination/bridge/"
+    }
+  ],
+  "not_completed": [
+    "preserve-copy",
+    "git-lfs",
+    "github-worker"
+  ]
+}
