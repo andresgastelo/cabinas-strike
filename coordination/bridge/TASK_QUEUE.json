@@ -1,0 +1,15 @@
+{
+  "updated_utc": "2026-12-25T18:12:42Z",
+  "queue": [
+    {
+      "id": "CABINAS-BRIDGE-003",
+      "title": "Complete Codex Cloud <-> El-Roble bridge",
+      "status": "in_progress",
+      "remaining": [
+        "preserve-copy to V development root (in progress, not done)",
+        "Git LFS setup (in progress, not done)",
+        "5-minute GitHub coordination worker deployment (in progress, not done)"
+      ]
+    }
+  ]
+}

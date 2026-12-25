@@ -1,0 +1,33 @@
+{
+  "machine": "El-Roble",
+  "updated_utc": "2026-12-25T18:12:42Z",
+  "storage": {
+    "drive": "V:",
+    "model": "Seagate ST8000VN004",
+    "capacity": "8TB",
+    "identity_proven": true,
+    "uac_required": false,
+    "development_root": "V:\\Cabinas Strike\\development",
+    "development_folder_count": 11
+  },
+  "unreal": {
+    "version": "5.9",
+    "uproject": "C:\\Users\\andre\\cabinas-strike-publish\\cs_sanmiguel\\ue5\\CabinasStrike\\CabinasStrike.uproject"
+  },
+  "codex_watcher": "idle",
+  "bridge_status": "in_progress_not_operational",
+  "remaining": [
+    "preserve-copy to V development root (in progress, not done)",
+    "Git LFS setup (in progress, not done)",
+    "5-minute GitHub coordination worker deployment (in progress, not done)"
+  ],
+  "github": {
+    "repo": "andresgastelo/cabinas-strike",
+    "main": "c4f875191b110030a6f20afeaf96f28185ea0142",
+    "ue5_remake": "created from main c4f8751",
+    "pr": 6,
+    "docs_branch": "docs/el-roble-audit"
+  },
+  "sanitized": true,
+  "notes": "No serials or credentials recorded."
+}

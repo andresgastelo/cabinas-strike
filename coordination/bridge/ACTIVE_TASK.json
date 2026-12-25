@@ -1,0 +1,11 @@
+{
+  "updated_utc": "2026-12-25T18:12:42Z",
+  "active_task": "CABINAS-BRIDGE-003",
+  "status": "in_progress",
+  "codex_watcher": "idle",
+  "remaining": [
+    "preserve-copy to V development root (in progress, not done)",
+    "Git LFS setup (in progress, not done)",
+    "5-minute GitHub coordination worker deployment (in progress, not done)"
+  ]
+}
