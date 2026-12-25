@@ -1,31 +1,25 @@
-# CABINAS-BRIDGE-003 results — PARTIAL, not operational yet
+# CABINAS-BRIDGE-003 results — PARTIAL, feed staged, not operational yet
 
-Updated: 2026-12-25T18:27Z (El-Roble device-copy lane + GitHub lane)
+Updated: 2026-12-25T19:07Z
 
-## Verified facts
-- Machine: El-Roble. Storage: V: is a Seagate ST8000VN004 8TB drive; identity proven without UAC. No serial recorded here.
-- Development root: `V:\Cabinas Strike\development` exists with 11 folders. Unreal Engine 5.9 present.
-- Project file: `C:\Users\andre\cabinas-strike-publish\cs_sanmiguel\ue5\CabinasStrike\CabinasStrike.uproject`
-- GitHub: `ue5-remake` created from main `c4f875191b110030a6f20afeaf96f28185ea0142` (no force/merge/delete). PR #6 head branch `docs/el-roble-audit`, draft, not merged.
+## Verified
+- Machine El-Roble online post-restart. V: Seagate ST8000VN004 8TB (no serial recorded), `V:\Cabinas Strike\development` 11 folders, UE 5.9 present, `.uproject` in preserved cs_sanmiguel.
+- Preservation hash PASS: publish-v2 127/127, Cabina-Strike-D 552/552, cs_sanmiguel 7800/7800 SHA256 matched (robocopy completed the 2 PCH files), originals untouched.
+- Git on PATH (`C:\Program Files\Git\cmd\git.exe`), Git LFS on PATH (`git-lfs.exe` same dir).
+- Worker scheduled task registered Ready; first heartbeat 2026-12-25T11:04:07-08:00, refs polled incl. ue5-remake + docs/el-roble-audit at 1fc21d0. Codex watcher live pid 15548 idle (quota).
+- Round-trip ACK matched earlier; PR #6 draft, not merged.
 
-## Preservation — V:\Cabinas Strike\development\backups\preserve-2026-12-25
-| Source | Result | Files | Bytes | Hash check |
-|---|---|---:|---:|---|
-| cabinas-strike-publish-v2 | PASS | 127 | 10,917,580 | 127/127 SHA256 matched, 0 missing/extra/mismatch |
-| Cabina-Strike-D | PASS | 552 | 1,425,875,690 | 552/552 SHA256 matched, 0 missing/extra/mismatch |
-| cs_sanmiguel | COPIED (subset), verify queued | 7,798 of 7,800 | 25,634,550,589 of 30,478,381,725 | Codex task 78 BLOCKED (see below), 0 destination files hashed |
+## Git reconciliation (preserved copy, read-only evidence)
+- Local HEAD branch: `ue5-remake`
+- Local ue5-remake: `70a5325fd050e17e2f0cc8668562ce1bc91ea936`, parent `96c3d252b94a425828b78beca0c5c46e621ced55`, subject: Fix spawn ground-snap, GameOnly WASD/mouse input, CS 1.6 FP weapon viewmodel, Lima daylight & walkable Tottus/Sodimac corridor. Commit object SHA1 verified.
+- Local main: `c721dfb025c2d724caee27e258cad77cc8c044df`; origin/main at preserve time: `bccdb701801dbcd756ea90f4146f9536de73d331`.
+- Remote now: main + ue5-remake both `c4f875191b110030a6f20afeaf96f28185ea0142` (ue5-remake was created from main; local 70a5325 is NOT on remote). Divergence: do not force-push; publish local ue5-remake only on owner order after ancestry check.
+- No `.gitattributes` in preserved cs_sanmiguel root; LFS pointer inventory pending porcelain lane.
+- Porcelain ~298 claim: pending read-only PowerShell lane log `BRIDGE_GIT_RECONCILIATION_2026-12-25.log` (script staged, one paste), then task 80 summarizes.
 
-- cs_sanmiguel was chunk-copied via device files.copy in 183 chunks (<1.9 GiB each; device limit 2 GiB), all ok, 0 failures, originals untouched, no overwrite/delete. Exact chunk list: `CHUNK_COPY_cs_sanmiguel_2026-12-25.md` in the preserve folder.
-- Skipped, NOT copied (each >2 GiB device limit; regenerable Intermediate PCH artifacts):
-  - `ue5\CabinasStrike\Intermediate\Build\Win64\x64\CabinasStrike\Development\Engine\SharedPCH.Engine.Project.ValApi.ValExpApi.Cpp20.h.pch` (2,207,121,344 bytes)
-  - `ue5\CabinasStrike\Intermediate\Build\Win64\x64\CabinasStrikeEditor\Development\UnrealEd\SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.h.pch` (2,636,709,792 bytes)
-- Codex verify task 78 was queued (El-Roble automation inbox + V coordination copy) and ran: BLOCKED. Its workspace guard excludes the V: preserve folder, so 0 destination files were hashed; matched/missing/extra/mismatch unknown, no MANIFEST_VERIFY_cs_sanmiguel.csv issued. Preflight confirmed all 7,800 manifest paths unique, source hashes well formed, both PCH exclusions exact, expected inventory 7,798 files / 25,634,550,589 bytes. Report: `C:\AI\ai-team\cabinas-strike\reports\78_cs_sanmiguel_BLOCKED.md`. Verification requires Codex access to the preserve folder plus permission to create the verify CSV there.
+## Feed / allowlist
+- Spec: `coordination/bridge/FEED.md`. Worker v2 staged as `bridge_worker_v2.txt` on V coordination/worker; deploy = one PowerShell paste (script edits blocked for Muse on PC), backs up v1, PAUSEs Codex watcher, runs worker once.
+- Allowlist on El-Roble now contains SHA256 for `tasks/80_GIT_RECONCILIATION.md` only.
+- Codex quota exhausted until 2026-12-30 unless saved reset (expires 2026-12-25 20:33 PST) is spent; task 80 waits in inbox under PAUSE.
 
-## Blocked / not done
-- Git reconciliation: BLOCKED until cs_sanmiguel hash verification (task 78) passes. The publish-v2 and Cabina-Strike-D copies contain no `.git`, so their branch/HEAD/porcelain/remote state is unavailable; the preserved cs_sanmiguel copy does include `.git` and the `.uproject`.
-- Git 2.56.1.windows.1 exists only via the Visual Studio Git cmd directory and is off PATH (`git` not recognized in a fresh shell). Sandbox blocked the HKCU registry PATH write and both user-scope winget installs (`winget.exe` failed to run). Fix in a normal user shell: add that cmd directory to user PATH.
-- Git LFS: missing (`git: 'lfs' is not a git command`). Install for the current user outside the sandbox, then `git lfs install --skip-repo` and verify in a fresh shell.
-- Worker: built and deployed to `V:\Cabinas Strike\development\coordination\worker` (bridge_worker.ps1, register.ps1, allowlist.txt). Production allowlist is empty (comment only, denies all); no live task feed / verified listing path yet. Scheduler registration/query BLOCKED: CIM access denied in sandbox (`Access to a CIM resource was not available to the client`, schtasks network-address error). Register/query `CabinasStrikeBridgeWorker` from a normal current-user shell.
-- Reports on V: `coordination\BRIDGE_COMPLETE_2026-12-25.md`, `coordination\BRIDGE_VERIFY_2026-12-25.md`, manifests + verify manifests in the preserve folder.
-
-Bridge is PARTIAL and not claimed operational until cs_sanmiguel hash verification, Git/LFS on PATH, scheduler registration, and an allowlisted live worker poll are verified end to end. Graphics NOT LOCKED.
+Bridge not claimed operational until worker v2 feed poll queues task 80 and porcelain log lands. Graphics NOT LOCKED.
