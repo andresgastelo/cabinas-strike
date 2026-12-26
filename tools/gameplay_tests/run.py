@@ -35,7 +35,10 @@ def extract(repo, work, env):
         for header in headers:
             print(f'#include "{header}"', file=stream)
         print("int main() { return 0; }", file=stream)
-    return tests + [("headers", "Combined.cpp")]
+    fixture = "ScoreLifeTest.cpp"
+    with (work / fixture).open("xb") as stream:
+        stream.write(MANIFEST.with_name(fixture).read_bytes())
+    return tests + [("score-life", fixture), ("headers", "Combined.cpp")]
 
 
 def run(repo, scratch, compiler, sanitize):

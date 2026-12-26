@@ -78,5 +78,14 @@
       "game_logic/bots/BotRoster.h",
       "game_logic/bots/BotRosterTest.cpp"
     ]
+  },
+  {
+    "pr": 22,
+    "commit": "6be647113b4550ac263e0d45d0999c46520516bc",
+    "branch": "gameplay/ffa-scoreboard",
+    "files": [
+      "game_logic/scoreboard/Scoreboard.h",
+      "game_logic/scoreboard/ScoreboardTest.cpp"
+    ]
   }
 ]
