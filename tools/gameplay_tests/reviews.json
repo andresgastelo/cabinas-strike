@@ -1,0 +1,82 @@
+[
+  {
+    "pr": 7,
+    "commit": "54a503953e84682c0132f5385a1eae907bc736d0",
+    "branch": "gameplay/respawn-selection",
+    "files": [
+      "game_logic/respawn/Respawn.h",
+      "game_logic/respawn/RespawnTest.cpp"
+    ]
+  },
+  {
+    "pr": 10,
+    "commit": "cb57b2e0d7de980ff93f46d5dcf87b852b141cce",
+    "branch": "gameplay/san-miguel-street-banner",
+    "files": [
+      "map/street_banner/StreetBanner.h",
+      "map/street_banner/StreetBannerTest.cpp"
+    ]
+  },
+  {
+    "pr": 11,
+    "commit": "ad5481145b0f1a0f6f9e46232275412701c06deb",
+    "branch": "gameplay/weapon-transfer",
+    "files": [
+      "game_logic/weapon_transfer/WeaponTransfer.h",
+      "game_logic/weapon_transfer/WeaponTransferTest.cpp"
+    ]
+  },
+  {
+    "pr": 13,
+    "commit": "5ef1c84255d77baed31bc992cccf6191b6196a73",
+    "branch": "gameplay/life-cycle",
+    "files": [
+      "game_logic/life_cycle/LifeCycle.h",
+      "game_logic/life_cycle/LifeCycleTest.cpp"
+    ]
+  },
+  {
+    "pr": 14,
+    "commit": "ca04031957d536b0a06e25ce26ff5c714a102bba",
+    "branch": "tests/ffa-life-and-loot",
+    "files": [
+      "tests/ffa/MatchTest.cpp"
+    ]
+  },
+  {
+    "pr": 16,
+    "commit": "8e8edda89da15d03c3ff011a7ed2ca7214916cfb",
+    "branch": "gameplay/street-vendor",
+    "files": [
+      "game_logic/vendor/Vendor.h",
+      "game_logic/vendor/VendorTest.cpp"
+    ]
+  },
+  {
+    "pr": 18,
+    "commit": "e95d42a27e427fe98b171544edb0704115133479",
+    "branch": "gameplay/pedestrian-outfits",
+    "files": [
+      "game_logic/crowd/OutfitSelector.h",
+      "game_logic/crowd/OutfitSelectorTest.cpp"
+    ]
+  },
+  {
+    "pr": 19,
+    "commit": "1f13ac49d38735dc76eff0218c9bac067350d555",
+    "branch": "gameplay/radar-projection",
+    "files": [
+      "game_logic/radar/Radar.h",
+      "game_logic/radar/RadarTest.cpp"
+    ]
+  },
+  {
+    "pr": 20,
+    "commit": "714735921c1ca3fed9f6a8564d05b19898d7ebee",
+    "branch": "gameplay/bot-roster",
+    "files": [
+      "game_logic/bots/BotRoster.h",
+      "game_logic/bots/BotRosterTest.cpp"
+    ]
+  }
+]
