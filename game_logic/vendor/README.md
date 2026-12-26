@@ -1,0 +1,7 @@
+# Street vendor purchases
+
+Portable C++17 transaction for the health and stamina rule in docs/MASTER_RULES.md. Prices, amounts and ranges belong to server data. Example test prices are fixtures. A partial refill costs one full item. Full meters, dead buyers and rejected requests cost nothing. Weapons and armor have no purchase path.
+
+For Unreal integration resolve the buyer from the connection. Bind requests to the current session, pawn life and vendor instance. Use a single ordered request stream per buyer across all vendors. Validate the expected sequence before calling Buy and reject jumps. Never accept prices, amounts or reachability from the client. Resolve the product against the current catalog, check life, range and line of sight on the server, then call once on the game thread. Retain lastRequest across respawn. Do not wrap sequence IDs. Replicate authoritative balances and meters together with the response. Keep death loot separate.
+
+From a scratch copy run g++ -std=c++17 -Wall -Wextra -Werror -pedantic VendorTest.cpp -o vendor-test and run the executable. On EL-ROBLE use a V-only scratch directory and cl /std:c++17 /EHsc VendorTest.cpp with assertions enabled. After recovery, test two players at one stall and the heladero, blocked line of sight, a vendor despawn and duplicate requests across respawn. Verify Spanish feedback, no duplicated charges and no revival through purchases.
