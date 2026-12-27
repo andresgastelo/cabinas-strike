@@ -33,6 +33,11 @@ MAJOR = {'Avenida de La Marina','Avenida La Marina','Avenida Universitaria','Ave
 roads = []          # (p1,p2,width_m,name,highway)
 cycle = []
 streets = collections.defaultdict(list)   # name -> segments
+# Keep the editable roster stable when including pedestrian-only ways.
+with open(os.path.join(os.path.dirname(__file__), '..', 'editable174', 'registry174.json'),
+          encoding='utf-8') as registry:
+    registered = {row['osm_name'] for row in json.load(registry)['streets']}
+WIDTH.update(footway=3, path=3, cycleway=3)
 ways = 0
 for e in d['elements']:
     t = e.get('tags', {}); hw = t.get('highway'); g = e.get('geometry')
@@ -41,29 +46,27 @@ for e in d['elements']:
         if any(inside(p['lat'], p['lon']) for p in g):
             pts = [xy(p['lat'], p['lon']) for p in g]
             cycle += [(pts[i], pts[i+1]) for i in range(len(pts)-1)]
-        continue
     if hw not in WIDTH: continue
-    if not any(inside(p['lat'], p['lon']) for p in g): continue
+    if hw in ('footway', 'path', 'cycleway') and t.get('name') not in registered: continue
     pts = [xy(p['lat'], p['lon']) for p in g]
     w = WIDTH[hw]
     try: w = max(w, min(30, int(t.get('lanes', 0))*3.2)) if t.get('lanes') else w
     except Exception: pass
     added = False
     for i in range(len(g)-1):
-        # include boundary-crossing segment (either endpoint in radius) so the 4 edge
-        # streets counted in manifest 174 (Calle C, Calle La Sevillana, Pasaje Fatima,
-        # Zoila Caceres) also get geometry + labels; 170 are fully inside.
+        # Match editable174 even when only the midpoint lies inside.
         keep = inside((g[i]['lat']+g[i+1]['lat'])/2, (g[i]['lon']+g[i+1]['lon'])/2) or \
                inside(g[i]['lat'], g[i]['lon']) or inside(g[i+1]['lat'], g[i+1]['lon'])
-        if not keep: continue
+        if not keep or math.dist(pts[i], pts[i+1]) < 0.5: continue
         seg = (pts[i], pts[i+1], w, t.get('name'), hw)
         roads.append(seg); added = True
-        if t.get('name'): streets[t['name']].append(seg)
+        if t.get('name') in registered: streets[t['name']].append(seg)
     if added: ways += 1
 
 names = sorted(streets)
 print('ways', ways, 'segments', len(roads), 'named streets', len(names))
-assert len(names) == 174, len(names)
+if len(names) != 174 or set(names) != registered:
+    raise ValueError("Street coverage differs from editable174")
 
 def seg_len(s): return math.hypot(s[1][0]-s[0][0], s[1][1]-s[0][1])
 total_len = {n: sum(seg_len(s) for s in streets[n]) for n in names}
@@ -109,7 +112,7 @@ def render(bounds, scale, title, subtitle, label_mode, tile_id=None):
     # roads: service, street, major
     for cat in ('service', 'street', 'major'):
         for p1, p2, w, nm, hw in roads:
-            c = 'major' if nm in MAJOR else ('service' if hw in ('service', 'pedestrian') else 'street')
+            c = 'major' if nm in MAJOR else ('service' if hw in ('service', 'pedestrian', 'footway', 'path', 'cycleway') else 'street')
             if c != cat: continue
             col = {'major': (45,45,52), 'street': (95,95,102), 'service': (165,162,155)}[cat]
             dr.line([P(p1), P(p2)], fill=col, width=max(2, int(w*scale)))
@@ -274,7 +277,7 @@ report = {'named_streets_total': len(names), 'placed_in_tiles': len(all_placed),
           'parque_media_luna': {'label': 'PARQUE MEDIA LUNA', 'lat': -12.09235, 'lon': -77.08085,
               'bounds': 'Malecón Bertolotto c4 / Av. Federico Gallese c4 / Jr. José de Sucre c1 / Av. del Parque c1',
               'note': 'green block + label in overview and tile 9 (SE); OSM extract had no named park polygon, placed from bounding-street geometry'},
-          'source': 'OpenStreetMap geometry osm_sanmiguel.json, same polygon/width rules as manifest.json (174 names verified)',
+          'source': 'OpenStreetMap geometry osm_sanmiguel.json, editable174 roster and segment rules (174 names verified)',
           'abbreviations': 'Av.=Avenida, Jr.=Jirón, Ca.=Calle, Pje.=Pasaje, Prol.=Prolongación; full names in street_index_174.csv'}
 json.dump(report, open(os.path.join(BASE, 'labels_report.json'), 'w'), ensure_ascii=False, indent=1)
 print(json.dumps(report, ensure_ascii=False)[:1200])
