@@ -15,6 +15,8 @@ class Slice(unittest.TestCase):
 
         def file(name):
             content = name.encode()
+            if name.startswith('run'):
+                content = ('FrameTime,Run\n' + ('16,'+name+'\n')*99 + '20,'+name+'\n').encode()
             (self.root / name).write_bytes(content)
             return dict(**revision, file=name, sha256=hashlib.sha256(content).hexdigest())
 
@@ -22,7 +24,7 @@ class Slice(unittest.TestCase):
                          views=[dict(**file(str(i)), label=str(i), reference=str(i), inside=True)
                                 for i in range(5)],
                          runs=[dict(**file('run'+str(i)), **config, resolution=[1920,1080],
-                                    median=60, low1=45) for i in range(3)],
+                                    median=62.5, low1=50) for i in range(3)],
                          playthroughs=[True]*10)
 
     def test_thresholds(self):
@@ -58,3 +60,27 @@ class Slice(unittest.TestCase):
         self.data['log']['file'] = '..'
         with self.assertRaises(ValueError):
             check(self.data, self.root)
+
+    def test_reported_pass_hides_hitch(self):
+        payload = b'FrameTime\n' + b'16\n'*99 + b'22.223\n'
+        (self.root / 'run2').write_bytes(payload)
+        self.data['runs'][2].update(sha256=hashlib.sha256(payload).hexdigest(), low1=45)
+        self.assertEqual(check(self.data, self.root), ['run 2 measured low1 below target'])
+
+    def test_inflated_median(self):
+        self.data['runs'][0]['median'] = 80
+        self.assertEqual(check(self.data, self.root), ['run 0 median differs from capture'])
+
+    def test_tail_rounds_up(self):
+        from frame_metrics import metrics
+        from io import StringIO
+        result = metrics(StringIO('FrameTime\n' + '10\n'*99 + 'FrameTime\n20\n30\n'))
+        self.assertEqual(result, dict(median=100, low1=40))
+
+    def test_malformed(self):
+        from frame_metrics import metrics
+        from io import StringIO
+        for data in ['FrameTime,FrameTime\n', 'FrameTime\n'+'10\n'*99,
+                     'FrameTime\n'+'10\n'*100+'NaN\n', 'FrameTime\n'+'10\n'*100+'0\n']:
+            with self.assertRaises(ValueError):
+                metrics(StringIO(data))
