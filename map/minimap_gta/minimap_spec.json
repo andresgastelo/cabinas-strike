@@ -35,6 +35,6 @@
     }
   ],
   "streets": 174,
-  "segments": 1851,
+  "segments": 1852,
   "ue5_hud": "UMG: circular masked map texture from level geometry, material UV offset = player XY / world size, rotation = -heading; TextBlock above radar = CurrentStreetName from street registry (ST_001..ST_174)"
 }

@@ -25,8 +25,11 @@ for e in d['elements']:
     if nm not in names or hw not in WIDTH or not g: continue
     for i in range(len(g)-1):
         a,b=g[i],g[i+1]
-        if not (inside(a['lat'],a['lon']) or inside(b['lat'],b['lon'])): continue
-        segs.append((nm,xy(a['lat'],a['lon']),xy(b['lat'],b['lon']),WIDTH[hw],hw))
+        if not (inside(a['lat'],a['lon']) or inside(b['lat'],b['lon']) or
+                inside((a['lat']+b['lat'])/2,(a['lon']+b['lon'])/2)): continue
+        p,q=xy(a['lat'],a['lon']),xy(b['lat'],b['lon'])
+        if math.dist(p,q) < 0.5: continue
+        segs.append((nm,p,q,WIDTH[hw],hw))
 def dist_seg(px,py,p,q):
     vx,vy=q[0]-p[0],q[1]-p[1]; L2=vx*vx+vy*vy
     t=0 if L2==0 else max(0,min(1,((px-p[0])*vx+(py-p[1])*vy)/L2))
