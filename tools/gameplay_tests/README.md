@@ -32,3 +32,11 @@ Expect 21 PASS lines and exit zero. The 14 pinned revisions supply 19 test progr
 * #39 supplies the vendor sources and tests from #16 plus sprint, pawn economy and respawn integration tests. The latter uses LifeCycle.h from #13. Only one version of each header is extracted.
 
 Keep the complete Git objects available locally. A shallow or filtered clone may lack required files even if it lists the branch tips. Missing objects must result in exit 2 before tests start. After local review, report the runner revision, compiler version, exit status, pass count and failed fixture names only. Do not attach the underlying private logs.
+
+## Detect incomplete test copies
+
+Run `python -B -m unittest test_suite` from this directory before the native tests. On Windows use a reviewed V-only location and set TEMP and TMP to the V scratch directory for these Python tests. They simulate missing files, changed revisions, fixture substitution and Windows line endings without invoking Git or a compiler.
+
+The runner checks the reviewed manifest and local scoring fixture before Git extraction. A mismatch exits 2. Require exit zero and `SUMMARY passed=21 failed=0 total=21` for this revision. These checks detect accidental changes. They assume a trusted runner and do not authenticate its origin.
+
+For an intentional suite update, review all changes before updating the two SHA-256 constants in run.py. Hash the manifest as UTF-8 JSON using sorted object keys and compact separators, retaining array order. Hash the local C++ fixture as UTF-8 text with LF line endings. Update the expected counts and rerun the full suite in the same review.

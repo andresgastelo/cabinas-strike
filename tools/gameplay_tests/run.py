@@ -1,5 +1,6 @@
 """Compile the reviewed gameplay fixtures from a local Git object store."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -11,9 +12,26 @@ import tempfile
 MANIFEST = Path(__file__).with_name("reviews.json")
 
 
+# Review changes to these inputs together. Keep JSON formatting and CRLF portable.
+MANIFEST_SHA256 = "5d3a62a0129c1d64746b5e049c81325b4e72184a8621ffa3db05ea6e7bc116ef"
+SCORE_SHA256 = "84c5589dd36d62fe757ebe0c345215dca138f77f68b7be707b768a10f98050f8"
+
+
+def reviewed_inputs():
+    rows = json.loads(MANIFEST.read_text(encoding="utf-8-sig"))
+    canonical = json.dumps(rows, sort_keys=True, separators=(",", ":")).encode()
+    if hashlib.sha256(canonical).hexdigest() != MANIFEST_SHA256:
+        raise ValueError("Gameplay manifest differs from reviewed suite")
+    source = MANIFEST.with_name("ScoreLifeTest.cpp").read_text(encoding="utf8").encode()
+    if hashlib.sha256(source).hexdigest() != SCORE_SHA256:
+        raise ValueError("ScoreLifeTest.cpp differs from reviewed fixture")
+    return rows, source
+
+
 def extract(repo, work, env):
+    rows, score = reviewed_inputs()
     tests, headers = [], []
-    for review in json.loads(MANIFEST.read_text(encoding="utf8")):
+    for review in rows:
         commit = review["commit"]
         if not re.fullmatch("[a-f0-9]{40}", commit):
             raise ValueError("Expected pinned commit")
@@ -37,7 +55,7 @@ def extract(repo, work, env):
         print("int main() { return 0; }", file=stream)
     fixture = "ScoreLifeTest.cpp"
     with (work / fixture).open("xb") as stream:
-        stream.write(MANIFEST.with_name(fixture).read_bytes())
+        stream.write(score)
     return tests + [("score-life", fixture), ("headers", "Combined.cpp")]
 
 
@@ -79,6 +97,7 @@ def run(repo, scratch, compiler, sanitize):
                 print("FAIL", label, source, flush=True)
             else:
                 print("PASS", label, source, flush=True)
+        print(f"SUMMARY passed={len(tests)-len(failed)} failed={len(failed)} total={len(tests)}", flush=True)
         return 1 if failed else 0
 
 
