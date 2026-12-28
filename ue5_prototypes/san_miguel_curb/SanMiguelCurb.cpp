@@ -29,9 +29,17 @@ void ASanMiguelCurb::OnConstruction(const FTransform& Transform)
         UE_LOG(LogTemp, Warning, TEXT("Invalid curb layout on %s"), *GetName());
         return;
     }
+    std::vector<Cabinas::Curb::SurveyPoint> Profile;
+    for (const FVector2D& Sample : GradeProfileCm)
+        Profile.push_back({Sample.X, Sample.Y});
+    const auto Heights = Cabinas::Curb::Elevations(LengthCm, *Stations, Profile);
+    if (!Heights) {
+        UE_LOG(LogTemp, Warning, TEXT("Invalid curb elevation profile on %s"), *GetName());
+        return;
+    }
     TArray<FTransform> Local;
     Local.Reserve(static_cast<int32>(Stations->size()));
-    for (double X : *Stations)
-        Local.Emplace(FVector(X, 0.0, -Box.Min.Z));
+    for (std::size_t Index = 0; Index < Stations->size(); ++Index)
+        Local.Emplace(FVector((*Stations)[Index], 0.0, (*Heights)[Index] - Box.Min.Z));
     if (!Local.IsEmpty()) Posts->AddInstances(Local, false, false, false);
 }
