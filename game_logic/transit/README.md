@@ -21,3 +21,14 @@ Occupancy::Save returns an optional 18-byte record. Byte 0 is version 1. Byte 1 
 Keep one record per active roster in a consistent world snapshot. Save after dispatch completes, alongside stable seat mappings, rider identities, AI state and plate bindings. The record alone cannot identify an older save of the same vehicle or detect arbitrary corruption. No active roster and an active roster with zero remaining passengers are distinct. Do not restore stale callbacks.
 
 After local clearance on V, test one save after a passenger leaves and another after a successful takeover. Verify the departed rider stays absent and the second save emits no duplicate AI reactions. The UE save adapter and actor restoration are pending.
+
+## Restore rider identities
+
+    g++ -std=c++17 -Wall -Wextra -Werror -pedantic RiderRestoreTest.cpp -o rider_test
+    ./rider_test
+
+Save a SavedRoster with each active occupancy record, using stable NPC IDs and seat indices from the same simulation tick. In the UE adapter decode all records before calling PrepareRiders. Supply the expected active vehicle layouts independently and restrict availableRiders to actors eligible for attachment. Preserve duplicate rows until validation. Zero driver means absent. A missing seat in RiderLocation denotes the driver, distinct from passenger seat zero.
+
+On failure keep the live world unchanged. On success stage attachments from the returned index and restore the associated occupancy records without firing gameplay events. Actor resolution, rollback on attachment failure, save serialization and AI state belong to the engine adapter. This validates consistency only. A swap of two otherwise valid IDs cannot be detected without independent evidence.
+
+On V after clearance, reload two vehicles with distinguishable riders, one previously departed rider and one committed takeover. Compare each actor ID and seat to the pre-save snapshot. Expect no departed actor or replay. In a separate test copy duplicate a driver ID across vehicles and verify rejection before either vehicle changes.
