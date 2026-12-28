@@ -89,6 +89,9 @@ public:
         return std::optional<Occupancy>(std::in_place, RestoreTag{}, seats, data[1]);
     }
 
+    SeatMask Passengers() const { return passengers_; }
+    bool HasDriver() const { return driver_; }
+
     void PassengerLeft(unsigned seat) {
         if (seat < 64) passengers_ &= ~(SeatMask{1} << seat);
     }
