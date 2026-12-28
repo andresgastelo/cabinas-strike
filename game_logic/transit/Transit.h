@@ -1,6 +1,7 @@
 #pragma once
 #include <array>
 #include <cstdint>
+#include <cstddef>
 #include <optional>
 
 namespace Cabinas::Transit {
@@ -48,10 +49,45 @@ class Occupancy {
     SeatMask passengers_;
     bool driver_;
     bool committed_ = false;
+    struct RestoreTag {};
+    static void Write64(std::uint8_t* dest, std::uint64_t value) {
+        for (unsigned i=0; i<8; ++i)
+            dest[i] = static_cast<std::uint8_t>(value >> (8*i));
+    }
+    static std::uint64_t Read64(const std::uint8_t* src) {
+        std::uint64_t value = 0;
+        for (unsigned i=0; i<8; ++i)
+            value |= std::uint64_t{src[i]} << (8*i);
+        return value;
+    }
 public:
     Occupancy(SeatMask occupied, bool driver) : passengers_(occupied), driver_(driver) {}
     Occupancy(const Occupancy&) = delete;
     Occupancy& operator=(const Occupancy&) = delete;
+
+    // Version, flags, persistent vehicle ID and occupied passenger mask.
+    using Record = std::array<std::uint8_t, 18>;
+    std::optional<Record> Save(std::uint64_t vehicle) const {
+        if (!vehicle || Count(passengers_) > 5) return std::nullopt;
+        Record out{};
+        out[0] = 1;
+        out[1] = static_cast<std::uint8_t>((driver_ ? 1 : 0) | (committed_ ? 2 : 0));
+        Write64(out.data()+2, vehicle);
+        Write64(out.data()+10, passengers_);
+        return out;
+    }
+
+    Occupancy(RestoreTag, SeatMask seats, unsigned flags)
+        : passengers_(seats), driver_((flags & 1) != 0), committed_((flags & 2) != 0) {}
+
+    static std::optional<Occupancy> Load(const std::uint8_t* data, std::size_t size,
+                                         std::uint64_t vehicle, SeatMask usable) {
+        if (!data || size != Record{}.size() || data[0] != 1 || data[1] > 3 ||
+            !vehicle || Read64(data+2) != vehicle) return std::nullopt;
+        const auto seats = Read64(data+10);
+        if ((seats & ~usable) || Count(seats) > 5) return std::nullopt;
+        return std::optional<Occupancy>(std::in_place, RestoreTag{}, seats, data[1]);
+    }
 
     void PassengerLeft(unsigned seat) {
         if (seat < 64) passengers_ &= ~(SeatMask{1} << seat);
