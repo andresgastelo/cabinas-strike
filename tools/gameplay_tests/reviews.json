@@ -44,15 +44,6 @@
     ]
   },
   {
-    "pr": 16,
-    "commit": "8e8edda89da15d03c3ff011a7ed2ca7214916cfb",
-    "branch": "gameplay/street-vendor",
-    "files": [
-      "game_logic/vendor/Vendor.h",
-      "game_logic/vendor/VendorTest.cpp"
-    ]
-  },
-  {
     "pr": 18,
     "commit": "e95d42a27e427fe98b171544edb0704115133479",
     "branch": "gameplay/pedestrian-outfits",
@@ -86,6 +77,59 @@
     "files": [
       "game_logic/scoreboard/Scoreboard.h",
       "game_logic/scoreboard/ScoreboardTest.cpp"
+    ]
+  },
+  {
+    "pr": 29,
+    "commit": "4c6882ade1243275d181d95021871327dc409185",
+    "branch": "gameplay/patrol-roster",
+    "files": [
+      "game_logic/patrol/PatrolPlan.h",
+      "game_logic/patrol/PatrolPlanTest.cpp"
+    ]
+  },
+  {
+    "pr": 34,
+    "commit": "d9c4d8acd38cd5665aebd6fb2ccde2fb9e05f9f3",
+    "branch": "gameplay/traffic-plates",
+    "files": [
+      "game_logic/traffic_plates/PlateRegistry.h",
+      "game_logic/traffic_plates/PlateRegistryTest.cpp"
+    ]
+  },
+  {
+    "pr": 35,
+    "commit": "c39e7a3ac33a96e40944fd380f56172cd55f8369",
+    "branch": "gameplay/vehicle-sessions",
+    "files": [
+      "game_logic/vehicle_sessions/VehicleSessions.h",
+      "game_logic/vehicle_sessions/VehicleSessionsTest.cpp"
+    ]
+  },
+  {
+    "pr": 37,
+    "commit": "b0e8a469dc6848609b9af535b4714bdaf7101735",
+    "branch": "gameplay/rider-restore",
+    "files": [
+      "game_logic/transit/RiderRestore.h",
+      "game_logic/transit/RiderRestoreTest.cpp",
+      "game_logic/transit/SaveTest.cpp",
+      "game_logic/transit/Transit.h",
+      "game_logic/transit/TransitTest.cpp"
+    ]
+  },
+  {
+    "pr": 39,
+    "commit": "6d698f83f4334854da368bd1b23a10480d87353f",
+    "branch": "gameplay/pawn-economy",
+    "files": [
+      "game_logic/vendor/PawnEconomy.h",
+      "game_logic/vendor/PawnEconomyTest.cpp",
+      "game_logic/vendor/RespawnIntegration.cpp",
+      "game_logic/vendor/Sprint.h",
+      "game_logic/vendor/SprintTest.cpp",
+      "game_logic/vendor/Vendor.h",
+      "game_logic/vendor/VendorTest.cpp"
     ]
   }
 ]
