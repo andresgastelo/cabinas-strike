@@ -28,4 +28,8 @@ public:
     // X and Y are start and end distances along local +X in centimeters.
     UPROPERTY(EditAnywhere, Category="Curb")
     TArray<FVector2D> OpeningsCm;
+
+    // Optional (horizontal station, local elevation) samples in centimeters.
+    UPROPERTY(EditAnywhere, Category="Curb")
+    TArray<FVector2D> GradeProfileCm;
 };
