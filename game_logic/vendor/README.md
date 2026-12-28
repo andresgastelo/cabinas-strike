@@ -5,3 +5,16 @@ Portable C++17 transaction for the health and stamina rule in docs/MASTER_RULES.
 For Unreal integration resolve the buyer from the connection. Bind requests to the current session, pawn life and vendor instance. Use a single ordered request stream per buyer across all vendors. Validate the expected sequence before calling Buy and reject jumps. Never accept prices, amounts or reachability from the client. Resolve the product against the current catalog, check life, range and line of sight on the server, then call once on the game thread. Retain lastRequest across respawn. Do not wrap sequence IDs. Replicate authoritative balances and meters together with the response. Keep death loot separate.
 
 From a scratch copy run g++ -std=c++17 -Wall -Wextra -Werror -pedantic VendorTest.cpp -o vendor-test and run the executable. On EL-ROBLE use a V-only scratch directory and cl /std:c++17 /EHsc VendorTest.cpp with assertions enabled. After recovery, test two players at one stall and the heladero, blocked line of sight, a vendor despawn and duplicate requests across respawn. Verify Spanish feedback, no duplicated charges and no revival through purchases.
+
+## Sprint and vendor stamina
+
+Compile from this directory with assertions enabled.
+
+    g++ -std=c++17 -Wall -Wextra -Werror -pedantic SprintTest.cpp -o sprint_test
+    ./sprint_test
+
+Keep one Sprint per living pawn and share the authoritative Buyer meter with vendor transactions. Reset Sprint on respawn. Keep Tuning constant for the life. Derive elapsed milliseconds from differences of cumulative simulation timestamps to avoid per-frame rounding losses. Split steps at input, movement eligibility and purchase events. Pass server-validated movement eligibility as canSprint. A missing result rejects invalid tuning, meters or dead players.
+
+Use sprintMs for the sprint portion of this step and normal movement for the remainder. The meter spends whole points after their funded time elapses. Partial drain survives interruptions. Rest must first recover partial drain, rounded up to a millisecond. Resuming sprint discards unfinished recovery time. Releasing the key clears exhaustion. Holding an eligible sprint at exhaustion waits for release even after a purchase. Ineligible movement permits rest. These are proposed controls. The test rates are fixtures only.
+
+After clearance on V, compare the same timed run at 30, 60 and 120 FPS on a flat route. Log cumulative sprint milliseconds, stamina, distance and purchases. Require equal sprint time and meter values with identical simulation event times, no repeated charges and no sprint beyond exhaustion. Review distance differences separately for movement integration and network prediction.
