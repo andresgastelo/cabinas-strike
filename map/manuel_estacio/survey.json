@@ -1,0 +1,130 @@
+{
+ "street_id": "ST_072",
+ "name": "Calle Manuel Estacio",
+ "fetched": "2026-12-28",
+ "attribution": "(c) OpenStreetMap contributors, ODbL",
+ "osm_ways": [
+  {
+   "id": 1098035343,
+   "version": 2,
+   "edited": "2024-11-15"
+  },
+  {
+   "id": 34906787,
+   "version": 15,
+   "edited": "2024-11-15"
+  }
+ ],
+ "osm_tags": {
+  "lanes": 2,
+  "surface": "asphalt",
+  "maxspeed": 30,
+  "oneway": "no",
+  "cycleway:left": "lane (0-120 m only)"
+ },
+ "length_m": 550.2,
+ "centerline": [
+  {
+   "m": 0,
+   "lat": -12.0852983,
+   "lon": -77.0886602,
+   "junction": "Jr. Comandante Ladislao Espinar"
+  },
+  {
+   "m": 120.4,
+   "lat": -12.0857679,
+   "lon": -77.0876621,
+   "junction": "Ca. Mariscal Andres Avelino Caceres"
+  },
+  {
+   "m": 237.9,
+   "lat": -12.0862125,
+   "lon": -77.086682,
+   "junction": "Av. Jose de la Riva Aguero"
+  },
+  {
+   "m": 251.6,
+   "lat": -12.0862656,
+   "lon": -77.086568,
+   "junction": null
+  },
+  {
+   "m": 354.6,
+   "lat": -12.0866638,
+   "lon": -77.0857123,
+   "junction": "Ca. Miramar"
+  },
+  {
+   "m": 424.7,
+   "lat": -12.0869292,
+   "lon": -77.0851278,
+   "junction": "unnamed footway"
+  },
+  {
+   "m": 455.6,
+   "lat": -12.0870464,
+   "lon": -77.0848699,
+   "junction": "Ca. Comandante Juan Moore"
+  },
+  {
+   "m": 536.0,
+   "lat": -12.0873515,
+   "lon": -77.0841997,
+   "junction": null
+  },
+  {
+   "m": 550.2,
+   "lat": -12.087405,
+   "lon": -77.0840806,
+   "junction": "Av. Universitaria / Ca. Coronel Leoncio Prado"
+  }
+ ],
+ "house_numbers": [
+  {
+   "n": 280,
+   "m": 55,
+   "side": "N",
+   "edited": "2018-05-06"
+  },
+  {
+   "n": 221,
+   "m": 157,
+   "side": "N",
+   "edited": "2018-05-10"
+  },
+  {
+   "n": 175,
+   "m": 292,
+   "side": "S",
+   "edited": "2018-02-24"
+  },
+  {
+   "n": 120,
+   "m": 459,
+   "side": "N",
+   "edited": "2016-08-01"
+  },
+  {
+   "n": 103,
+   "m": 536,
+   "side": "S",
+   "edited": "2016-08-01"
+  }
+ ],
+ "gates_m": [
+  252,
+  536
+ ],
+ "anchor_117": {
+  "current_pin_m": 255,
+  "estimated_m": 473,
+  "confidence": "estimate, interpolated between 120 and 103; confirm with a photo of the door number"
+ },
+ "unverified": [
+  "road and sidewalk width",
+  "every facade",
+  "building footprints (OSM has only 4 within 25 m)",
+  "trees, poles, street furniture",
+  "side of number 221: odd numbers otherwise fall on the south side"
+ ]
+}

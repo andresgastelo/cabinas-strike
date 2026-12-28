@@ -1,0 +1,19 @@
+{
+ "note": "FICTIONAL test street for materials and lighting. NOT Calle Manuel Estacio: no dimension, colour or facade here comes from a survey or photo.",
+ "length": 48, "road_w": 7.0, "sidewalk_w": 1.8, "wet": 0.8,
+ "trees": [[9, -1], [21, -1], [27, 1], [35, -1], [44, 1]], "poles": [-6, 16, 38, 60],
+ "north": [
+  {"id": "T1", "width": 8, "floors": 2, "colour": [0.62, 0.52, 0.36], "ground": [["gate", 2.8], ["door", 1.0], ["barred", 1.6]], "balcony": true, "rebar": true, "tank": true, "source": "fictional test", "confidence": "none"},
+  {"id": "T2", "width": 7, "floors": 3, "colour": [0.60, 0.60, 0.57], "ground": [["shutter", 3.2], ["door", 0.95]], "sign": {"text": "BODEGA", "colour": [0.5, 0.05, 0.03]}, "tank": true, "source": "fictional test", "confidence": "none"},
+  {"id": "T3", "width": 9, "floors": 2, "colour": [0.33, 0.43, 0.42], "ground": [["barred", 1.8], ["door", 1.0], ["gate", 2.6]], "upper_kind": "barred", "source": "fictional test", "confidence": "none"},
+  {"id": "T4", "width": 8, "floors": 4, "colour": [0.66, 0.60, 0.50], "ground": [["gate", 3.0], ["door", 1.0], ["window", 1.4]], "balcony": true, "raw_sides": true, "source": "fictional test", "confidence": "none"},
+  {"id": "T5", "width": 8, "floors": 2, "colour": [0.55, 0.30, 0.20], "ground": [["shutter", 2.6], ["shutter", 2.6]], "rebar": true, "source": "fictional test", "confidence": "none"},
+  {"id": "T6", "width": 8, "floors": 3, "colour": [0.60, 0.57, 0.48], "ground": [["gate", 2.8], ["barred", 1.8]], "tank": true, "source": "fictional test", "confidence": "none"}],
+ "south": [
+  {"id": "T7", "width": 9, "floors": 2, "colour": [0.58, 0.55, 0.47], "ground": [["gate", 2.8], ["door", 1.0], ["barred", 1.8]], "tank": true, "source": "fictional test", "confidence": "none"},
+  {"id": "T8", "width": 8, "floors": 3, "colour": [0.45, 0.50, 0.40], "ground": [["door", 1.0], ["gate", 2.8], ["barred", 1.3]], "balcony": true, "source": "fictional test", "confidence": "none"},
+  {"id": "T9", "width": 10, "floors": 1, "colour": [0.62, 0.55, 0.45], "ground": [["gate", 3.0], ["door", 1.0], ["barred", 2.0]], "rebar": true, "source": "fictional test", "confidence": "none"},
+  {"id": "T10", "width": 9, "floors": 3, "colour": [0.60, 0.50, 0.42], "ground": [["shutter", 3.0], ["door", 1.0]], "tank": true, "source": "fictional test", "confidence": "none"},
+  {"id": "T11", "width": 12, "floors": 2, "colour": [0.50, 0.52, 0.54], "ground": [["gate", 3.0], ["barred", 1.8], ["door", 1.0]], "source": "fictional test", "confidence": "none"}],
+ "cameras": [{"name": "eye_level", "from": [-3.5, -2.2, 1.65], "to": [22, 1.6, 2.7], "lens": 26}, {"name": "facade", "from": [10, -4.2, 1.75], "to": [13.5, 5, 2.9], "lens": 22}]
+}
