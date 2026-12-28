@@ -18,3 +18,16 @@ Keep one Sprint per living pawn and share the authoritative Buyer meter with ven
 Use sprintMs for the sprint portion of this step and normal movement for the remainder. The meter spends whole points after their funded time elapses. Partial drain survives interruptions. Rest must first recover partial drain, rounded up to a millisecond. Resuming sprint discards unfinished recovery time. Releasing the key clears exhaustion. Holding an eligible sprint at exhaustion waits for release even after a purchase. Ineligible movement permits rest. These are proposed controls. The test rates are fixtures only.
 
 After clearance on V, compare the same timed run at 30, 60 and 120 FPS on a flat route. Log cumulative sprint milliseconds, stamina, distance and purchases. Require equal sprint time and meter values with identical simulation event times, no repeated charges and no sprint beyond exhaustion. Review distance differences separately for movement integration and network prediction.
+
+## Pawn lifetime and delayed events
+
+From this directory run the standalone test first. For the optional integration test supply a reviewed copy of game_logic/life_cycle/LifeCycle.h from gameplay/life-cycle at 5ef1c84255d77baed31bc992cccf6191b6196a73 in the sibling life_cycle directory.
+
+    g++ -std=c++17 -Wall -Wextra -Werror -pedantic PawnEconomyTest.cpp -o pawn_test
+    ./pawn_test
+    g++ -std=c++17 -Wall -Wextra -Werror -pedantic -I../life_cycle RespawnIntegration.cpp -o respawn_test
+    ./respawn_test
+
+Keep one PawnEconomy per authoritative player session. Use a monotonic server simulation clock and capture the originating life ID before queuing any event. Feed validated damage through Damage and notify LifeCycle on lethal damage. For off-map deaths call Die on both records. LifeCycle owns the respawn delay and safe placement decision. Call Spawn only after successful placement, with the new life ID and chosen starting meters. Check transition results for divergence. Advance to each input or purchase boundary using the preceding interval's controls. Same-time and out-of-order movement updates are rejected. Resolve prices and reach on the server. Use increasing purchase request IDs across lives.
+
+The proposed policy preserves coins and purchase sequence while resetting sprint state on respawn. No loot deduction is modeled here. After local clearance on V, delay a shop request and movement event across a death. Verify neither changes the replacement pawn, a failed placement grants no stamina, and a valid purchase charges once after respawn.
