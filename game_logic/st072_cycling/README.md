@@ -41,3 +41,14 @@ After review on V, put only the four headers in a test game module with Core, Co
 Select a reviewed trace channel blocking obstacles and ignoring the riding surface and independently modeled queue members. Use a capsule enclosing the whole rider and bicycle, plus a separate buffer in meters. Resolve initial penetration before advancing. A missing result invalidates the snapshot. Gather all successful probes before AdvanceGroup, then sweep actual movement again for moving obstacles. Profile full-lane trace costs before production use.
 
 In a disposable straight test lane from 1 to 119 m start at 19 m increasing, with capsule contact halfway along the remaining distance. With a 1 m buffer expect a 68 m stop. Confirm the mirror case from 101 m decreasing stops at 52 m. Check overlap rejection, obstacle removal and restart. Keep the original level unchanged.
+
+## Optional shorter probe for stationary obstacles
+
+    g++ -std=c++17 -Wall -Wextra -Werror -pedantic HorizonTest.cpp -o horizon_test
+    ./horizon_test
+
+ProbeStraightLane defaults to a full segment sweep. For stationary obstacles on the verified straight segment, pass the upcoming simulation step duration in seconds as the final argument. Continue supplying the full lane endpoint. The probe covers one step at the higher of current and cruise speed, plus braking distance at that speed and the clearance buffer. It caps this at the remaining lane length. The hit fraction is converted back to the full segment before computing a stop.
+
+Apply the result only to that step with unchanged limits. Probe again on each step and discard results after any timing or tuning change. A clear shortened sweep conveys no information beyond its endpoint. Retain the full probe for moving hazards and sweep actual movement in both modes.
+
+For the 100 m remaining example with 6 m/s cruise, 2 m/s current speed, 3 m/s² braking, 1 m buffer and 1/60 s step, expect 7.1 m scanned. Compare the two modes on V after clearance with stationary obstacles just inside and outside that distance. Require equivalent movement and stopping positions. Record actual trace cost in Unreal Insights before enabling this option. No measured speedup is assumed.
