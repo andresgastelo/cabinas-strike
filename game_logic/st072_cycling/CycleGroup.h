@@ -7,6 +7,9 @@ namespace Cabinas::Cycling {
 struct LaneMember {
     Rider current;
     bool blocked; // Already stopped by collision, a signal, or path unavailability.
+    // Furthest safe center station from an authoritative forward sweep.
+    // Includes vehicle footprint and buffer. Empty means clear to lane end.
+    std::optional<double> clearTo = std::nullopt;
 };
 
 // One directed lane per call. Output indices match the original snapshot.
@@ -32,9 +35,30 @@ inline std::optional<std::vector<Movement>> AdvanceGroup(
     std::optional<double> ahead;
     for (auto i : order) {
         const auto& member=snapshot[i];
-        const auto move=Advance(lane,direction,member.current,seconds,ahead);
+        auto move=Advance(lane,direction,member.current,seconds,ahead);
+        if (!move) return std::nullopt;
+        if (member.clearTo) {
+            const double limit = *member.clearTo;
+            const bool increasing = direction == Direction::Increasing;
+            const double x = member.current.station;
+            if (!std::isfinite(limit) || limit < lane.start || limit > lane.end ||
+                (increasing ? limit < x : limit > x)) return std::nullopt;
+            // A nearer leader already limits travel. Keep its full separation.
+            if (!ahead || (increasing ? limit < *ahead-lane.separation
+                                      : limit > *ahead+lane.separation)) {
+                if (limit == x) {
+                    move = Movement{{x,0},false,member.current.speed>0};
+                } else {
+                    Limits clear = lane;
+                    if (increasing) clear.end = limit;
+                    else clear.start = limit;
+                    move = Advance(clear,direction,member.current,seconds);
+                }
+            }
+        }
         if (!move) return std::nullopt;
         const double boundary=direction==Direction::Increasing ? lane.end : lane.start;
+        move->atBoundary = move->next.station == boundary;
         result[i]=member.blocked ? Movement{member.current,member.current.station==boundary,false}
                                  : *move;
         ahead=member.current.station;
