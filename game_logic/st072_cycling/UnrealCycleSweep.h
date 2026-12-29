@@ -12,7 +12,8 @@ namespace Cabinas::Cycling {
 inline std::optional<LaneMember> ProbeStraightLane(
     AActor& Owner, const Limits& Lane, Direction Travel, Rider Current,
     FVector StartCenter, FVector EndCenter, float RadiusCm, float HalfHeightCm,
-    double BufferMeters, ECollisionChannel Channel) {
+    double BufferMeters, ECollisionChannel Channel,
+    std::optional<double> StepSeconds = std::nullopt) {
     if (!IsInGameThread()) return std::nullopt;
     UWorld* World = Owner.GetWorld();
     if (!World || !Owner.HasAuthority() ||
@@ -31,15 +32,24 @@ inline std::optional<LaneMember> ProbeStraightLane(
     Params.AddIgnoredActor(&Owner);
     Params.bFindInitialOverlaps = true;
     const FCollisionShape Shape = FCollisionShape::MakeCapsule(RadiusCm,HalfHeightCm);
+    if (StepSeconds && (!FMath::IsFinite(*StepSeconds) || *StepSeconds <= 0))
+        return std::nullopt;
     if (ExpectedCm == 0) {
         if (World->OverlapBlockingTestByChannel(StartCenter,FQuat::Identity,Channel,Shape,Params))
             return std::nullopt;
         return Clear;
     }
+    double Fraction = 1.0;
+    if (StepSeconds) {
+        const auto Required = ProbeFraction(Lane,Travel,Current,*StepSeconds,BufferMeters);
+        if (!Required) return std::nullopt;
+        Fraction = *Required;
+    }
+    const FVector ProbeEnd = StartCenter + (EndCenter-StartCenter)*Fraction;
     FHitResult Hit;
-    if (!World->SweepSingleByChannel(Hit,StartCenter,EndCenter,FQuat::Identity,
+    if (!World->SweepSingleByChannel(Hit,StartCenter,ProbeEnd,FQuat::Identity,
                                     Channel,Shape,Params)) return Clear;
     if (Hit.bStartPenetrating) return std::nullopt;
-    return FromSweep(Lane,Travel,Current,SweepState::Hit,Hit.Time,BufferMeters);
+    return FromSweep(Lane,Travel,Current,SweepState::Hit,Hit.Time*Fraction,BufferMeters);
 }
 }
