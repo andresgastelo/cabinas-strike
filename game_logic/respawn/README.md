@@ -23,3 +23,14 @@ Keep one SpawnReservations instance per authoritative match. Assign nonzero sess
 Call Reserve with aligned player rows and slot columns. A missing result rejects the entire batch. An empty ticket list means no new assignments. Retain each ticket until the matching operation finishes. Before any placement, check the match owner, Current(ticket), dead life, slot mapping and live collision. After successful placement and life commit call Finish(ticket,true). Ensure the new pawn blocks subsequent probes before releasing the reservation. On failed placement, disconnect, cancellation or timeout, stop the operation and call Finish(ticket,false). There is no automatic expiry. Ignore stale callbacks and discard all tickets on match teardown.
 
 After V-only clearance, delay one client's placement by a tick and reverse the two slot IDs in the next snapshot. The other client must use the remaining spot. Fail and retry the first placement, then deliver the old completion. Confirm the replacement stays reserved, only one pawn appears and the same dead life cannot spawn again.
+
+## Overlapping candidate volumes
+
+    g++ -std=c++17 -Wall -Wextra -Werror -pedantic SpawnSpaceTest.cpp -o spawn_space_test
+    ./spawn_space_test
+
+Use SpatialReservations as the single match owner instead of SpawnReservations when candidate volumes may intersect. Supply world-space upright capsule centers in cm and scaled dimensions large enough for every eligible pawn. Use the same coordinate frame for pending and current volumes. Cancel outstanding work before rebasing coordinates. Include any safety margin in both radius and half height. Tangency counts as a conflict.
+
+The wrapper excludes locations touching pending capsules even when their IDs differ or a prior location has streamed out. For conflicts inside a tentative batch, earlier assigned rows win and conflicting columns are removed before retrying. This conservative policy can defer players even when another arrangement would fit more. Keep pools bounded and prioritize longer waits. Only dispatch returned tickets. Continue to check live geometry immediately before placement and release on cancellation.
+
+After V clearance in a two-client UE test use three points at X 0, 70 and 200 cm with equal Y and Z, radius 40 cm and half height 90 cm. Expect the first and third points. Keep the first pending and offer the second alone next tick. Expect no assignment. Cancel the first and retry. Verify a stale cancellation cannot release the new reservation. Repeat with separate floors and validate floor and ceiling collision independently.
