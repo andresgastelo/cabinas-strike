@@ -1,0 +1,112 @@
+[
+ {
+  "file": "01_cosapi_paris_block_structure_aerial_2018.jpg",
+  "source_page_url": "https://www.cosapi.com.pe/Upload/boletin/archivo/revista_cuadrilla_179.pdf",
+  "image_url": "page 3 of the PDF (rendered crop)",
+  "author": "Cosapi S.A. (Cuadrilla 179)",
+  "photo_date": "2018 (Jan-Sep issue; structure finished 28 Jul 2018)",
+  "what_it_shows": "Aerial of the concrete frame of the ex-Paris block under construction, beside the finished curved white Wong block; La Marina junction behind.",
+  "geometry_notes": "Flat rectangular slab roof, regular column/beam grid, open bays; neighbour block has curved corner facade, white cladding, dark window bands and a wall rising above the new slab. Text: 4,900 m2 plot, 37,400 m2 roofed, 4 basements (528 cars), 4 storeys.",
+  "how_identified": "Printed caption names the mall.",
+  "licence": "unknown / all rights reserved"
+ },
+ {
+  "file": "02_flesan_stage2_entrance_canopy_escalators.jpg",
+  "source_page_url": "https://flesan.com.pe/project/ampliacion-cc-plaza-san-miguel-etapa-ii/",
+  "image_url": "https://flesan.com.pe/wp-content/uploads/A.CC.P.S.M.II_.jpg",
+  "author": "Flesan Peru",
+  "photo_date": "unknown (project year 2018)",
+  "what_it_shows": "Open-air entrance corner: steps, angular white canopy over level 1 shops, open level 2 gallery, twin escalators, blue parapet.",
+  "geometry_notes": "About 4 broad steps up to the shop level; square white columns continue through both levels; paired outdoor escalators level 1 to 2; blue panel parapet above level 2. Wide-angle lens, so proportions are distorted.",
+  "how_identified": "Contractor's project page for the mall.",
+  "licence": "unknown / all rights reserved"
+ },
+ {
+  "file": "03_scht_level2_gallery_void_ripley_2014.jpg",
+  "source_page_url": "https://www.scht.com.pe/proyecto/centro-comercial-plaza-san-miguel",
+  "image_url": "https://www.scht.com.pe/storage/proyecto/centro-comercial-plaza-san-miguel/1.jpg",
+  "author": "Schmidt & Chavez Tafur Ingenieros",
+  "photo_date": "about 2014 (inferred: '38' anniversary banners, mall opened 1976)",
+  "what_it_shows": "Level 2 deck around the open void, shops with deep white and orange eaves, Ripley block behind.",
+  "geometry_notes": "Single-storey shops on level 2 with continuous glass fronts and deep flat eave; glass railing with dark posts and light handrail; Ripley rises above in orange-red.",
+  "how_identified": "Project page; Plaza San Miguel banners and RIPLEY sign.",
+  "licence": "unknown / all rights reserved"
+ },
+ {
+  "file": "04_scht_level2_deck_void_istore_2014.jpg",
+  "source_page_url": "https://www.scht.com.pe/proyecto/centro-comercial-plaza-san-miguel",
+  "image_url": "https://www.scht.com.pe/storage/proyecto/centro-comercial-plaza-san-miguel/2.jpg",
+  "author": "Schmidt & Chavez Tafur Ingenieros",
+  "photo_date": "about 2014 (same set as 03)",
+  "what_it_shows": "Level 2 deck and void, iStore/Ilaria/Nike shops, blank red-orange panelled wall above.",
+  "geometry_notes": "Void with angled corner; blank anchor wall in rectangular panels rises well above the level 2 roofs; beige panelled tower at right; pale tile paving.",
+  "how_identified": "Project page; same materials and set as 03.",
+  "licence": "unknown / all rights reserved"
+ },
+ {
+  "file": "05_scht_level2_terrace_pergola_2014.jpg",
+  "source_page_url": "https://www.scht.com.pe/proyecto/centro-comercial-plaza-san-miguel",
+  "image_url": "https://www.scht.com.pe/storage/proyecto/centro-comercial-plaza-san-miguel/3.jpg",
+  "author": "Schmidt & Chavez Tafur Ingenieros",
+  "photo_date": "about 2014 (same set as 03)",
+  "what_it_shows": "Wide level 2 terrace with cafe under steel and timber pergola, level 3 balcony above, dark grey blank block behind.",
+  "geometry_notes": "Pergola projects over cafe seating; level 3 set back with railing; escalator head at left with sign to '3er piso'; grey horizontally clad volume behind.",
+  "how_identified": "Plaza San Miguel logo on the totem.",
+  "licence": "unknown / all rights reserved"
+ },
+ {
+  "file": "06_desaingenieria_cineplanet_stair_section_E-02.png",
+  "source_page_url": "https://www.desaing.com/portfolio/ampliacion-de-cineplanet-de-plaza-san-miguel/",
+  "image_url": "https://www.desaing.com/wp-content/uploads/2022/07/cineplanet-plaza-san-miguel.png",
+  "author": "DesaIngenieria for Gestion Uno",
+  "photo_date": "sheet dated July, year illegible (sheet E-08 of the same set reads July 2014)",
+  "what_it_shows": "Structural sheet: stair E1N elevations and a schematic side elevation of the cinema frame.",
+  "geometry_notes": "Frame drawn as raised base plus two storeys. Level tags are too low-resolution to read. Beams VN-1/VN-2 are 250x700 mm.",
+  "how_identified": "Title block: PUCP, Remodelacion Multicine San Miguel 1, Calle Mantaro. This is the cinema building, not the courtyard.",
+  "licence": "unknown / all rights reserved"
+ },
+ {
+  "file": "07_desaingenieria_cineplanet_canopy_steel_E-08.png",
+  "source_page_url": "https://www.desaing.com/portfolio/ampliacion-de-cineplanet-de-plaza-san-miguel/",
+  "image_url": "https://www.desaing.com/wp-content/uploads/2022/07/ampliacion-cineplanet-san-miguel.png",
+  "author": "DesaIngenieria for Gestion Uno",
+  "photo_date": "July 2014 (title block, blurry)",
+  "what_it_shows": "Structural sheet: entrance canopy plan, soffit plan and steel stairs for rooms 1 and 12.",
+  "geometry_notes": "Canopy about 3 m deep on existing columns, six bays; bay spacing about 4.5 m only if the blurry 3000 mm depth label is read correctly.",
+  "how_identified": "Title block as in 06.",
+  "licence": "unknown / all rights reserved"
+ },
+ {
+  "file": "08_original_mall_aerial_sears_late1970s.jpg",
+  "source_page_url": "http://divagarquitectura.blogspot.com/2017/11/plaza-san-miguel-el-primer-centro.html",
+  "image_url": "https://blogger.googleusercontent.com/ (first image of the post)",
+  "author": "unknown (blog credits laplazaperu.files.wordpress.com)",
+  "photo_date": "unknown (undated; Sears sign, so original period)",
+  "what_it_shows": "Aerial of the original low mall with Sears, surrounded by parking.",
+  "geometry_notes": "Long low building in the middle of the site, Sears box at one end with a dark blue band, stepped roofs at the other end. HISTORICAL: do not use for the present massing.",
+  "how_identified": "Blog post about this mall.",
+  "licence": "unknown / all rights reserved"
+ },
+ {
+  "file": "09_student_model_courtyard_voids_2020.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=Xxxbq-9nB34",
+  "image_url": "video frame at 0:39",
+  "author": "Josue Ocampo Hurtado (UTP logo in video)",
+  "photo_date": "uploaded 2020-05-30",
+  "what_it_shows": "STUDENT MODEL, not survey data: level 2 deck, voids, escalator and lift tower.",
+  "geometry_notes": "Useful for how voids, bridges, escalator and lift relate; dimensions unverified.",
+  "how_identified": "Video title and captions.",
+  "licence": "unknown / all rights reserved"
+ },
+ {
+  "file": "10_student_model_mantaro_restaurant_terrace_2020.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=Xxxbq-9nB34",
+  "image_url": "video frame at 0:58",
+  "author": "Josue Ocampo Hurtado (UTP logo in video)",
+  "photo_date": "uploaded 2020-05-30",
+  "what_it_shows": "STUDENT MODEL, not survey data: Mantaro boulevard side with shops and terraces.",
+  "geometry_notes": "Two-level colonnaded shop strip in front, restaurant terrace on its deck, taller orange/white volumes set back; dimensions unverified.",
+  "how_identified": "Video title and captions.",
+  "licence": "unknown / all rights reserved"
+ }
+]

@@ -1,0 +1,52 @@
+path,kind,id,source,url,licence
+assets/materials/bark_tree,material,Bark012,ambientCG,https://ambientcg.com/view?id=Bark012,CC0
+assets/materials/cladding_smooth_painted_panel,material,Plaster001,ambientCG,https://ambientcg.com/view?id=Plaster001,CC0
+assets/materials/fabric_shop,material,Fabric045,ambientCG,https://ambientcg.com/view?id=Fabric045,CC0
+assets/materials/floor_cream_tile,material,Tiles107,ambientCG,https://ambientcg.com/view?id=Tiles107,CC0
+assets/materials/floor_dark_grey_tile,material,granite_tile,Poly Haven,https://polyhaven.com/a/granite_tile,CC0
+assets/materials/floor_tan_wood_plank_tile,material,laminate_floor_02,Poly Haven,https://polyhaven.com/a/laminate_floor_02,CC0
+assets/materials/glass_smudges,material,SurfaceImperfections003,ambientCG,https://ambientcg.com/view?id=SurfaceImperfections003,CC0
+assets/materials/grass_lawn,material,Grass001,ambientCG,https://ambientcg.com/view?id=Grass001,CC0
+assets/materials/kerb_concrete,material,Concrete034,ambientCG,https://ambientcg.com/view?id=Concrete034,CC0
+assets/materials/leaf_set,material,LeafSet023,ambientCG,https://ambientcg.com/view?id=LeafSet023,CC0
+assets/materials/metal_brushed_steel,material,Metal009,ambientCG,https://ambientcg.com/view?id=Metal009,CC0
+assets/materials/metal_dark_frame,material,Metal029,ambientCG,https://ambientcg.com/view?id=Metal029,CC0
+assets/materials/metal_red_perforated,material,SheetMetal002,ambientCG,https://ambientcg.com/view?id=SheetMetal002,CC0
+assets/materials/metal_roller_shutter,material,painted_metal_shutter,Poly Haven,https://polyhaven.com/a/painted_metal_shutter,CC0
+assets/materials/paving_grey_herringbone,material,herringbone_pavement,Poly Haven,https://polyhaven.com/a/herringbone_pavement,CC0
+assets/materials/paving_red_brick,material,brick_pavement_04,Poly Haven,https://polyhaven.com/a/brick_pavement_04,CC0
+assets/materials/planter_soil,material,farm_soil,Poly Haven,https://polyhaven.com/a/farm_soil,CC0
+assets/materials/road_asphalt,material,asphalt_04,Poly Haven,https://polyhaven.com/a/asphalt_04,CC0
+assets/materials/rubber_black,material,Rubber004,ambientCG,https://ambientcg.com/view?id=Rubber004,CC0
+assets/materials/sidewalk_concrete,material,granular_concrete,Poly Haven,https://polyhaven.com/a/granular_concrete,CC0
+assets/materials/wall_light_concrete,material,concrete_wall_009,Poly Haven,https://polyhaven.com/a/concrete_wall_009,CC0
+assets/materials/wall_orange_parapet_paint,material,PaintedPlaster017,ambientCG,https://ambientcg.com/view?id=PaintedPlaster017,CC0
+assets/materials/wall_white_plaster,material,white_stucco,Poly Haven,https://polyhaven.com/a/white_stucco,CC0
+assets/materials/wood_goods,material,Wood051,ambientCG,https://ambientcg.com/view?id=Wood051,CC0
+assets/props/anthurium_botany_01,prop,anthurium_botany_01,Poly Haven,https://polyhaven.com/a/anthurium_botany_01,CC0
+assets/props/calathea_orbifolia_01,prop,calathea_orbifolia_01,Poly Haven,https://polyhaven.com/a/calathea_orbifolia_01,CC0
+assets/props/covered_car,prop,covered_car,Poly Haven,https://polyhaven.com/a/covered_car,CC0
+assets/props/exterior_aircon_unit,prop,exterior_aircon_unit,Poly Haven,https://polyhaven.com/a/exterior_aircon_unit,CC0
+assets/props/fern_02,prop,fern_02,Poly Haven,https://polyhaven.com/a/fern_02,CC0
+assets/props/flower_gazania,prop,flower_gazania,Poly Haven,https://polyhaven.com/a/flower_gazania,CC0
+assets/props/modular_airduct_rectangular_01,prop,modular_airduct_rectangular_01,Poly Haven,https://polyhaven.com/a/modular_airduct_rectangular_01,CC0
+assets/props/modular_street_seating,prop,modular_street_seating,Poly Haven,https://polyhaven.com/a/modular_street_seating,CC0
+assets/props/outdoor_table_chair_set_01,prop,outdoor_table_chair_set_01,Poly Haven,https://polyhaven.com/a/outdoor_table_chair_set_01,CC0
+assets/props/pachira_aquatica_01,prop,pachira_aquatica_01,Poly Haven,https://polyhaven.com/a/pachira_aquatica_01,CC0
+assets/props/periwinkle_plant,prop,periwinkle_plant,Poly Haven,https://polyhaven.com/a/periwinkle_plant,CC0
+assets/props/plastic_monobloc_chair_01,prop,plastic_monobloc_chair_01,Poly Haven,https://polyhaven.com/a/plastic_monobloc_chair_01,CC0
+assets/props/potted_plant_02,prop,potted_plant_02,Poly Haven,https://polyhaven.com/a/potted_plant_02,CC0
+assets/props/potted_plant_04,prop,potted_plant_04,Poly Haven,https://polyhaven.com/a/potted_plant_04,CC0
+assets/props/rollershutter_door,prop,rollershutter_door,Poly Haven,https://polyhaven.com/a/rollershutter_door,CC0
+assets/props/security_camera_01,prop,security_camera_01,Poly Haven,https://polyhaven.com/a/security_camera_01,CC0
+assets/props/shrub_03,prop,shrub_03,Poly Haven,https://polyhaven.com/a/shrub_03,CC0
+assets/props/shrub_04,prop,shrub_04,Poly Haven,https://polyhaven.com/a/shrub_04,CC0
+assets/props/standing_chalkboard_01,prop,standing_chalkboard_01,Poly Haven,https://polyhaven.com/a/standing_chalkboard_01,CC0
+assets/props/trashbag,prop,trashbag,Poly Haven,https://polyhaven.com/a/trashbag,CC0
+assets/props/utility_box_01,prop,utility_box_01,Poly Haven,https://polyhaven.com/a/utility_box_01,CC0
+assets/props/water_manhole_cover,prop,water_manhole_cover,Poly Haven,https://polyhaven.com/a/water_manhole_cover,CC0
+assets/props/WetFloorSign_01,prop,WetFloorSign_01,Poly Haven,https://polyhaven.com/a/WetFloorSign_01,CC0
+assets/hdri/kloofendal_misty_morning_puresky_4k.hdr,sky,kloofendal_misty_morning_puresky,Poly Haven,https://polyhaven.com/a/kloofendal_misty_morning_puresky,CC0
+assets/hdri/qwantani_late_afternoon_puresky_4k.hdr,sky,qwantani_late_afternoon_puresky,Poly Haven,https://polyhaven.com/a/qwantani_late_afternoon_puresky,CC0
+assets/hdri/rooftop_night_4k.hdr,sky,rooftop_night,Poly Haven,https://polyhaven.com/a/rooftop_night,CC0
+assets/logos,shop logos,see logos.json,plazasanmiguel.com.pe directory,https://plazasanmiguel.com.pe/brands,"trademarks, private use only"

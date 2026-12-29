@@ -1,0 +1,4279 @@
+[
+{
+"key": "adidas",
+"name": "ADIDAS",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "adidas",
+"aspect": 1.483,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "adidasoriginals",
+"name": "ADIDAS ORIGINAL’S",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "adidas-originals",
+"aspect": 1.025,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "aramiskids",
+"name": "ARAMIS KIDS",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "aramis-kids",
+"aspect": 1.318,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "aruma",
+"name": "ARUMA",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "aruma",
+"aspect": 5.594,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "atarashii",
+"name": "ATARASHII",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "atarashii",
+"aspect": 2.619,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "autollave",
+"name": "AUTOLLAVE",
+"location": "Plaza Financiera, 3er nivel",
+"file": "autollave",
+"aspect": 0.962,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "azaleia",
+"name": "AZALEIA",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "azaleia",
+"aspect": 4.966,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "addel",
+"name": "Addel",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "addel",
+"aspect": 5.422,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "adidaskids",
+"name": "Adidas Kids",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "adidas-kids",
+"aspect": 2.641,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "americaneagle",
+"name": "American Eagle",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "american-eagle",
+"aspect": 3.173,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "arezzo",
+"name": "Arezzo",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "arezzo",
+"aspect": 5.495,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "asics",
+"name": "Asics",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "asics",
+"aspect": 3.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "babyclubchic",
+"name": "BABY CLUB CHIC",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "baby-club-chic",
+"aspect": 4.697,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "babyinfantistore",
+"name": "BABY INFANTI STORE",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "baby-infanti-store",
+"aspect": 3.455,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "baliq",
+"name": "BALIQ",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "baliq",
+"aspect": 3.464,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bancofalabella",
+"name": "BANCO FALABELLA",
+"location": "Plaza Financiera, 3er nivel",
+"file": "banco-falabella",
+"aspect": 3.309,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "barletto",
+"name": "BARLETTO",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "barletto",
+"aspect": 0.872,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bata",
+"name": "BATA",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "bata",
+"aspect": 4.355,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bathbodyworks",
+"name": "BATH & BODY WORKS",
+"location": "Plaza central, 1er nivel",
+"file": "bath-body-works",
+"aspect": 1.084,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bbva",
+"name": "BBVA",
+"location": "Plaza Financiera, 3er nivel",
+"file": "bbva",
+"aspect": 3.307,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bcp",
+"name": "BCP",
+"location": "Plaza Financiera, 3er nivel",
+"file": "bcp",
+"aspect": 3.92,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "besmart",
+"name": "BE!  SMART",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "be-smart",
+"aspect": 2.928,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "beautypacific",
+"name": "BEAUTY PACIFIC",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "beauty-pacific",
+"aspect": 2.326,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bembos",
+"name": "BEMBOS",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "bembos",
+"aspect": 2.641,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bembosfc",
+"name": "BEMBOS FC",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "bembos-fc",
+"aspect": 2.641,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bibi",
+"name": "BIBI",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "bibi",
+"aspect": 2.319,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bitelcac",
+"name": "BITEL CAC",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "bitel-cac",
+"aspect": 3.01,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bobastation",
+"name": "BOBA STATION",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "boba-station",
+"aspect": 1.87,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "brunoferrini",
+"name": "BRUNO FERRINI",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "bruno-ferrini",
+"aspect": 6.347,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bubbabags",
+"name": "BUBBA BAGS",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "bubba-bags",
+"aspect": 2.805,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "burgerkingfc",
+"name": "BURGER KING FC",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "burger-king-fc",
+"aspect": 0.905,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "byd",
+"name": "BYD",
+"location": "Alameda La Marina, 1er nivel",
+"file": "byd",
+"aspect": 5.154,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "babymania",
+"name": "Baby Manía",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "baby-mania",
+"aspect": 6.206,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bambulab",
+"name": "Bambu Lab",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "bambu-lab",
+"aspect": 1.479,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "barberx",
+"name": "Barber X",
+"location": "Zona Express, sótano 1",
+"file": "barber-x",
+"aspect": 2.399,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bembossnack",
+"name": "Bembos snack",
+"location": "Alameda La Marina, 1er nivel",
+"file": "bembos-snack",
+"aspect": 1.539,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "besofrances",
+"name": "Beso Frances",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "beso-frances",
+"aspect": 1.3,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bitelmodulo",
+"name": "Bitel Módulo",
+"location": "Alameda La Marina, 1er nivel",
+"file": "bitel-modulo",
+"aspect": 1.972,
+"mono": false,
+"bg": [
+255,
+242,
+0
+]
+},
+{
+"key": "blossom",
+"name": "Blossom",
+"location": "Zona Express, sótano 1",
+"file": "blossom",
+"aspect": 2.038,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "bobocha",
+"name": "Bobocha",
+"location": null,
+"file": "bobocha",
+"aspect": 1.002,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "brincalandia",
+"name": "Brincalandia",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "brincalandia",
+"aspect": 1.855,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "caffarena",
+"name": "CAFFARENA",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "caffarena",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "calimod",
+"name": "CALIMOD",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "calimod",
+"aspect": 3.715,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "calvinklein",
+"name": "CALVIN KLEIN",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "calvin-klein",
+"aspect": 7.393,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "camilaviali",
+"name": "CAMILA VIALI",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "camila-viali",
+"aspect": 8.49,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "casaideas",
+"name": "CASA & IDEAS",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "casa-ideas",
+"aspect": 6.206,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "cat",
+"name": "CAT",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "cat",
+"aspect": 1.341,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "centralsport",
+"name": "CENTRAL SPORT",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "central-sport",
+"aspect": 2.145,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "chilis",
+"name": "CHILIS",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "chilis",
+"aspect": 1.36,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "chinawokfc",
+"name": "CHINA WOK FC",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "china-wok-fc",
+"aspect": 1.346,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "cineplanet",
+"name": "CINE PLANET",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "cine-planet",
+"aspect": 1.239,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "cineplanetprime",
+"name": "CINE PLANET PRIME",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "cine-planet-prime",
+"aspect": 1.314,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "cinnabon",
+"name": "CINNABON",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "cinnabon",
+"aspect": 3.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "claro",
+"name": "CLARO",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "claro",
+"aspect": 2.65,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "claudiacupcakes",
+"name": "CLAUDIA CUPCAKES",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "claudia-cupcakes",
+"aspect": 2.043,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "colloky",
+"name": "COLLOKY",
+"location": "Plaza central, 2do nivel",
+"file": "colloky",
+"aspect": 3.973,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "columbia",
+"name": "COLUMBIA",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "columbia",
+"aspect": 5.431,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "coneyactive",
+"name": "CONEY ACTIVE",
+"location": "Torre de tiendas Riva Agüero, 4to nivel",
+"file": "coney-active",
+"aspect": 2.076,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "coneypark",
+"name": "CONEY PARK",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "coney-park",
+"aspect": 2.135,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "converse",
+"name": "CONVERSE",
+"location": "Plaza central, 1er nivel",
+"file": "converse",
+"aspect": 7.103,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "coolbox",
+"name": "COOLBOX",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "coolbox",
+"aspect": 4.902,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "cordano",
+"name": "CORDANO",
+"location": "Zona Express, sótano 1",
+"file": "cordano",
+"aspect": 0.938,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "cosmicbowling",
+"name": "COSMIC BOWLING",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "cosmic-bowling",
+"aspect": 1.068,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "crepier",
+"name": "CREPIER",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "crepier",
+"aspect": 4.154,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "crepierstores",
+"name": "CREPIER STORES",
+"location": "Plaza central, 2do nivel",
+"file": "crepier-stores",
+"aspect": 4.007,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "crisol",
+"name": "CRISOL",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "crisol",
+"aspect": 2.656,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "crocs",
+"name": "CROCS",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "crocs",
+"aspect": 5.351,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "calidda",
+"name": "Calidda",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "calidda",
+"aspect": 1.221,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "carbondelalucha",
+"name": "Carbón de la Lucha",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "carbon-de-la-lucha",
+"aspect": 3.089,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "claromodulo",
+"name": "Claro Módulo",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "claro-modulo",
+"aspect": 2.66,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "cuygames",
+"name": "Cuy Games",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "cuy-games",
+"aspect": 0.89,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dmujeres",
+"name": "D'MUJERES",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "d-mujeres",
+"aspect": 1.847,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "datacell",
+"name": "DATACELL",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "datacell",
+"aspect": 5.018,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dbsbeautystore",
+"name": "DBS Beauty Store",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "dbs-beauty-store",
+"aspect": 3.636,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "delicass",
+"name": "DELICASS",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "delicass",
+"aspect": 1.0,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dermashop",
+"name": "DERMASHOP",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "dermashop",
+"aspect": 4.791,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "despegar",
+"name": "DESPEGAR",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "despegar",
+"aspect": 4.622,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dhl",
+"name": "DHL",
+"location": "Plaza Financiera, 3er nivel",
+"file": "dhl",
+"aspect": 4.506,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dimsumexpress",
+"name": "DIM SUM EXPRESS",
+"location": "Alameda La Marina, 1er nivel",
+"file": "dim-sum-express",
+"aspect": 1.626,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dji",
+"name": "DJI",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "dji",
+"aspect": 1.685,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dockers",
+"name": "DOCKERS",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "dockers",
+"aspect": 3.113,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "donmamino",
+"name": "DON MAMINO",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "don-mamino",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+243,
+245,
+244
+]
+},
+{
+"key": "donsalazar",
+"name": "DON SALAZAR",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "don-salazar",
+"aspect": 0.643,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dunkindonuts",
+"name": "DUNKIN DONUTS",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "dunkin-donuts",
+"aspect": 5.481,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dermotienda",
+"name": "Dermotienda",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "dermotienda",
+"aspect": 7.289,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "directtv",
+"name": "Direct TV",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "direct-tv",
+"aspect": 5.175,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dollarcity",
+"name": "Dollarcity",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "dollarcity",
+"aspect": 4.821,
+"mono": false,
+"bg": [
+0,
+132,
+87
+]
+},
+{
+"key": "dreame",
+"name": "Dreame",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "dreame",
+"aspect": 7.866,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "drimer",
+"name": "Drimer",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "drimer",
+"aspect": 4.524,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "dunkinmodulo",
+"name": "Dunkin Módulo",
+"location": null,
+"file": "dunkin-modulo",
+"aspect": 5.132,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "duograph",
+"name": "Duograph",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "duograph",
+"aspect": 3.344,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "detalos",
+"name": "DÉTALOS",
+"location": "Zona Express, sótano 1",
+"file": "detalos",
+"aspect": 4.615,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "ecco",
+"name": "ECCO",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "ecco",
+"aspect": 4.029,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "edo",
+"name": "EDO",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "edo",
+"aspect": 2.582,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "elbauldeantonia",
+"name": "EL BAUL DE ANTONIA",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "el-baul-de-antonia",
+"aspect": 0.932,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "entel",
+"name": "ENTEL",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "entel",
+"aspect": 3.985,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "entel",
+"name": "ENTEL",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "entel",
+"aspect": 3.985,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "entelcac",
+"name": "ENTEL CAC",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "entel-cac",
+"aspect": 4.061,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "esika",
+"name": "ESIKA",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "esika",
+"aspect": 2.803,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "eureka",
+"name": "EUREKA",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "eureka",
+"aspect": 2.322,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "eyesillusion",
+"name": "EYES ILLUSION",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "eyes-illusion",
+"aspect": 4.396,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "falabella",
+"name": "FALABELLA",
+"location": "Plaza central, 1er nivel",
+"file": "falabella",
+"aspect": 0.589,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "faseni",
+"name": "FASENI",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "faseni",
+"aspect": 1.297,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "fashiontv",
+"name": "FASHION TV",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "fashion-tv",
+"aspect": 1.321,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "footloose",
+"name": "FOOTLOOSE",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "footloose",
+"aspect": 7.917,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "freh",
+"name": "FREH",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "freh",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "fridays",
+"name": "FRIDAY'S",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "friday-s",
+"aspect": 2.592,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "frutix",
+"name": "FRUTIX",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "frutix",
+"aspect": 2.016,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "fabulandia",
+"name": "Fabulandia",
+"location": null,
+"file": "fabulandia",
+"aspect": 3.013,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "franqueza",
+"name": "Franqueza",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "franqueza",
+"aspect": 1.974,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "freezyderm",
+"name": "FreezyDerm",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "freezyderm",
+"aspect": 6.477,
+"mono": false,
+"bg": [
+254,
+254,
+254
+]
+},
+{
+"key": "galesbyani",
+"name": "GALES BY ANI",
+"location": "Plaza central, 1er nivel",
+"file": "gales-by-ani",
+"aspect": 3.775,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "gap",
+"name": "GAP",
+"location": "Plaza central, 1er nivel",
+"file": "gap",
+"aspect": 1.324,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "gelaterialaritzad",
+"name": "GELATERIA LARITZA D`",
+"location": "Plaza central, 1er nivel",
+"file": "gelateria-laritza-d",
+"aspect": 6.902,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "gmo",
+"name": "GMO",
+"location": "Plaza central, 1er nivel",
+"file": "gmo",
+"aspect": 3.248,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "grandvisionbyeconolentes",
+"name": "GRANDVISION BY ECONOLENTES",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "grandvision-by-econolentes",
+"aspect": 5.91,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "guess",
+"name": "GUESS",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "guess",
+"aspect": 4.842,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "gzuck",
+"name": "GZUCK",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "gzuck",
+"aspect": 1.67,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "ganaboom",
+"name": "Ganaboom",
+"location": "Alameda La Marina, 1er nivel",
+"file": "ganaboom",
+"aspect": 0.865,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "gelarti",
+"name": "Gelarti",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "gelarti",
+"aspect": 1.65,
+"mono": false,
+"bg": [
+193,
+24,
+89
+]
+},
+{
+"key": "gemu",
+"name": "Gemu",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "gemu",
+"aspect": 1.823,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "goenjoycity",
+"name": "Go Enjoy City",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "go-enjoy-city",
+"aspect": 1.248,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "hiperasia",
+"name": "HIPER ASIA",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "hiper-asia",
+"aspect": 5.109,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "hushpuppies",
+"name": "HUSH PUPPIES",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "hush-puppies",
+"aspect": 2.082,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "haagendaz",
+"name": "Haagen Daz",
+"location": "Plaza central, 2do nivel",
+"file": "haagen-daz",
+"aspect": 2.104,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "heladodelima",
+"name": "Helado de Lima",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "helado-de-lima",
+"aspect": 1.488,
+"mono": true,
+"bg": [
+242,
+242,
+242
+]
+},
+{
+"key": "honor",
+"name": "Honor",
+"location": null,
+"file": "honor",
+"aspect": 4.976,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "iberolibrerias",
+"name": "IBERO LIBRERIAS",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "ibero-librerias",
+"aspect": 4.727,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "ilaria",
+"name": "ILARIA",
+"location": "Plaza central, 2do nivel",
+"file": "ilaria",
+"aspect": 1.392,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "ilariam",
+"name": "ILARIA M",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "ilaria-m",
+"aspect": 1.396,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "inkafarma",
+"name": "INKAFARMA",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "inkafarma",
+"aspect": 4.565,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "interbank",
+"name": "INTERBANK",
+"location": "Plaza Financiera, 3er nivel",
+"file": "interbank",
+"aspect": 5.429,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "invicta",
+"name": "INVICTA",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "invicta",
+"aspect": 2.444,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "isadora",
+"name": "ISADORA",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "isadora",
+"aspect": 4.535,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "ishop",
+"name": "ISHOP",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "ishop",
+"aspect": 2.075,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "inkatoys",
+"name": "Inka Toys",
+"location": "Zona Express, sótano 1",
+"file": "inka-toys",
+"aspect": 0.812,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "joaquimmiro",
+"name": "JOAQUIM MIRO",
+"location": "Plaza central, 1er nivel",
+"file": "joaquim-miro",
+"aspect": 1.946,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "jardindelzen",
+"name": "Jardin Del Zen",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "jardin-del-zen",
+"aspect": 1.559,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "johnholden",
+"name": "John Holden",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "john-holden",
+"aspect": 11.108,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "juanvaldez",
+"name": "Juan Valdez",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "juan-valdez",
+"aspect": 0.897,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "kallma",
+"name": "K'ALLMA",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "k-allma",
+"aspect": 4.12,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "kamill",
+"name": "KAMILL",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "kamill",
+"aspect": 3.321,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "kayser",
+"name": "KAYSER",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "kayser",
+"aspect": 5.184,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "kebeya",
+"name": "KEBEYA",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "kebeya",
+"aspect": 2.176,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "kfc",
+"name": "KFC",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "kfc",
+"aspect": 3.151,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "kfc",
+"name": "KFC",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "kfc",
+"aspect": 3.151,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "kidsmadehere",
+"name": "KIDS MADE HERE",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "kids-made-here",
+"aspect": 1.233,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "kizunamassage",
+"name": "KIZUNA MASSAGE",
+"location": "Zona Express, sótano 1",
+"file": "kizuna-massage",
+"aspect": 1.395,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "loccitane",
+"name": "L'OCCITANE",
+"location": "Plaza central, 1er nivel",
+"file": "l-occitane",
+"aspect": 4.163,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "labisteccapastagrill",
+"name": "LA BISTECCA PASTA GRILL",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "la-bistecca-pasta-grill",
+"aspect": 2.971,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "labodegadelatrattoria",
+"name": "LA BODEGA DE LA TRATTORIA",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "la-bodega-de-la-trattoria",
+"aspect": 1.056,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lacasadelalfajor",
+"name": "LA CASA DEL ALFAJOR",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "la-casa-del-alfajor",
+"aspect": 0.992,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lagalleteria",
+"name": "LA GALLETERIA",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "la-galleteria",
+"aspect": 12.071,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "laibericam",
+"name": "LA IBERICA M",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "la-iberica-m",
+"aspect": 2.509,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lalucha",
+"name": "LA LUCHA",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "la-lucha",
+"aspect": 1.097,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "larocheposay",
+"name": "LA ROCHE POSAY",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "la-roche-posay",
+"aspect": 2.435,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lacoste",
+"name": "LACOSTE",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "lacoste",
+"aspect": 6.474,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lancaster",
+"name": "LANCASTER",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "lancaster",
+"aspect": 3.191,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lego",
+"name": "LEGO",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "lego",
+"aspect": 1.004,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "leonisa",
+"name": "LEONISA",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "leonisa",
+"aspect": 3.788,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "levis",
+"name": "LEVI'S",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "levi-s",
+"aspect": 2.454,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lgmodulo",
+"name": "LG Módulo",
+"location": "Plaza central, 2do nivel",
+"file": "lg-modulo",
+"aspect": 2.269,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "listo",
+"name": "LISTO",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "listo",
+"aspect": 4.184,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "longhorn",
+"name": "LONGHORN",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "longhorn",
+"aspect": 1.496,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lounge59",
+"name": "LOUNGE 59",
+"location": "Alameda la Marina, 2do nivel",
+"file": "lounge-59",
+"aspect": 3.238,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "luamoon",
+"name": "LUA MOON",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "lua-moon",
+"aspect": 4.117,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "luciocaffe",
+"name": "LUCIO CAFFE",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "lucio-caffe",
+"aspect": 2.673,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lafidelia",
+"name": "La Fidelia",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "la-fidelia",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "lasalchicheria",
+"name": "La salchichería",
+"location": "Alameda La Marina, 1er nivel",
+"file": "la-salchicheria",
+"aspect": 1.356,
+"mono": false,
+"bg": [
+30,
+197,
+81
+]
+},
+{
+"key": "mac",
+"name": "MAC",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "mac",
+"aspect": 8.958,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "madamtusan",
+"name": "MADAM TUSAN",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "madam-tusan",
+"aspect": 0.499,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "marathonsports",
+"name": "MARATHON SPORTS",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "marathon-sports",
+"aspect": 4.204,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "masonnatural",
+"name": "MASON NATURAL",
+"location": "Alameda La Marina, 1er nivel",
+"file": "mason-natural",
+"aspect": 6.131,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "maybelline",
+"name": "MAYBELLINE",
+"location": "Plaza central, 1er nivel",
+"file": "maybelline",
+"aspect": 9.568,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mbo",
+"name": "MBO",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "mbo",
+"aspect": 3.352,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mcdonaldsfc",
+"name": "MC DONALD'S FC",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "mc-donald-s-fc",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mcpostres",
+"name": "MC POSTRES",
+"location": "Alameda La Marina, 1er nivel",
+"file": "mc-postres",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "melantho",
+"name": "MELANTHO",
+"location": "Alameda La Marina, 1er nivel",
+"file": "melantho",
+"aspect": 1.167,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "melissa",
+"name": "MELISSA",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "melissa",
+"aspect": 3.293,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "menthachocolate",
+"name": "MENTHA & CHOCOLATE",
+"location": "Plaza central, 1er nivel",
+"file": "mentha-chocolate",
+"aspect": 2.711,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mistore",
+"name": "MI STORE",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "mi-store",
+"aspect": 1.403,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mia",
+"name": "MIA",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "mia",
+"aspect": 3.216,
+"mono": false,
+"bg": [
+255,
+135,
+116
+]
+},
+{
+"key": "mifarma",
+"name": "MIFARMA",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "mifarma",
+"aspect": 4.165,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mifarmabeauty",
+"name": "MIFARMA BEAUTY",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "mifarma-beauty",
+"aspect": 4.185,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mikaela",
+"name": "MIKAELA",
+"location": "Alameda La Marina, 1er nivel",
+"file": "mikaela",
+"aspect": 3.974,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "miniso",
+"name": "MINISO",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "miniso",
+"aspect": 0.806,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "minna",
+"name": "MINNA",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "minna",
+"aspect": 1.205,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "misslady",
+"name": "MISS LADY",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "miss-lady",
+"aspect": 0.638,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "monark",
+"name": "MONARK",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "monark",
+"aspect": 1.588,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "moneygram",
+"name": "MONEY GRAM",
+"location": "Plaza Financiera, 3er nivel",
+"file": "money-gram",
+"aspect": 1.316,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "montalvo",
+"name": "MONTALVO",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "montalvo",
+"aspect": 2.429,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mossashoes",
+"name": "MOSSA SHOES",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "mossa-shoes",
+"aspect": 2.01,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "movistarcac",
+"name": "MOVISTAR CAC",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "movistar-cac",
+"aspect": 5.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mundocomicsurban",
+"name": "MUNDO COMICS URBAN",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "mundo-comics-urban",
+"aspect": 2.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "mundopelotas",
+"name": "MUNDO PELOTAS",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "mundo-pelotas",
+"aspect": 1.532,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "madamcrepe",
+"name": "Madam Crepe",
+"location": "Alameda La Marina, 1er nivel",
+"file": "madam-crepe",
+"aspect": 2.049,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "maisonarabia",
+"name": "Maison Arabia",
+"location": "Plaza central, 2do nivel",
+"file": "maison-arabia",
+"aspect": 2.5,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "maisonarabiatienda",
+"name": "Maison Arabia Tienda",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "maison-arabia-tienda",
+"aspect": 2.467,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "minaij",
+"name": "Minaij",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "minaij",
+"aspect": 3.806,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "minaji",
+"name": "Minaji",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "minaji",
+"aspect": 3.773,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "movistarmodulo",
+"name": "Movistar Módulo",
+"location": null,
+"file": "movistar-modulo",
+"aspect": 5.074,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "municipalidaddesanmiguel",
+"name": "Municipalidad de San Miguel",
+"location": "Zona Express, sótano 1",
+"file": "municipalidad-de-san-miguel",
+"aspect": 2.754,
+"mono": false,
+"bg": [
+253,
+253,
+253
+]
+},
+{
+"key": "natura",
+"name": "NATURA",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "natura",
+"aspect": 1.331,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "naturalflowers",
+"name": "NATURAL FLOWERS",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "natural-flowers",
+"aspect": 3.432,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "nautica",
+"name": "NAUTICA",
+"location": "Plaza central, 1er nivel",
+"file": "nautica",
+"aspect": 2.056,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "newera",
+"name": "NEW ERA",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "new-era",
+"aspect": 2.074,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "nike",
+"name": "NIKE",
+"location": "Plaza central, 2do nivel",
+"file": "nike",
+"aspect": 2.563,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "nmviajesexpress",
+"name": "NM VIAJES EXPRESS",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "nm-viajes-express",
+"aspect": 4.388,
+"mono": false,
+"bg": [
+207,
+14,
+45
+]
+},
+{
+"key": "northstar",
+"name": "NORTH STAR",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "north-star",
+"aspect": 2.157,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "norton",
+"name": "NORTON",
+"location": "Alameda La Marina, 1er nivel",
+"file": "norton",
+"aspect": 4.775,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "now",
+"name": "NOW",
+"location": "Plaza central, 1er nivel",
+"file": "now",
+"aspect": 3.302,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "nutripoint",
+"name": "NUTRI POINT",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "nutri-point",
+"aspect": 0.747,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "newbalance",
+"name": "New Balance",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "new-balance",
+"aspect": 2.075,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "nixblix",
+"name": "Nixblix",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "nixblix",
+"aspect": 2.554,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "oakberry",
+"name": "OAKBERRY",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "oakberry",
+"aspect": 0.689,
+"mono": false,
+"bg": [
+74,
+31,
+85
+]
+},
+{
+"key": "olointernet",
+"name": "OLO INTERNET",
+"location": "Plaza Financiera, 3er nivel",
+"file": "olo-internet",
+"aspect": 1.878,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "openpucp",
+"name": "OPEN PUCP",
+"location": "Universitaria, 5to nivel",
+"file": "open-pucp",
+"aspect": 2.245,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "orgullocurly",
+"name": "Orgullo Curly",
+"location": "Zona Express, sótano 1",
+"file": "orgullo-curly",
+"aspect": 2.695,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "ottogrill",
+"name": "Otto Grill",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "otto-grill",
+"aspect": 0.742,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "paez",
+"name": "PAEZ",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "paez",
+"aspect": 5.691,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pandero",
+"name": "PANDERO",
+"location": "Alameda La Marina, 1er nivel",
+"file": "pandero",
+"aspect": 3.426,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pandora",
+"name": "PANDORA",
+"location": "Plaza central, 1er nivel",
+"file": "pandora",
+"aspect": 4.775,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "papajohnsfc",
+"name": "PAPA JOHN'S FC",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "papa-john-s-fc",
+"aspect": 2.35,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "papasqueens",
+"name": "PAPAS QUEEN'S",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "papas-queen-s",
+"aspect": 0.974,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "paraiso",
+"name": "PARAİSO",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "paraiso",
+"aspect": 1.71,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pardoschicken",
+"name": "PARDO'S CHICKEN",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "pardo-s-chicken",
+"aspect": 1.749,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pausaperu",
+"name": "PAUSA PERU",
+"location": "Plaza Financiera, 3er nivel",
+"file": "pausa-peru",
+"aspect": 3.167,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pcfactory",
+"name": "PC FACTORY",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "pc-factory",
+"aspect": 4.489,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "perfumesfactory",
+"name": "PERFUMES FACTORY",
+"location": "Alameda La Marina, 1er nivel",
+"file": "perfumes-factory",
+"aspect": 2.021,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "perumoney",
+"name": "PERU MONEY",
+"location": "Plaza Financiera, 3er nivel",
+"file": "peru-money",
+"aspect": 4.393,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "phantom",
+"name": "PHANTOM",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "phantom",
+"aspect": 2.851,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "piccadilly",
+"name": "PICCADILLY",
+"location": "Alameda La Marina, 1er nivel",
+"file": "piccadilly",
+"aspect": 9.333,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pierrecardin",
+"name": "PIERRE CARDIN",
+"location": "Plaza central, 2do nivel",
+"file": "pierre-cardin",
+"aspect": 3.824,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pinkberry",
+"name": "PINKBERRY",
+"location": "Plaza central, 1er nivel",
+"file": "pinkberry",
+"aspect": 3.811,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pionier",
+"name": "PIONIER",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "pionier",
+"aspect": 2.864,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pizzahut",
+"name": "PIZZA HUT",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "pizza-hut",
+"aspect": 1.066,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pizzahut",
+"name": "PIZZA HUT",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "pizza-hut",
+"aspect": 1.066,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "platanitosboutique",
+"name": "PLATANITOS BOUTIQUE",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "platanitos-boutique",
+"aspect": 4.311,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "plazavea",
+"name": "PLAZA VEA",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "plaza-vea",
+"aspect": 1.193,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "popeyesfc",
+"name": "POPEYES FC",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "popeyes-fc",
+"aspect": 3.917,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "porta",
+"name": "PORTA",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "porta",
+"aspect": 4.045,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "premierbydeadseapremier",
+"name": "PREMIER BY DEAD SEA PREMIER",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "premier-by-dead-sea-premier",
+"aspect": 3.519,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "probela",
+"name": "PROBELA",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "probela",
+"aspect": 3.19,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "panderocasa",
+"name": "Pandero Casa",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "pandero-casa",
+"aspect": 2.613,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "parfois",
+"name": "Parfois",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "parfois",
+"aspect": 7.301,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pastipan",
+"name": "Pastipan",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "pastipan",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "phantasmalclub",
+"name": "Phantasmal Club",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "phantasmal-club",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+0,
+0,
+1
+]
+},
+{
+"key": "piabeautyhome",
+"name": "Pia Beauty & Home",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "pia-beauty-home",
+"aspect": 1.704,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "pichara",
+"name": "Pichara",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "pichara",
+"aspect": 4.952,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "praiabrava",
+"name": "Praia Brava",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "praia-brava",
+"aspect": 2.881,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "puma",
+"name": "Puma",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "puma",
+"aspect": 2.005,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "qchurros",
+"name": "Q'CHURROS",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "q-churros",
+"aspect": 1.574,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "qombofc",
+"name": "QOMBO FC",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "qombo-fc",
+"aspect": 2.686,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "qualityproductsmodulo",
+"name": "QUALITY PRODUCTS MÓDULO",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "quality-products-modulo",
+"aspect": 8.038,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "qualityproductstienda",
+"name": "QUALITY PRODUCTS TIENDA",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "quality-products-tienda",
+"aspect": 8.038,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "rayban",
+"name": "RAYBAN",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "rayban",
+"aspect": 2.016,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "raymistore",
+"name": "RAYMI STORE",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "raymi-store",
+"aspect": 0.795,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "record",
+"name": "RECORD",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "record",
+"aspect": 2.551,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "reebok",
+"name": "REEBOK",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "reebok",
+"aspect": 1.959,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "relojeriayjoyeriaespinoza",
+"name": "RELOJERIA Y JOYERIA ESPINOZA",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "relojeria-y-joyeria-espinoza",
+"aspect": 1.622,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "renzocosta",
+"name": "RENZO COSTA",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "renzo-costa",
+"aspect": 2.557,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "renzocostamodulo",
+"name": "RENZO COSTA MODULO",
+"location": "Plaza central, 2do nivel",
+"file": "renzo-costa-modulo",
+"aspect": 2.557,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "ripley",
+"name": "RIPLEY",
+"location": "Alameda La Marina, 1er nivel",
+"file": "ripley",
+"aspect": 8.34,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "rome",
+"name": "ROME",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "rome",
+"aspect": 2.258,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "rosatel",
+"name": "ROSATEL",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "rosatel",
+"aspect": 5.667,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "rosen",
+"name": "ROSEN",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "rosen",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "rumah",
+"name": "RUMAH",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "rumah",
+"aspect": 1.003,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "samsonite",
+"name": "SAMSONITE",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "samsonite",
+"aspect": 1.657,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "samsung",
+"name": "SAMSUNG",
+"location": "Plaza central, 1er nivel",
+"file": "samsung",
+"aspect": 6.438,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "sanroque",
+"name": "SAN ROQUE",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "san-roque",
+"aspect": 1.606,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "santanatura",
+"name": "SANTA NATURA",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "santa-natura",
+"aspect": 3.143,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "sarcletti",
+"name": "SARCLETTI",
+"location": "Alameda la Marina, 2do nivel",
+"file": "sarcletti",
+"aspect": 5.191,
+"mono": false,
+"bg": [
+248,
+192,
+73
+]
+},
+{
+"key": "scotiabank",
+"name": "SCOTIABANK",
+"location": "Plaza Financiera, 3er nivel",
+"file": "scotiabank",
+"aspect": 1.567,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "segundomuelle",
+"name": "SEGUNDO MUELLE",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "segundo-muelle",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "shawarmass",
+"name": "SHAWARMASS",
+"location": "Alameda La Marina, 1er nivel",
+"file": "shawarmass",
+"aspect": 1.45,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "sicurezza",
+"name": "SICUREZZA",
+"location": "Alameda La Marina, 1er nivel",
+"file": "sicurezza",
+"aspect": 8.49,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "sifrah",
+"name": "SIFRAH",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "sifrah",
+"aspect": 1.222,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "skechers",
+"name": "SKECHERS",
+"location": "Plaza central, 2do nivel",
+"file": "skechers",
+"aspect": 10.917,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "smartfit",
+"name": "SMART FIT",
+"location": "Universitaria, 4to nivel",
+"file": "smart-fit",
+"aspect": 2.732,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "sole",
+"name": "SOLE",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "sole",
+"aspect": 2.549,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "sonocentro",
+"name": "SONOCENTRO",
+"location": "Zona Express, sótano 1",
+"file": "sonocentro",
+"aspect": 1.0,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "sony",
+"name": "SONY",
+"location": "Corredor Universitaria, 2do nivel",
+"file": "sony",
+"aspect": 5.643,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "squeeze",
+"name": "SQUEEZE",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "squeeze",
+"aspect": 1.018,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "starbuckscoffee",
+"name": "STARBUCKS COFFEE",
+"location": "Plaza central, 2do nivel",
+"file": "starbucks-coffee",
+"aspect": 1.155,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "subwayfc",
+"name": "SUBWAY FC",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "subway-fc",
+"aspect": 5.167,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "sunglasshut",
+"name": "SUNGLASS HUT",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "sunglass-hut",
+"aspect": 5.757,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "superpet",
+"name": "SUPERPET",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "superpet",
+"aspect": 4.312,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "swarovski",
+"name": "SWAROVSKI",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "swarovski",
+"aspect": 2.544,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "sentua",
+"name": "Sentua",
+"location": "Plaza central, 1er nivel",
+"file": "sentua",
+"aspect": 6.935,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "shimayaramen",
+"name": "Shimaya Ramen",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "shimaya-ramen",
+"aspect": 0.854,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "silvyjoyeria",
+"name": "Silvy Joyeria",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "silvy-joyeria",
+"aspect": 2.41,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "suntime",
+"name": "Suntime",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "suntime",
+"aspect": 4.374,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tailoy",
+"name": "TAI LOY",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "tai-loy",
+"aspect": 1.085,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tanguis",
+"name": "TANGÜIS",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "tanguis",
+"aspect": 1.986,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tanta",
+"name": "TANTA",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "tanta",
+"aspect": 2.095,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tenren",
+"name": "TEN REN",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "ten-ren",
+"aspect": 1.298,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "thenorthface",
+"name": "THE NORTH FACE",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "the-north-face",
+"aspect": 2.161,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "thn",
+"name": "THN",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "thn",
+"aspect": 2.752,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tijeritas",
+"name": "TIJERITAS",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "tijeritas",
+"aspect": 1.621,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tizza",
+"name": "TIZZA",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "tizza",
+"aspect": 5.941,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "todomoda",
+"name": "TODOMODA",
+"location": "Plaza central, 1er nivel",
+"file": "todomoda",
+"aspect": 9.349,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tommyhilfiger",
+"name": "TOMMY HILFIGER",
+"location": "Plaza central, 1er nivel",
+"file": "tommy-hilfiger",
+"aspect": 17.917,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tous",
+"name": "TOUS",
+"location": "Plaza central, 2do nivel",
+"file": "tous",
+"aspect": 3.142,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tramontina",
+"name": "TRAMONTINA",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "tramontina",
+"aspect": 4.45,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "triathlon",
+"name": "TRIATHLON",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "triathlon",
+"aspect": 4.65,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tumomentofit",
+"name": "TU MOMENTO FIT",
+"location": "Universitaria, 4to nivel",
+"file": "tu-momento-fit",
+"aspect": 1.393,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "tazasbacanes",
+"name": "Tazas Bacanes",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "tazas-bacanes",
+"aspect": 2.524,
+"mono": false,
+"bg": [
+241,
+214,
+71
+]
+},
+{
+"key": "thefriendofpablo",
+"name": "The friend of Pablo",
+"location": "Alameda La Marina, 1er nivel",
+"file": "the-friend-of-pablo",
+"aspect": 1.813,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "toquex",
+"name": "Toque X",
+"location": "Zona Express, sótano 1",
+"file": "toque-x",
+"aspect": 2.448,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "unbrandedco",
+"name": "UNBRANDED CO",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "unbranded-co",
+"aspect": 7.386,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "upburger",
+"name": "UP Burger",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel",
+"file": "up-burger",
+"aspect": 1.455,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "universotutu",
+"name": "Universo Tutu",
+"location": "Corredor Universitaria, 3er nivel",
+"file": "universo-tutu",
+"aspect": 1.522,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "velez",
+"name": "VELEZ",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "velez",
+"aspect": 5.183,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "viajeselcorteingles",
+"name": "VIAJES EL CORTE INGLES",
+"location": "Alameda La Marina, 1er nivel",
+"file": "viajes-el-corte-ingles",
+"aspect": 2.944,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "viale",
+"name": "VIALE",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel",
+"file": "viale",
+"aspect": 3.281,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "victoriassecretbeautyaccessories",
+"name": "VICTORIA'S SECRET BEAUTY ACCESSORIES",
+"location": "Plaza central, 2do nivel",
+"file": "victoria-s-secret-beauty-accessories",
+"aspect": 3.339,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "visioncenter",
+"name": "VISION CENTER",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "vision-center",
+"aspect": 6.742,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "vans",
+"name": "Vans",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "vans",
+"aspect": 2.756,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "vitapoint",
+"name": "Vitapoint",
+"location": "Alameda La Marina, 1er nivel",
+"file": "vitapoint",
+"aspect": 4.03,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "wayu",
+"name": "WAYU",
+"location": "Corredor Mantaro, 2do nivel",
+"file": "wayu",
+"aspect": 3.716,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "westernunion",
+"name": "WESTERN UNION",
+"location": "Plaza Financiera, 3er nivel",
+"file": "western-union",
+"aspect": 8.737,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "win",
+"name": "WIN",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel",
+"file": "win",
+"aspect": 1.978,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "wong",
+"name": "WONG",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "wong",
+"aspect": 3.782,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "wayra",
+"name": "Wayra",
+"location": "Corredor Mantaro, 1er nivel",
+"file": "wayra",
+"aspect": 6.135,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "yopo",
+"name": "YOPO",
+"location": "Plaza a la Carta, 2do nivel",
+"file": "yopo",
+"aspect": 2.812,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "yote",
+"name": "Yoté",
+"location": "Boulevard Plaza Mantaro, 1er nivel",
+"file": "yote",
+"aspect": 1.181,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "zara",
+"name": "ZARA",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "zara",
+"aspect": 2.358,
+"mono": true,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "zonacel",
+"name": "ZONA CEL",
+"location": "Corredor Universitaria, 1er nivel",
+"file": "zona-cel",
+"aspect": 3.426,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+},
+{
+"key": "plazasanmiguel",
+"name": "Plaza San Miguel",
+"location": null,
+"file": "plaza-san-miguel",
+"aspect": 5.041,
+"mono": false,
+"bg": [
+255,
+255,
+255
+]
+}
+]

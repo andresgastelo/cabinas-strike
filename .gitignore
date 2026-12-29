@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.bak.py
+*.blend
+*.blend1
+export/*
+!export/PlazaSanMiguel.glb
+!export/materials.json
+# single video frames and old versions; final stills and video are kept
+renders/walk/
+renders/reel/
+renders/*.log
+renders/_*
+renders/v1_*
+renders/v2_*
+# unused and over GitHub's 100 MB file limit
+assets/props/jacaranda_tree/
+# reference photos: private pack, never in a public repository
+references/**/*.jpg
+references/**/*.jpeg
+references/**/*.png
+references/**/*.swf
+references/**/*.webp
+# Unreal generated folders
+evidence/**/*.mp4
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/

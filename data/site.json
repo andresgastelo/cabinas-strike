@@ -1,0 +1,8665 @@
+{
+ "credit": "(c) OpenStreetMap contributors, ODbL",
+ "source": "https://overpass-api.de/api/interpreter",
+ "data_timestamp": "2026-12-28T22:41:05Z",
+ "status": "REAL (from OpenStreetMap)",
+ "crs": "EPSG:32718",
+ "origin_utm": [
+  273112.35017427336,
+  8663997.34553375
+ ],
+ "axes": "x=east, y=north, metres",
+ "mall": {
+  "osm": "relation/6932724",
+  "size_east_north_m": [
+   387.3,
+   172.8
+  ],
+  "rect_m": [
+   381.0,
+   171.1
+  ],
+  "area_m2": 44018,
+  "outer": [
+   [
+    3.91,
+    60.27
+   ],
+   [
+    7.03,
+    89.25
+   ],
+   [
+    10.89,
+    129.17
+   ],
+   [
+    14.52,
+    148.43
+   ],
+   [
+    16.58,
+    162.02
+   ],
+   [
+    19.1,
+    172.82
+   ],
+   [
+    35.16,
+    172.03
+   ],
+   [
+    63.11,
+    171.57
+   ],
+   [
+    142.65,
+    168.06
+   ],
+   [
+    142.7,
+    162.86
+   ],
+   [
+    193.26,
+    160.44
+   ],
+   [
+    226.91,
+    159.61
+   ],
+   [
+    252.83,
+    158.82
+   ],
+   [
+    263.84,
+    157.94
+   ],
+   [
+    280.17,
+    156.65
+   ],
+   [
+    307.1,
+    154.51
+   ],
+   [
+    311.44,
+    154.24
+   ],
+   [
+    311.68,
+    156.61
+   ],
+   [
+    329.84,
+    155.18
+   ],
+   [
+    363.55,
+    147.96
+   ],
+   [
+    387.29,
+    138.24
+   ],
+   [
+    340.82,
+    53.91
+   ],
+   [
+    319.52,
+    56.76
+   ],
+   [
+    308.24,
+    45.7
+   ],
+   [
+    249.3,
+    48.37
+   ],
+   [
+    248.83,
+    43.19
+   ],
+   [
+    230.74,
+    44.55
+   ],
+   [
+    230.0,
+    5.49
+   ],
+   [
+    228.84,
+    1.1
+   ],
+   [
+    226.83,
+    0.0
+   ],
+   [
+    140.58,
+    4.43
+   ],
+   [
+    141.7,
+    44.62
+   ],
+   [
+    144.12,
+    47.38
+   ],
+   [
+    137.19,
+    54.41
+   ],
+   [
+    105.98,
+    55.67
+   ],
+   [
+    71.58,
+    57.18
+   ],
+   [
+    70.89,
+    42.68
+   ],
+   [
+    70.39,
+    20.6
+   ],
+   [
+    68.98,
+    20.77
+   ],
+   [
+    68.72,
+    0.93
+   ],
+   [
+    12.39,
+    2.5
+   ],
+   [
+    12.31,
+    4.67
+   ],
+   [
+    5.57,
+    4.73
+   ],
+   [
+    0.0,
+    4.79
+   ],
+   [
+    0.16,
+    8.62
+   ],
+   [
+    2.94,
+    43.05
+   ],
+   [
+    3.91,
+    60.27
+   ]
+  ],
+  "courtyards": [
+   {
+    "outline": [
+     [
+      139.86,
+      94.23
+     ],
+     [
+      140.29,
+      101.92
+     ],
+     [
+      186.13,
+      99.45
+     ],
+     [
+      187.55,
+      123.08
+     ],
+     [
+      201.92,
+      121.95
+     ],
+     [
+      198.96,
+      90.92
+     ],
+     [
+      201.31,
+      85.83
+     ],
+     [
+      237.94,
+      81.45
+     ],
+     [
+      246.34,
+      69.83
+     ],
+     [
+      279.75,
+      67.17
+     ],
+     [
+      279.96,
+      61.14
+     ],
+     [
+      231.59,
+      64.24
+     ],
+     [
+      225.5,
+      71.42
+     ],
+     [
+      198.02,
+      71.74
+     ],
+     [
+      191.48,
+      67.45
+     ],
+     [
+      190.95,
+      43.67
+     ],
+     [
+      183.69,
+      44.14
+     ],
+     [
+      184.5,
+      53.49
+     ],
+     [
+      181.81,
+      57.16
+     ],
+     [
+      154.86,
+      57.84
+     ],
+     [
+      151.74,
+      55.52
+     ],
+     [
+      147.31,
+      61.73
+     ],
+     [
+      163.08,
+      75.04
+     ],
+     [
+      164.63,
+      93.22
+     ],
+     [
+      139.86,
+      94.23
+     ]
+    ],
+    "area_m2": 3046,
+    "rect_m": [
+     132.1,
+     78.6
+    ]
+   },
+   {
+    "outline": [
+     [
+      187.42,
+      139.81
+     ],
+     [
+      201.16,
+      139.48
+     ],
+     [
+      201.34,
+      128.82
+     ],
+     [
+      187.68,
+      129.42
+     ],
+     [
+      187.42,
+      139.81
+     ]
+    ],
+    "area_m2": 144,
+    "rect_m": [
+     14.2,
+     10.7
+    ]
+   }
+  ],
+  "islands": [
+   [
+    [
+     183.58,
+     60.08
+    ],
+    [
+     172.75,
+     61.93
+    ],
+    [
+     186.33,
+     73.82
+    ],
+    [
+     186.87,
+     80.38
+    ],
+    [
+     175.38,
+     91.49
+    ],
+    [
+     185.9,
+     90.22
+    ],
+    [
+     195.12,
+     82.24
+    ],
+    [
+     195.03,
+     73.44
+    ],
+    [
+     183.58,
+     60.08
+    ]
+   ]
+  ],
+  "inner_parts": []
+ },
+ "site_boundary": {
+  "osm": "way/201423241",
+  "outline": [
+   [
+    63.11,
+    171.57
+   ],
+   [
+    35.16,
+    172.03
+   ],
+   [
+    19.1,
+    172.82
+   ],
+   [
+    16.58,
+    162.02
+   ],
+   [
+    14.52,
+    148.43
+   ],
+   [
+    10.89,
+    129.17
+   ],
+   [
+    7.03,
+    89.25
+   ],
+   [
+    3.91,
+    60.27
+   ],
+   [
+    2.94,
+    43.05
+   ],
+   [
+    0.16,
+    8.62
+   ],
+   [
+    0.0,
+    4.79
+   ],
+   [
+    -0.27,
+    -3.43
+   ],
+   [
+    0.63,
+    -5.33
+   ],
+   [
+    2.41,
+    -6.7
+   ],
+   [
+    4.9,
+    -7.48
+   ],
+   [
+    6.91,
+    -7.67
+   ],
+   [
+    12.04,
+    -7.7
+   ],
+   [
+    66.76,
+    -8.44
+   ],
+   [
+    98.83,
+    -9.12
+   ],
+   [
+    100.59,
+    -9.14
+   ],
+   [
+    105.05,
+    -9.14
+   ],
+   [
+    114.27,
+    -9.07
+   ],
+   [
+    129.1,
+    -9.03
+   ],
+   [
+    131.88,
+    -9.45
+   ],
+   [
+    184.7,
+    -9.6
+   ],
+   [
+    199.15,
+    -9.48
+   ],
+   [
+    212.66,
+    -9.51
+   ],
+   [
+    227.44,
+    -8.66
+   ],
+   [
+    237.72,
+    -7.22
+   ],
+   [
+    249.42,
+    -4.97
+   ],
+   [
+    260.95,
+    -1.5
+   ],
+   [
+    270.68,
+    2.33
+   ],
+   [
+    283.71,
+    8.05
+   ],
+   [
+    295.57,
+    14.92
+   ],
+   [
+    308.94,
+    24.27
+   ],
+   [
+    318.15,
+    31.32
+   ],
+   [
+    327.67,
+    39.51
+   ],
+   [
+    330.62,
+    41.97
+   ],
+   [
+    343.88,
+    54.37
+   ],
+   [
+    350.91,
+    62.81
+   ],
+   [
+    358.23,
+    74.52
+   ],
+   [
+    364.3,
+    85.63
+   ],
+   [
+    383.85,
+    123.51
+   ],
+   [
+    388.59,
+    134.85
+   ],
+   [
+    387.29,
+    138.24
+   ],
+   [
+    363.55,
+    147.96
+   ],
+   [
+    329.84,
+    155.18
+   ],
+   [
+    311.68,
+    156.61
+   ],
+   [
+    311.44,
+    154.24
+   ],
+   [
+    307.1,
+    154.51
+   ],
+   [
+    280.17,
+    156.65
+   ],
+   [
+    263.84,
+    157.94
+   ],
+   [
+    252.83,
+    158.82
+   ],
+   [
+    226.91,
+    159.61
+   ],
+   [
+    193.26,
+    160.44
+   ],
+   [
+    142.7,
+    162.86
+   ],
+   [
+    142.65,
+    168.06
+   ],
+   [
+    63.11,
+    171.57
+   ]
+  ]
+ },
+ "shopping_center": {
+  "osm": "way/225365961",
+  "name": "Shopping Center San Miguel",
+  "outline": [
+   [
+    248.49,
+    309.01
+   ],
+   [
+    299.94,
+    304.62
+   ],
+   [
+    298.5,
+    243.8
+   ],
+   [
+    244.14,
+    247.59
+   ],
+   [
+    248.49,
+    309.01
+   ]
+  ],
+  "area_m2": 3245,
+  "distance_to_mall_m": 88
+ },
+ "buildings": [
+  {
+   "osm": "way/225365961",
+   "name": "Centro Comercial Shopping Center San Miguel",
+   "outline": [
+    [
+     248.49,
+     309.01
+    ],
+    [
+     299.94,
+     304.62
+    ],
+    [
+     298.5,
+     243.8
+    ],
+    [
+     244.14,
+     247.59
+    ],
+    [
+     248.49,
+     309.01
+    ]
+   ],
+   "area_m2": 3245,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "name": "Centro Comercial Shopping Center San Miguel",
+    "building": "yes",
+    "shop": "mall"
+   }
+  },
+  {
+   "osm": "way/225365962",
+   "name": "Cineplanet",
+   "outline": [
+    [
+     35.03,
+     223.82
+    ],
+    [
+     132.57,
+     215.63
+    ],
+    [
+     132.99,
+     185.96
+    ],
+    [
+     79.5,
+     189.05
+    ],
+    [
+     46.29,
+     190.85
+    ],
+    [
+     28.56,
+     192.4
+    ],
+    [
+     31.27,
+     209.65
+    ],
+    [
+     35.03,
+     223.82
+    ]
+   ],
+   "area_m2": 3141,
+   "height_m": 12.0,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "name": "Cineplanet",
+    "building": "yes",
+    "amenity": "cinema",
+    "height": "12",
+    "brand": "Cineplanet"
+   }
+  },
+  {
+   "osm": "way/225365963",
+   "name": "Boulevard Plaza San Miguel",
+   "outline": [
+    [
+     158.39,
+     211.32
+    ],
+    [
+     220.35,
+     207.43
+    ],
+    [
+     217.92,
+     181.0
+    ],
+    [
+     188.63,
+     183.15
+    ],
+    [
+     156.84,
+     185.47
+    ],
+    [
+     158.39,
+     211.32
+    ]
+   ],
+   "area_m2": 1617,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "name": "Boulevard Plaza San Miguel",
+    "building": "yes",
+    "shop": "mall"
+   }
+  },
+  {
+   "osm": "way/225365964",
+   "name": "Coney Park",
+   "outline": [
+    [
+     241.05,
+     179.57
+    ],
+    [
+     243.02,
+     210.71
+    ],
+    [
+     319.14,
+     205.93
+    ],
+    [
+     317.15,
+     174.81
+    ],
+    [
+     303.52,
+     175.66
+    ],
+    [
+     241.05,
+     179.57
+    ]
+   ],
+   "area_m2": 2379,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "name": "Coney Park",
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/225365965",
+   "name": "Centro de Convenciones Plaza San Miguel",
+   "outline": [
+    [
+     323.49,
+     204.49
+    ],
+    [
+     363.51,
+     202.73
+    ],
+    [
+     402.16,
+     185.06
+    ],
+    [
+     403.3,
+     181.53
+    ],
+    [
+     394.25,
+     159.44
+    ],
+    [
+     389.11,
+     155.65
+    ],
+    [
+     364.94,
+     161.55
+    ],
+    [
+     358.95,
+     162.84
+    ],
+    [
+     322.2,
+     169.7
+    ],
+    [
+     319.92,
+     171.34
+    ],
+    [
+     321.5,
+     203.26
+    ],
+    [
+     323.49,
+     204.49
+    ]
+   ],
+   "area_m2": 2896,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "name": "Centro de Convenciones Plaza San Miguel",
+    "building": "yes",
+    "amenity": "community_centre"
+   }
+  },
+  {
+   "osm": "way/225365966",
+   "name": "Maestro",
+   "outline": [
+    [
+     456.55,
+     70.23
+    ],
+    [
+     410.81,
+     75.33
+    ],
+    [
+     456.87,
+     183.65
+    ],
+    [
+     468.18,
+     204.59
+    ],
+    [
+     504.87,
+     190.34
+    ],
+    [
+     456.55,
+     70.23
+    ]
+   ],
+   "area_m2": 5780,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "name": "Maestro",
+    "building": "yes",
+    "shop": "doityourself",
+    "brand": "Maestro"
+   }
+  },
+  {
+   "osm": "way/393068234",
+   "name": null,
+   "outline": [
+    [
+     213.51,
+     310.01
+    ],
+    [
+     221.9,
+     309.87
+    ],
+    [
+     224.31,
+     306.24
+    ],
+    [
+     224.02,
+     286.13
+    ],
+    [
+     211.96,
+     287.54
+    ],
+    [
+     213.51,
+     310.01
+    ]
+   ],
+   "area_m2": 261,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/436787811",
+   "name": "KFC",
+   "outline": [
+    [
+     279.26,
+     16.52
+    ],
+    [
+     258.92,
+     7.02
+    ],
+    [
+     235.81,
+     1.86
+    ],
+    [
+     234.45,
+     1.55
+    ],
+    [
+     235.38,
+     24.0
+    ],
+    [
+     238.55,
+     23.87
+    ],
+    [
+     239.06,
+     36.05
+    ],
+    [
+     256.99,
+     35.32
+    ],
+    [
+     256.24,
+     17.46
+    ],
+    [
+     279.26,
+     16.52
+    ]
+   ],
+   "area_m2": 770,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "name": "KFC",
+    "building": "yes",
+    "amenity": "fast_food",
+    "brand": "KFC"
+   }
+  },
+  {
+   "osm": "way/442973723",
+   "name": null,
+   "outline": [
+    [
+     337.48,
+     278.07
+    ],
+    [
+     346.67,
+     277.86
+    ],
+    [
+     346.53,
+     271.69
+    ],
+    [
+     337.33,
+     271.9
+    ],
+    [
+     337.48,
+     278.07
+    ]
+   ],
+   "area_m2": 57,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/442973727",
+   "name": "Manos Criollas",
+   "outline": [
+    [
+     327.44,
+     304.3
+    ],
+    [
+     339.45,
+     304.01
+    ],
+    [
+     339.32,
+     298.34
+    ],
+    [
+     337.58,
+     298.39
+    ],
+    [
+     337.49,
+     294.58
+    ],
+    [
+     327.21,
+     294.82
+    ],
+    [
+     327.44,
+     304.3
+    ]
+   ],
+   "area_m2": 107,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "name": "Manos Criollas",
+    "building": "yes",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "way/442973728",
+   "name": null,
+   "outline": [
+    [
+     210.56,
+     263.46
+    ],
+    [
+     221.88,
+     262.92
+    ],
+    [
+     221.54,
+     256.05
+    ],
+    [
+     210.22,
+     256.6
+    ],
+    [
+     210.56,
+     263.46
+    ]
+   ],
+   "area_m2": 78,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/442973729",
+   "name": null,
+   "outline": [
+    [
+     208.68,
+     278.65
+    ],
+    [
+     213.39,
+     278.8
+    ],
+    [
+     213.44,
+     277.06
+    ],
+    [
+     215.66,
+     277.13
+    ],
+    [
+     215.61,
+     279.08
+    ],
+    [
+     220.0,
+     279.22
+    ],
+    [
+     220.28,
+     270.36
+    ],
+    [
+     208.95,
+     270.01
+    ],
+    [
+     208.68,
+     278.65
+    ]
+   ],
+   "area_m2": 95,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/442973730",
+   "name": null,
+   "outline": [
+    [
+     195.86,
+     309.83
+    ],
+    [
+     202.83,
+     309.29
+    ],
+    [
+     202.32,
+     302.9
+    ],
+    [
+     197.76,
+     303.26
+    ],
+    [
+     197.31,
+     297.7
+    ],
+    [
+     202.4,
+     297.3
+    ],
+    [
+     201.94,
+     291.53
+    ],
+    [
+     194.44,
+     292.12
+    ],
+    [
+     195.86,
+     309.83
+    ]
+   ],
+   "area_m2": 102,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/442973736",
+   "name": null,
+   "outline": [
+    [
+     190.67,
+     261.76
+    ],
+    [
+     193.66,
+     261.79
+    ],
+    [
+     193.6,
+     267.48
+    ],
+    [
+     201.23,
+     267.57
+    ],
+    [
+     201.34,
+     257.97
+    ],
+    [
+     197.02,
+     257.91
+    ],
+    [
+     197.05,
+     255.52
+    ],
+    [
+     193.66,
+     255.49
+    ],
+    [
+     193.63,
+     258.09
+    ],
+    [
+     190.72,
+     258.05
+    ],
+    [
+     190.67,
+     261.76
+    ]
+   ],
+   "area_m2": 93,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/442973750",
+   "name": null,
+   "outline": [
+    [
+     207.47,
+     247.12
+    ],
+    [
+     217.94,
+     246.52
+    ],
+    [
+     217.54,
+     239.56
+    ],
+    [
+     207.07,
+     240.15
+    ],
+    [
+     207.47,
+     247.12
+    ]
+   ],
+   "area_m2": 73,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/442973753",
+   "name": null,
+   "outline": [
+    [
+     196.33,
+     357.74
+    ],
+    [
+     205.84,
+     358.72
+    ],
+    [
+     205.04,
+     366.39
+    ],
+    [
+     215.47,
+     367.47
+    ],
+    [
+     217.55,
+     347.6
+    ],
+    [
+     197.61,
+     345.54
+    ],
+    [
+     196.33,
+     357.74
+    ]
+   ],
+   "area_m2": 327,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/442973758",
+   "name": null,
+   "outline": [
+    [
+     339.64,
+     293.95
+    ],
+    [
+     347.13,
+     294.38
+    ],
+    [
+     347.65,
+     285.12
+    ],
+    [
+     340.17,
+     284.7
+    ],
+    [
+     339.64,
+     293.95
+    ]
+   ],
+   "area_m2": 70,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/442980588",
+   "name": null,
+   "outline": [
+    [
+     259.07,
+     34.47
+    ],
+    [
+     281.8,
+     32.35
+    ],
+    [
+     280.49,
+     18.52
+    ],
+    [
+     257.77,
+     20.64
+    ],
+    [
+     259.07,
+     34.47
+    ]
+   ],
+   "area_m2": 317,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/447893035",
+   "name": "Chinesse Cuisine",
+   "outline": [
+    [
+     256.29,
+     351.33
+    ],
+    [
+     257.28,
+     336.11
+    ],
+    [
+     245.89,
+     336.75
+    ],
+    [
+     245.34,
+     351.41
+    ],
+    [
+     256.29,
+     351.33
+    ]
+   ],
+   "area_m2": 167,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "name": "Chinesse Cuisine",
+    "building": "yes",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "way/614584890",
+   "name": null,
+   "outline": [
+    [
+     193.7,
+     232.12
+    ],
+    [
+     220.94,
+     230.5
+    ],
+    [
+     220.58,
+     224.5
+    ],
+    [
+     195.28,
+     226.0
+    ],
+    [
+     193.7,
+     232.12
+    ]
+   ],
+   "area_m2": 158,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/615394205",
+   "name": null,
+   "outline": [
+    [
+     198.53,
+     220.56
+    ],
+    [
+     209.39,
+     218.56
+    ],
+    [
+     208.43,
+     213.33
+    ],
+    [
+     198.92,
+     215.07
+    ],
+    [
+     198.53,
+     220.56
+    ]
+   ],
+   "area_m2": 55,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/615642563",
+   "name": null,
+   "outline": [
+    [
+     200.42,
+     255.64
+    ],
+    [
+     205.85,
+     255.35
+    ],
+    [
+     205.07,
+     241.33
+    ],
+    [
+     194.1,
+     241.94
+    ],
+    [
+     194.69,
+     252.55
+    ],
+    [
+     200.23,
+     252.25
+    ],
+    [
+     200.42,
+     255.64
+    ]
+   ],
+   "area_m2": 135,
+   "height_m": null,
+   "levels": 10.0,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes",
+    "building:levels": "10"
+   }
+  },
+  {
+   "osm": "way/615645077",
+   "name": null,
+   "outline": [
+    [
+     85.43,
+     16.79
+    ],
+    [
+     86.87,
+     16.78
+    ],
+    [
+     91.51,
+     16.73
+    ],
+    [
+     91.48,
+     14.39
+    ],
+    [
+     91.41,
+     6.83
+    ],
+    [
+     90.0,
+     6.84
+    ],
+    [
+     86.31,
+     6.88
+    ],
+    [
+     85.33,
+     6.89
+    ],
+    [
+     85.43,
+     16.79
+    ]
+   ],
+   "area_m2": 60,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  },
+  {
+   "osm": "way/615645078",
+   "name": null,
+   "outline": [
+    [
+     121.44,
+     13.03
+    ],
+    [
+     121.45,
+     14.22
+    ],
+    [
+     127.68,
+     14.16
+    ],
+    [
+     127.67,
+     12.8
+    ],
+    [
+     127.6,
+     6.04
+    ],
+    [
+     127.57,
+     4.19
+    ],
+    [
+     121.34,
+     4.25
+    ],
+    [
+     121.36,
+     6.05
+    ],
+    [
+     121.44,
+     13.03
+    ]
+   ],
+   "area_m2": 62,
+   "height_m": null,
+   "levels": null,
+   "overlaps_mall_m2": 0,
+   "in_courtyard_m2": 0,
+   "tags": {
+    "building": "yes"
+   }
+  }
+ ],
+ "pois": [
+  {
+   "osm": "node/2114005157",
+   "name": "Ripley",
+   "xy": [
+    184.15,
+    20.38
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Ripley",
+    "shop": "department_store",
+    "brand": "Ripley"
+   }
+  },
+  {
+   "osm": "node/2170092982",
+   "name": "Tanta",
+   "xy": [
+    165.71,
+    136.58
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Tanta",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/2450084490",
+   "name": "Wong",
+   "xy": [
+    346.54,
+    105.66
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Wong",
+    "shop": "supermarket"
+   }
+  },
+  {
+   "osm": "node/2722752623",
+   "name": "iShop",
+   "xy": [
+    163.03,
+    50.08
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "iShop",
+    "shop": "computer"
+   }
+  },
+  {
+   "osm": "node/2722753683",
+   "name": "McDonald's",
+   "xy": [
+    79.81,
+    138.4
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "McDonald's",
+    "amenity": "fast_food",
+    "brand": "McDonald's"
+   }
+  },
+  {
+   "osm": "node/2722753731",
+   "name": "Papa John's",
+   "xy": [
+    128.13,
+    155.69
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Papa John's",
+    "amenity": "fast_food",
+    "brand": "Papa John's",
+    "level": "2"
+   }
+  },
+  {
+   "osm": "node/2722755185",
+   "name": "Dunkin'",
+   "xy": [
+    214.09,
+    154.56
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Dunkin'",
+    "amenity": "fast_food",
+    "brand": "Dunkin'"
+   }
+  },
+  {
+   "osm": "node/2722757429",
+   "name": "Pizza Hut",
+   "xy": [
+    267.36,
+    27.81
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Pizza Hut",
+    "amenity": "restaurant",
+    "brand": "Pizza Hut"
+   }
+  },
+  {
+   "osm": "node/2722757527",
+   "name": "Frutix",
+   "xy": [
+    167.58,
+    154.58
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Frutix",
+    "shop": "beverages"
+   }
+  },
+  {
+   "osm": "node/2722757649",
+   "name": "Falabella",
+   "xy": [
+    99.69,
+    102.74
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Falabella",
+    "shop": "department_store",
+    "brand": "Falabella"
+   }
+  },
+  {
+   "osm": "node/2722825147",
+   "name": "Segundo Muelle",
+   "xy": [
+    150.6,
+    137.29
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Segundo Muelle",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/2722825333",
+   "name": "Pardos Chicken",
+   "xy": [
+    231.13,
+    136.94
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Pardos Chicken",
+    "amenity": "restaurant",
+    "brand": "Pardos Chicken"
+   }
+  },
+  {
+   "osm": "node/2880919301",
+   "name": "Sofa Cafe",
+   "xy": [
+    180.81,
+    135.52
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Sofa Cafe",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/2880919401",
+   "name": "La Bodega de la Trattoria",
+   "xy": [
+    208.21,
+    135.75
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "La Bodega de la Trattoria",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/2880919801",
+   "name": "Long Horn",
+   "xy": [
+    220.36,
+    135.47
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Long Horn",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/2880922401",
+   "name": "La Baguette",
+   "xy": [
+    143.63,
+    158.04
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "La Baguette",
+    "amenity": "cafe"
+   }
+  },
+  {
+   "osm": "node/2880922801",
+   "name": "Crepes & Waffles",
+   "xy": [
+    183.82,
+    123.89
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Crepes & Waffles",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/3646822833",
+   "name": "Bata San Miguel",
+   "xy": [
+    197.74,
+    149.87
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Bata San Miguel",
+    "shop": "shoes"
+   }
+  },
+  {
+   "osm": "node/3768286860",
+   "name": "Cineplanet Prime",
+   "xy": [
+    97.65,
+    152.34
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Cineplanet Prime",
+    "amenity": "cinema"
+   }
+  },
+  {
+   "osm": "node/3965185896",
+   "name": "Casa e Ideas",
+   "xy": [
+    20.88,
+    124.71
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Casa e Ideas",
+    "shop": "houseware"
+   }
+  },
+  {
+   "osm": "node/4232337090",
+   "name": "CrediScotia San Miguel",
+   "xy": [
+    221.29,
+    302.5
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "CrediScotia San Miguel",
+    "amenity": "bank"
+   }
+  },
+  {
+   "osm": "node/4250435706",
+   "name": "Hungtinton",
+   "xy": [
+    95.99,
+    93.78
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Hungtinton",
+    "shop": "clothes"
+   }
+  },
+  {
+   "osm": "node/4449541205",
+   "name": "Chicharrones Kio",
+   "xy": [
+    262.94,
+    341.67
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Chicharrones Kio",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/4449593495",
+   "name": "Señor Limon",
+   "xy": [
+    201.25,
+    309.41
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Señor Limon",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/4605956990",
+   "name": "Manos Morenas Marino",
+   "xy": [
+    326.8,
+    274.38
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Manos Morenas Marino",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/4729257795",
+   "name": "Shawerma",
+   "xy": [
+    228.04,
+    265.9
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Shawerma",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/4898278134",
+   "name": "Cipriana",
+   "xy": [
+    224.87,
+    253.66
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Cipriana",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/5812590154",
+   "name": "BCP",
+   "xy": [
+    339.51,
+    109.54
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "BCP",
+    "amenity": "bank",
+    "brand": "BCP"
+   }
+  },
+  {
+   "osm": "node/5819364579",
+   "name": "LAN",
+   "xy": [
+    211.92,
+    91.65
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "LAN",
+    "shop": "travel_agency",
+    "level": "2"
+   }
+  },
+  {
+   "osm": "node/5819370574",
+   "name": "Crisol",
+   "xy": [
+    235.77,
+    119.4
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Crisol",
+    "shop": "books",
+    "brand": "Crisol"
+   }
+  },
+  {
+   "osm": "node/5859618096",
+   "name": "Nike",
+   "xy": [
+    155.25,
+    52.32
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Nike",
+    "shop": "clothes",
+    "brand": "Nike"
+   }
+  },
+  {
+   "osm": "node/5859680071",
+   "name": "Baby Chic",
+   "xy": [
+    171.35,
+    53.06
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Baby Chic",
+    "shop": "baby_goods"
+   }
+  },
+  {
+   "osm": "node/5859680072",
+   "name": "Quality Products",
+   "xy": [
+    254.35,
+    57.64
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Quality Products",
+    "shop": "houseware",
+    "level": "1"
+   }
+  },
+  {
+   "osm": "node/5859680073",
+   "name": "Life It",
+   "xy": [
+    149.78,
+    112.73
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Life It",
+    "shop": "houseware",
+    "level": "1"
+   }
+  },
+  {
+   "osm": "node/5859680074",
+   "name": "Ecco",
+   "xy": [
+    208.78,
+    65.15
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Ecco",
+    "shop": "shoes"
+   }
+  },
+  {
+   "osm": "node/5859680075",
+   "name": "Azaleia",
+   "xy": [
+    202.09,
+    59.97
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Azaleia",
+    "shop": "shoes",
+    "level": "2"
+   }
+  },
+  {
+   "osm": "node/6974007328",
+   "name": "Madam Tusan",
+   "xy": [
+    163.62,
+    190.01
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Madam Tusan",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/7038648487",
+   "name": "Interbank",
+   "xy": [
+    344.26,
+    124.83
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Interbank",
+    "amenity": "bank",
+    "brand": "Interbank"
+   }
+  },
+  {
+   "osm": "node/9268728386",
+   "name": "Bembos",
+   "xy": [
+    51.47,
+    150.36
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Bembos",
+    "amenity": "fast_food",
+    "brand": "Bembos"
+   }
+  },
+  {
+   "osm": "node/9268728387",
+   "name": "Chilli's",
+   "xy": [
+    215.54,
+    186.26
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Chilli's",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "node/9268728396",
+   "name": "TGI Friday's",
+   "xy": [
+    20.79,
+    149.35
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "TGI Friday's",
+    "amenity": "restaurant",
+    "brand": "TGI Friday's"
+   }
+  },
+  {
+   "osm": "node/9268728397",
+   "name": "Montalvo",
+   "xy": [
+    50.23,
+    127.07
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Montalvo",
+    "shop": "hairdresser"
+   }
+  },
+  {
+   "osm": "node/9268728398",
+   "name": "Xiaomi",
+   "xy": [
+    49.12,
+    105.56
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Xiaomi",
+    "shop": "mobile_phone",
+    "brand": "Xiaomi"
+   }
+  },
+  {
+   "osm": "node/9268728399",
+   "name": "Miniso",
+   "xy": [
+    12.59,
+    89.35
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Miniso",
+    "shop": "variety_store",
+    "brand": "Miniso"
+   }
+  },
+  {
+   "osm": "node/9268728405",
+   "name": "Samsung",
+   "xy": [
+    180.82,
+    52.91
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Samsung",
+    "shop": "electronics",
+    "brand": "Samsung"
+   }
+  },
+  {
+   "osm": "node/9268728406",
+   "name": "La Curacao",
+   "xy": [
+    46.94,
+    66.14
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "La Curacao",
+    "shop": "electronics",
+    "brand": "La Curacao"
+   }
+  },
+  {
+   "osm": "node/9268728413",
+   "name": "BBVA",
+   "xy": [
+    342.7,
+    115.26
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "BBVA",
+    "amenity": "bank",
+    "brand": "BBVA"
+   }
+  },
+  {
+   "osm": "node/9268777317",
+   "name": "Starbucks",
+   "xy": [
+    141.92,
+    56.79
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Starbucks",
+    "amenity": "cafe",
+    "brand": "Starbucks"
+   }
+  },
+  {
+   "osm": "node/9268777331",
+   "name": "Scotiabank",
+   "xy": [
+    337.37,
+    92.91
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Scotiabank",
+    "amenity": "bank",
+    "brand": "Scotiabank"
+   }
+  },
+  {
+   "osm": "node/9278177450",
+   "name": "Tai Loy",
+   "xy": [
+    49.58,
+    118.62
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Tai Loy",
+    "shop": "stationery"
+   }
+  },
+  {
+   "osm": "node/9278177451",
+   "name": "Tommy Hilfiger",
+   "xy": [
+    171.87,
+    107.2
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Tommy Hilfiger",
+    "shop": "clothes",
+    "brand": "Tommy Hilfiger"
+   }
+  },
+  {
+   "osm": "node/9278177452",
+   "name": "Entel",
+   "xy": [
+    213.04,
+    116.92
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Entel",
+    "shop": "mobile_phone",
+    "brand": "Entel"
+   }
+  },
+  {
+   "osm": "node/9278177453",
+   "name": "Lego",
+   "xy": [
+    217.1,
+    90.15
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Lego",
+    "shop": "toys",
+    "brand": "Lego"
+   }
+  },
+  {
+   "osm": "node/9278177454",
+   "name": "Mifarma",
+   "xy": [
+    233.63,
+    153.32
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Mifarma",
+    "amenity": "pharmacy",
+    "brand": "Mifarma"
+   }
+  },
+  {
+   "osm": "node/9278177455",
+   "name": "Inkafarma",
+   "xy": [
+    244.53,
+    153.14
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Inkafarma",
+    "amenity": "pharmacy",
+    "brand": "Inkafarma"
+   }
+  },
+  {
+   "osm": "node/9278177456",
+   "name": "Bath & Body Works",
+   "xy": [
+    160.47,
+    80.04
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Bath & Body Works",
+    "shop": "cosmetics",
+    "brand": "Bath & Body Works"
+   }
+  },
+  {
+   "osm": "node/9278177457",
+   "name": "Movistar",
+   "xy": [
+    220.71,
+    75.53
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Movistar",
+    "shop": "mobile_phone",
+    "brand": "Movistar"
+   }
+  },
+  {
+   "osm": "node/9382843838",
+   "name": "Bembos",
+   "xy": [
+    47.35,
+    31.48
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Bembos",
+    "amenity": "fast_food",
+    "brand": "Bembos"
+   }
+  },
+  {
+   "osm": "node/9382843839",
+   "name": "China Wok",
+   "xy": [
+    48.14,
+    13.59
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "China Wok",
+    "amenity": "fast_food",
+    "brand": "China Wok"
+   }
+  },
+  {
+   "osm": "node/9382843840",
+   "name": "Burger King",
+   "xy": [
+    19.44,
+    23.72
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Burger King",
+    "amenity": "fast_food",
+    "brand": "Burger King"
+   }
+  },
+  {
+   "osm": "node/9382843841",
+   "name": "McDonald's",
+   "xy": [
+    44.04,
+    39.86
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "McDonald's",
+    "amenity": "fast_food",
+    "brand": "McDonald's"
+   }
+  },
+  {
+   "osm": "node/9382843842",
+   "name": "KFC",
+   "xy": [
+    19.58,
+    33.42
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "KFC",
+    "amenity": "fast_food",
+    "brand": "KFC"
+   }
+  },
+  {
+   "osm": "node/9382843843",
+   "name": "Taco Bell",
+   "xy": [
+    21.24,
+    14.04
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Taco Bell",
+    "amenity": "fast_food",
+    "brand": "Taco Bell"
+   }
+  },
+  {
+   "osm": "node/9382843844",
+   "name": "Popeyes",
+   "xy": [
+    49.37,
+    23.51
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Popeyes",
+    "amenity": "fast_food",
+    "brand": "Popeyes"
+   }
+  },
+  {
+   "osm": "node/10107460893",
+   "name": "Ten Ren",
+   "xy": [
+    43.89,
+    49.8
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Ten Ren",
+    "shop": "tea"
+   }
+  },
+  {
+   "osm": "node/10107460894",
+   "name": "Huawei",
+   "xy": [
+    182.44,
+    151.94
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Huawei",
+    "shop": "mobile_phone",
+    "brand": "Huawei"
+   }
+  },
+  {
+   "osm": "node/10107460895",
+   "name": "Johnny Rockets",
+   "xy": [
+    117.46,
+    155.32
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Johnny Rockets",
+    "amenity": "restaurant",
+    "brand": "Johnny Rockets"
+   }
+  },
+  {
+   "osm": "node/10107460896",
+   "name": "Cinnabon",
+   "xy": [
+    272.5,
+    144.95
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Cinnabon",
+    "amenity": "fast_food",
+    "brand": "Cinnabon"
+   }
+  },
+  {
+   "osm": "node/10107460897",
+   "name": "Levi's",
+   "xy": [
+    279.4,
+    76.95
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Levi's",
+    "shop": "clothes",
+    "brand": "Levi's"
+   }
+  },
+  {
+   "osm": "node/10107460898",
+   "name": "Banco Falabella",
+   "xy": [
+    290.84,
+    52.38
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Banco Falabella",
+    "amenity": "bank",
+    "brand": "Banco Falabella"
+   }
+  },
+  {
+   "osm": "node/10250099984",
+   "name": "Plaza Vea",
+   "xy": [
+    61.53,
+    37.77
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Plaza Vea",
+    "shop": "supermarket",
+    "brand": "Plaza Vea"
+   }
+  },
+  {
+   "osm": "node/12174929937",
+   "name": "Aruma",
+   "xy": [
+    261.83,
+    78.48
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Aruma",
+    "shop": "cosmetics"
+   }
+  },
+  {
+   "osm": "node/12350628668",
+   "name": "Aruma",
+   "xy": [
+    153.51,
+    28.02
+   ],
+   "in_outline": true,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Aruma",
+    "shop": "cosmetics"
+   }
+  },
+  {
+   "osm": "way/201423241",
+   "name": "Plaza San Miguel",
+   "xy": [
+    175.97,
+    83.91
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Plaza San Miguel",
+    "shop": "mall"
+   }
+  },
+  {
+   "osm": "way/225365961",
+   "name": "Centro Comercial Shopping Center San Miguel",
+   "xy": [
+    272.66,
+    275.88
+   ],
+   "in_outline": false,
+   "in_shopping_center": true,
+   "tags": {
+    "name": "Centro Comercial Shopping Center San Miguel",
+    "building": "yes",
+    "shop": "mall"
+   }
+  },
+  {
+   "osm": "way/225365962",
+   "name": "Cineplanet",
+   "xy": [
+    81.73,
+    204.03
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Cineplanet",
+    "building": "yes",
+    "amenity": "cinema",
+    "height": "12",
+    "brand": "Cineplanet"
+   }
+  },
+  {
+   "osm": "way/225365963",
+   "name": "Boulevard Plaza San Miguel",
+   "xy": [
+    188.49,
+    196.36
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Boulevard Plaza San Miguel",
+    "building": "yes",
+    "shop": "mall"
+   }
+  },
+  {
+   "osm": "way/436787811",
+   "name": "KFC",
+   "xy": [
+    252.22,
+    18.05
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "KFC",
+    "building": "yes",
+    "amenity": "fast_food",
+    "brand": "KFC"
+   }
+  },
+  {
+   "osm": "way/442973727",
+   "name": "Manos Criollas",
+   "xy": [
+    333.18,
+    299.57
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Manos Criollas",
+    "building": "yes",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "way/447893035",
+   "name": "Chinesse Cuisine",
+   "xy": [
+    251.27,
+    343.83
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Chinesse Cuisine",
+    "building": "yes",
+    "amenity": "restaurant"
+   }
+  },
+  {
+   "osm": "way/447894810",
+   "name": "Atlantida",
+   "xy": [
+    344.24,
+    299.11
+   ],
+   "in_outline": false,
+   "in_shopping_center": false,
+   "tags": {
+    "name": "Atlantida",
+    "building": "yes",
+    "amenity": "restaurant"
+   }
+  }
+ ],
+ "roads": [
+  {
+   "osm": "way/38944673",
+   "name": null,
+   "kind": "primary_link",
+   "line": [
+    [
+     323.2,
+     25.19
+    ],
+    [
+     312.65,
+     17.65
+    ],
+    [
+     307.05,
+     12.39
+    ],
+    [
+     303.61,
+     8.44
+    ],
+    [
+     299.35,
+     2.85
+    ],
+    [
+     291.17,
+     -8.31
+    ],
+    [
+     286.4,
+     -15.37
+    ],
+    [
+     283.46,
+     -20.26
+    ],
+    [
+     279.65,
+     -26.82
+    ],
+    [
+     275.42,
+     -33.12
+    ],
+    [
+     271.38,
+     -38.01
+    ],
+    [
+     267.45,
+     -40.93
+    ],
+    [
+     254.49,
+     -48.76
+    ]
+   ]
+  },
+  {
+   "osm": "way/48030132",
+   "name": null,
+   "kind": "primary_link",
+   "line": [
+    [
+     413.88,
+     120.12
+    ],
+    [
+     413.62,
+     124.21
+    ],
+    [
+     412.06,
+     128.01
+    ],
+    [
+     409.34,
+     131.09
+    ],
+    [
+     405.78,
+     133.16
+    ],
+    [
+     401.89,
+     133.97
+    ],
+    [
+     397.94,
+     133.53
+    ],
+    [
+     394.33,
+     131.91
+    ],
+    [
+     391.39,
+     129.25
+    ]
+   ]
+  },
+  {
+   "osm": "way/48110648",
+   "name": "Avenida de La Marina",
+   "kind": "tertiary",
+   "line": [
+    [
+     312.65,
+     17.65
+    ],
+    [
+     286.66,
+     1.16
+    ],
+    [
+     277.65,
+     -3.33
+    ],
+    [
+     268.37,
+     -7.48
+    ],
+    [
+     261.73,
+     -9.9
+    ],
+    [
+     254.57,
+     -12.13
+    ],
+    [
+     248.32,
+     -13.59
+    ],
+    [
+     243.57,
+     -14.67
+    ],
+    [
+     239.24,
+     -15.68
+    ],
+    [
+     233.85,
+     -16.77
+    ],
+    [
+     227.65,
+     -17.2
+    ],
+    [
+     220.74,
+     -17.67
+    ],
+    [
+     213.77,
+     -17.88
+    ],
+    [
+     208.27,
+     -18.0
+    ],
+    [
+     201.27,
+     -17.72
+    ],
+    [
+     184.83,
+     -17.28
+    ],
+    [
+     156.91,
+     -16.42
+    ],
+    [
+     147.43,
+     -16.17
+    ],
+    [
+     142.66,
+     -16.19
+    ],
+    [
+     130.36,
+     -15.72
+    ],
+    [
+     123.85,
+     -15.58
+    ],
+    [
+     114.04,
+     -15.38
+    ],
+    [
+     108.5,
+     -15.26
+    ],
+    [
+     105.23,
+     -15.2
+    ],
+    [
+     96.16,
+     -15.01
+    ],
+    [
+     54.17,
+     -14.08
+    ],
+    [
+     50.76,
+     -14.15
+    ],
+    [
+     25.44,
+     -13.95
+    ],
+    [
+     11.75,
+     -13.84
+    ],
+    [
+     7.69,
+     -13.81
+    ],
+    [
+     -10.11,
+     -13.15
+    ]
+   ]
+  },
+  {
+   "osm": "way/48110650",
+   "name": null,
+   "kind": "primary_link",
+   "line": [
+    [
+     225.94,
+     -48.64
+    ],
+    [
+     180.04,
+     -26.1
+    ],
+    [
+     156.91,
+     -16.42
+    ]
+   ]
+  },
+  {
+   "osm": "way/48110651",
+   "name": null,
+   "kind": "primary_link",
+   "line": [
+    [
+     96.16,
+     -15.01
+    ],
+    [
+     83.49,
+     -39.66
+    ],
+    [
+     81.73,
+     -42.63
+    ],
+    [
+     79.61,
+     -44.58
+    ],
+    [
+     77.28,
+     -45.92
+    ]
+   ]
+  },
+  {
+   "osm": "way/50978551",
+   "name": "Calle 7",
+   "kind": "residential",
+   "line": [
+    [
+     389.97,
+     65.82
+    ],
+    [
+     398.38,
+     61.82
+    ],
+    [
+     407.55,
+     58.44
+    ],
+    [
+     427.56,
+     56.01
+    ],
+    [
+     444.56,
+     54.47
+    ],
+    [
+     454.83,
+     53.56
+    ],
+    [
+     474.6,
+     51.52
+    ],
+    [
+     508.7,
+     48.11
+    ],
+    [
+     603.89,
+     36.8
+    ],
+    [
+     623.48,
+     34.75
+    ],
+    [
+     636.55,
+     33.38
+    ]
+   ]
+  },
+  {
+   "osm": "way/50978671",
+   "name": "Calle 7",
+   "kind": "residential",
+   "line": [
+    [
+     366.9,
+     80.17
+    ],
+    [
+     372.62,
+     75.35
+    ],
+    [
+     379.37,
+     70.93
+    ],
+    [
+     389.97,
+     65.82
+    ]
+   ]
+  },
+  {
+   "osm": "way/50978859",
+   "name": "Calle Chamaya",
+   "kind": "residential",
+   "line": [
+    [
+     229.7,
+     189.99
+    ],
+    [
+     231.09,
+     213.64
+    ],
+    [
+     232.88,
+     245.2
+    ],
+    [
+     235.62,
+     311.18
+    ],
+    [
+     235.71,
+     316.33
+    ]
+   ]
+  },
+  {
+   "osm": "way/50978860",
+   "name": "Rio Ucayali",
+   "kind": "residential",
+   "line": [
+    [
+     148.51,
+     217.96
+    ],
+    [
+     150.38,
+     243.25
+    ],
+    [
+     150.7,
+     245.29
+    ],
+    [
+     150.67,
+     248.07
+    ],
+    [
+     155.2,
+     313.62
+    ],
+    [
+     155.59,
+     323.13
+    ]
+   ]
+  },
+  {
+   "osm": "way/51095264",
+   "name": "Calle Napo",
+   "kind": "residential",
+   "line": [
+    [
+     335.02,
+     324.87
+    ],
+    [
+     337.53,
+     382.25
+    ],
+    [
+     340.39,
+     442.13
+    ]
+   ]
+  },
+  {
+   "osm": "way/111879869",
+   "name": "Calle A",
+   "kind": "residential",
+   "line": [
+    [
+     321.66,
+     258.89
+    ],
+    [
+     381.05,
+     256.77
+    ],
+    [
+     386.72,
+     256.66
+    ],
+    [
+     397.08,
+     254.19
+    ],
+    [
+     406.92,
+     249.73
+    ],
+    [
+     434.18,
+     236.27
+    ],
+    [
+     441.04,
+     232.22
+    ]
+   ]
+  },
+  {
+   "osm": "way/201423249",
+   "name": "Boulevard Mantaro",
+   "kind": "pedestrian",
+   "line": [
+    [
+     12.58,
+     184.09
+    ],
+    [
+     17.63,
+     183.32
+    ],
+    [
+     25.38,
+     182.65
+    ],
+    [
+     36.67,
+     181.78
+    ],
+    [
+     46.08,
+     181.2
+    ],
+    [
+     77.75,
+     179.68
+    ],
+    [
+     145.4,
+     177.01
+    ],
+    [
+     188.7,
+     174.58
+    ],
+    [
+     229.22,
+     172.37
+    ],
+    [
+     265.76,
+     170.45
+    ],
+    [
+     283.48,
+     169.25
+    ],
+    [
+     303.75,
+     167.55
+    ],
+    [
+     313.5,
+     166.74
+    ],
+    [
+     348.39,
+     162.5
+    ],
+    [
+     377.34,
+     155.35
+    ],
+    [
+     391.69,
+     149.15
+    ],
+    [
+     395.88,
+     147.35
+    ],
+    [
+     399.19,
+     145.37
+    ]
+   ]
+  },
+  {
+   "osm": "way/231327176",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     9.14,
+     339.12
+    ],
+    [
+     -23.89,
+     290.99
+    ],
+    [
+     -26.52,
+     276.94
+    ],
+    [
+     -27.72,
+     270.49
+    ],
+    [
+     -29.56,
+     260.76
+    ],
+    [
+     -24.23,
+     229.18
+    ],
+    [
+     -23.55,
+     196.52
+    ],
+    [
+     -23.46,
+     190.46
+    ],
+    [
+     -26.69,
+     175.18
+    ],
+    [
+     -27.24,
+     171.81
+    ]
+   ]
+  },
+  {
+   "osm": "way/241248513",
+   "name": "Plaza San Miguel",
+   "kind": "footway",
+   "line": [
+    [
+     116.96,
+     -45.95
+    ],
+    [
+     117.11,
+     -64.86
+    ]
+   ]
+  },
+  {
+   "osm": "way/266762341",
+   "name": "Avenida José de la Riva Agüero",
+   "kind": "tertiary",
+   "line": [
+    [
+     2.13,
+     134.31
+    ],
+    [
+     0.71,
+     123.66
+    ],
+    [
+     -0.82,
+     112.24
+    ],
+    [
+     -3.01,
+     95.97
+    ],
+    [
+     -4.68,
+     76.47
+    ],
+    [
+     -4.94,
+     73.69
+    ],
+    [
+     -6.29,
+     60.29
+    ],
+    [
+     -7.39,
+     43.36
+    ],
+    [
+     -9.43,
+     2.35
+    ]
+   ]
+  },
+  {
+   "osm": "way/285017673",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     413.88,
+     120.12
+    ],
+    [
+     417.54,
+     129.1
+    ],
+    [
+     422.07,
+     140.25
+    ],
+    [
+     422.68,
+     141.65
+    ],
+    [
+     429.32,
+     156.63
+    ],
+    [
+     431.93,
+     162.54
+    ],
+    [
+     443.66,
+     189.04
+    ],
+    [
+     455.63,
+     213.49
+    ],
+    [
+     465.89,
+     231.71
+    ],
+    [
+     483.11,
+     257.68
+    ],
+    [
+     493.73,
+     273.39
+    ]
+   ]
+  },
+  {
+   "osm": "way/321074646",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     423.75,
+     198.76
+    ],
+    [
+     415.13,
+     180.81
+    ],
+    [
+     403.2,
+     154.66
+    ],
+    [
+     401.69,
+     151.31
+    ],
+    [
+     401.23,
+     150.29
+    ],
+    [
+     399.19,
+     145.37
+    ]
+   ]
+  },
+  {
+   "osm": "way/321074657",
+   "name": "Avenida José de la Riva Agüero",
+   "kind": "tertiary",
+   "line": [
+    [
+     -12.33,
+     -63.11
+    ],
+    [
+     -11.85,
+     -54.97
+    ],
+    [
+     -11.71,
+     -52.07
+    ],
+    [
+     -11.36,
+     -44.91
+    ]
+   ]
+  },
+  {
+   "osm": "way/323140162",
+   "name": "Prolongación Avenida Mariscal José de la Mar",
+   "kind": "secondary",
+   "line": [
+    [
+     235.71,
+     316.33
+    ],
+    [
+     302.77,
+     313.29
+    ],
+    [
+     309.18,
+     313.0
+    ],
+    [
+     318.22,
+     312.59
+    ],
+    [
+     324.86,
+     312.29
+    ],
+    [
+     339.28,
+     311.63
+    ],
+    [
+     402.71,
+     308.75
+    ]
+   ]
+  },
+  {
+   "osm": "way/323140163",
+   "name": "Avenida José de la Riva Agüero",
+   "kind": "tertiary",
+   "line": [
+    [
+     61.45,
+     332.55
+    ],
+    [
+     59.44,
+     326.66
+    ],
+    [
+     58.47,
+     323.96
+    ],
+    [
+     37.66,
+     267.35
+    ],
+    [
+     35.34,
+     261.93
+    ],
+    [
+     34.28,
+     259.19
+    ],
+    [
+     30.72,
+     249.7
+    ],
+    [
+     23.89,
+     226.99
+    ],
+    [
+     13.0,
+     185.6
+    ],
+    [
+     12.58,
+     184.09
+    ],
+    [
+     12.27,
+     182.55
+    ],
+    [
+     4.33,
+     147.52
+    ],
+    [
+     2.13,
+     134.31
+    ]
+   ]
+  },
+  {
+   "osm": "way/328772905",
+   "name": "Avenida de La Marina",
+   "kind": "primary",
+   "line": [
+    [
+     254.49,
+     -48.76
+    ],
+    [
+     244.46,
+     -48.87
+    ],
+    [
+     225.94,
+     -48.64
+    ],
+    [
+     142.52,
+     -46.58
+    ],
+    [
+     123.73,
+     -46.12
+    ],
+    [
+     116.96,
+     -45.95
+    ],
+    [
+     77.28,
+     -45.92
+    ],
+    [
+     53.71,
+     -45.69
+    ],
+    [
+     11.04,
+     -45.49
+    ],
+    [
+     7.21,
+     -45.49
+    ],
+    [
+     5.27,
+     -45.35
+    ],
+    [
+     -11.36,
+     -44.91
+    ]
+   ]
+  },
+  {
+   "osm": "way/328773040",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     309.46,
+     -6.84
+    ],
+    [
+     305.78,
+     -17.88
+    ],
+    [
+     303.79,
+     -24.55
+    ],
+    [
+     297.89,
+     -40.95
+    ]
+   ]
+  },
+  {
+   "osm": "way/393064030",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     232.48,
+     -4.36
+    ],
+    [
+     236.24,
+     -3.61
+    ],
+    [
+     239.89,
+     -2.92
+    ],
+    [
+     245.1,
+     -1.63
+    ],
+    [
+     250.95,
+     -0.04
+    ],
+    [
+     256.49,
+     1.81
+    ],
+    [
+     260.05,
+     3.03
+    ],
+    [
+     264.29,
+     4.57
+    ],
+    [
+     268.19,
+     6.21
+    ],
+    [
+     273.19,
+     8.25
+    ],
+    [
+     277.96,
+     10.34
+    ],
+    [
+     281.54,
+     12.41
+    ]
+   ]
+  },
+  {
+   "osm": "way/393064031",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     327.67,
+     39.51
+    ],
+    [
+     323.73,
+     40.08
+    ],
+    [
+     309.57,
+     41.77
+    ],
+    [
+     300.16,
+     42.71
+    ],
+    [
+     296.74,
+     42.68
+    ],
+    [
+     293.43,
+     41.77
+    ],
+    [
+     290.25,
+     39.29
+    ],
+    [
+     287.61,
+     35.45
+    ],
+    [
+     286.58,
+     32.47
+    ],
+    [
+     285.98,
+     29.44
+    ],
+    [
+     286.51,
+     21.77
+    ]
+   ]
+  },
+  {
+   "osm": "way/393064038",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     172.53,
+     -4.35
+    ],
+    [
+     165.6,
+     -4.18
+    ],
+    [
+     138.21,
+     -3.47
+    ]
+   ]
+  },
+  {
+   "osm": "way/393064040",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     122.34,
+     -30.51
+    ],
+    [
+     143.11,
+     -31.68
+    ],
+    [
+     147.71,
+     -38.01
+    ],
+    [
+     169.25,
+     -38.09
+    ],
+    [
+     180.04,
+     -26.1
+    ]
+   ]
+  },
+  {
+   "osm": "way/393064043",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     326.45,
+     -22.1
+    ],
+    [
+     353.84,
+     0.87
+    ]
+   ]
+  },
+  {
+   "osm": "way/393064044",
+   "name": "Ciclovía Universitaria",
+   "kind": "cycleway",
+   "line": [
+    [
+     362.52,
+     37.39
+    ],
+    [
+     361.29,
+     37.36
+    ],
+    [
+     360.13,
+     36.94
+    ],
+    [
+     359.18,
+     36.17
+    ],
+    [
+     358.52,
+     35.14
+    ],
+    [
+     358.23,
+     33.95
+    ],
+    [
+     357.7,
+     32.86
+    ],
+    [
+     357.01,
+     31.76
+    ],
+    [
+     351.34,
+     24.54
+    ],
+    [
+     350.79,
+     23.26
+    ],
+    [
+     350.67,
+     21.87
+    ],
+    [
+     350.78,
+     20.55
+    ],
+    [
+     354.7,
+     7.0
+    ],
+    [
+     354.75,
+     6.37
+    ],
+    [
+     354.7,
+     5.8
+    ],
+    [
+     354.54,
+     5.21
+    ],
+    [
+     353.72,
+     3.3
+    ],
+    [
+     353.48,
+     2.48
+    ],
+    [
+     353.53,
+     1.62
+    ],
+    [
+     353.84,
+     0.87
+    ],
+    [
+     354.36,
+     0.24
+    ],
+    [
+     355.06,
+     -0.18
+    ],
+    [
+     356.25,
+     -0.76
+    ],
+    [
+     356.73,
+     -1.06
+    ],
+    [
+     357.18,
+     -1.5
+    ],
+    [
+     357.41,
+     -1.89
+    ],
+    [
+     364.84,
+     -28.39
+    ],
+    [
+     365.38,
+     -29.49
+    ],
+    [
+     366.24,
+     -30.56
+    ],
+    [
+     367.37,
+     -31.37
+    ]
+   ]
+  },
+  {
+   "osm": "way/393067414",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     265.76,
+     170.45
+    ],
+    [
+     263.84,
+     157.94
+    ]
+   ]
+  },
+  {
+   "osm": "way/393067416",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     188.7,
+     174.58
+    ],
+    [
+     193.26,
+     160.44
+    ],
+    [
+     193.43,
+     156.0
+    ],
+    [
+     192.54,
+     141.58
+    ],
+    [
+     190.6,
+     91.12
+    ]
+   ]
+  },
+  {
+   "osm": "way/393067418",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     81.77,
+     103.67
+    ],
+    [
+     108.47,
+     102.04
+    ],
+    [
+     167.67,
+     98.41
+    ],
+    [
+     175.56,
+     97.85
+    ],
+    [
+     190.6,
+     91.12
+    ],
+    [
+     199.21,
+     81.02
+    ],
+    [
+     198.92,
+     78.35
+    ],
+    [
+     198.04,
+     68.18
+    ],
+    [
+     188.16,
+     57.63
+    ],
+    [
+     184.58,
+     57.3
+    ],
+    [
+     165.54,
+     59.61
+    ],
+    [
+     155.07,
+     60.73
+    ],
+    [
+     140.47,
+     45.44
+    ]
+   ]
+  },
+  {
+   "osm": "way/393067419",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     188.16,
+     57.63
+    ],
+    [
+     186.62,
+     41.91
+    ]
+   ]
+  },
+  {
+   "osm": "way/393068545",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     311.62,
+     247.55
+    ],
+    [
+     311.37,
+     243.5
+    ],
+    [
+     310.79,
+     234.05
+    ],
+    [
+     299.32,
+     234.68
+    ]
+   ]
+  },
+  {
+   "osm": "way/393068546",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     288.91,
+     215.02
+    ],
+    [
+     284.16,
+     212.05
+    ],
+    [
+     282.84,
+     211.75
+    ],
+    [
+     278.68,
+     210.8
+    ],
+    [
+     273.1,
+     211.42
+    ],
+    [
+     268.03,
+     213.85
+    ],
+    [
+     264.05,
+     217.79
+    ],
+    [
+     261.61,
+     222.82
+    ],
+    [
+     260.95,
+     227.92
+    ],
+    [
+     261.89,
+     232.97
+    ],
+    [
+     264.33,
+     237.5
+    ],
+    [
+     268.05,
+     241.08
+    ],
+    [
+     272.68,
+     243.36
+    ],
+    [
+     273.33,
+     243.47
+    ],
+    [
+     277.79,
+     244.14
+    ],
+    [
+     282.89,
+     243.34
+    ],
+    [
+     287.52,
+     241.02
+    ],
+    [
+     291.21,
+     237.43
+    ],
+    [
+     293.62,
+     232.88
+    ],
+    [
+     294.51,
+     228.33
+    ],
+    [
+     294.1,
+     223.71
+    ],
+    [
+     292.43,
+     219.37
+    ],
+    [
+     288.91,
+     215.02
+    ]
+   ]
+  },
+  {
+   "osm": "way/393068548",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     292.43,
+     219.37
+    ],
+    [
+     295.5,
+     210.72
+    ],
+    [
+     310.05,
+     210.02
+    ]
+   ]
+  },
+  {
+   "osm": "way/393068550",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     364.43,
+     204.39
+    ],
+    [
+     415.13,
+     180.81
+    ]
+   ]
+  },
+  {
+   "osm": "way/393072691",
+   "name": "Calle Chamaya",
+   "kind": "residential",
+   "line": [
+    [
+     235.71,
+     316.33
+    ],
+    [
+     236.37,
+     329.72
+    ]
+   ]
+  },
+  {
+   "osm": "way/401693249",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     232.88,
+     245.2
+    ],
+    [
+     252.0,
+     259.53
+    ],
+    [
+     264.84,
+     271.84
+    ]
+   ]
+  },
+  {
+   "osm": "way/401693250",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     252.0,
+     259.53
+    ],
+    [
+     256.66,
+     298.92
+    ],
+    [
+     291.84,
+     297.63
+    ],
+    [
+     288.75,
+     256.56
+    ],
+    [
+     252.0,
+     259.53
+    ]
+   ]
+  },
+  {
+   "osm": "way/401693251",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     291.84,
+     297.63
+    ],
+    [
+     302.77,
+     313.29
+    ]
+   ]
+  },
+  {
+   "osm": "way/408906837",
+   "name": "Ciclovía Universitaria",
+   "kind": "cycleway",
+   "line": [
+    [
+     362.52,
+     37.39
+    ],
+    [
+     373.94,
+     59.84
+    ],
+    [
+     379.37,
+     70.93
+    ],
+    [
+     385.07,
+     83.77
+    ],
+    [
+     392.17,
+     99.62
+    ],
+    [
+     405.78,
+     133.16
+    ],
+    [
+     408.6,
+     139.04
+    ],
+    [
+     411.82,
+     146.56
+    ],
+    [
+     418.49,
+     163.3
+    ],
+    [
+     426.89,
+     187.78
+    ],
+    [
+     433.99,
+     200.55
+    ],
+    [
+     447.53,
+     226.49
+    ],
+    [
+     462.55,
+     248.66
+    ],
+    [
+     481.13,
+     276.16
+    ],
+    [
+     494.81,
+     294.59
+    ],
+    [
+     497.33,
+     298.11
+    ],
+    [
+     502.7,
+     304.13
+    ],
+    [
+     505.19,
+     307.07
+    ],
+    [
+     507.06,
+     309.28
+    ],
+    [
+     511.4,
+     314.39
+    ],
+    [
+     514.29,
+     317.62
+    ],
+    [
+     564.36,
+     373.49
+    ],
+    [
+     595.51,
+     411.16
+    ],
+    [
+     618.64,
+     450.94
+    ],
+    [
+     631.54,
+     479.19
+    ],
+    [
+     645.7,
+     528.28
+    ],
+    [
+     652.87,
+     612.55
+    ],
+    [
+     658.22,
+     655.94
+    ],
+    [
+     687.84,
+     786.63
+    ],
+    [
+     690.49,
+     801.82
+    ],
+    [
+     691.74,
+     808.44
+    ],
+    [
+     700.28,
+     853.64
+    ],
+    [
+     705.61,
+     889.72
+    ],
+    [
+     705.75,
+     904.51
+    ],
+    [
+     706.52,
+     923.26
+    ],
+    [
+     709.86,
+     971.51
+    ],
+    [
+     710.82,
+     1008.93
+    ],
+    [
+     711.15,
+     1023.23
+    ],
+    [
+     711.38,
+     1031.32
+    ]
+   ]
+  },
+  {
+   "osm": "way/436787813",
+   "name": "Avenida José de la Riva Agüero",
+   "kind": "tertiary",
+   "line": [
+    [
+     -10.11,
+     -13.15
+    ],
+    [
+     -14.71,
+     -18.56
+    ],
+    [
+     -15.1,
+     -26.35
+    ]
+   ]
+  },
+  {
+   "osm": "way/436787814",
+   "name": null,
+   "kind": "primary_link",
+   "line": [
+    [
+     5.27,
+     -45.35
+    ],
+    [
+     1.59,
+     -40.73
+    ],
+    [
+     -1.49,
+     -35.7
+    ],
+    [
+     -2.78,
+     -32.81
+    ],
+    [
+     -3.9,
+     -30.32
+    ],
+    [
+     -5.63,
+     -24.67
+    ]
+   ]
+  },
+  {
+   "osm": "way/436787815",
+   "name": null,
+   "kind": "primary_link",
+   "line": [
+    [
+     -15.1,
+     -26.35
+    ],
+    [
+     -18.53,
+     -32.02
+    ],
+    [
+     -22.89,
+     -37.02
+    ],
+    [
+     -28.05,
+     -41.2
+    ],
+    [
+     -33.86,
+     -44.44
+    ]
+   ]
+  },
+  {
+   "osm": "way/442872368",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -49.76,
+     22.36
+    ],
+    [
+     -45.12,
+     -6.32
+    ]
+   ]
+  },
+  {
+   "osm": "way/442872369",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -52.8,
+     22.69
+    ],
+    [
+     -54.06,
+     23.59
+    ],
+    [
+     -54.95,
+     24.85
+    ],
+    [
+     -55.35,
+     26.34
+    ],
+    [
+     -55.24,
+     27.88
+    ],
+    [
+     -54.6,
+     29.28
+    ],
+    [
+     -53.52,
+     30.41
+    ],
+    [
+     -52.14,
+     31.11
+    ],
+    [
+     -50.6,
+     31.29
+    ],
+    [
+     -49.18,
+     30.99
+    ],
+    [
+     -47.94,
+     30.29
+    ],
+    [
+     -46.97,
+     29.21
+    ],
+    [
+     -46.38,
+     27.9
+    ],
+    [
+     -46.25,
+     26.47
+    ],
+    [
+     -46.58,
+     25.07
+    ],
+    [
+     -47.32,
+     23.84
+    ],
+    [
+     -48.42,
+     22.9
+    ],
+    [
+     -49.76,
+     22.36
+    ],
+    [
+     -51.31,
+     22.26
+    ],
+    [
+     -52.8,
+     22.69
+    ]
+   ]
+  },
+  {
+   "osm": "way/442872370",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -46.25,
+     26.47
+    ],
+    [
+     -17.79,
+     -5.21
+    ]
+   ]
+  },
+  {
+   "osm": "way/442872371",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -55.35,
+     26.34
+    ],
+    [
+     -77.2,
+     -5.43
+    ],
+    [
+     -84.99,
+     -5.59
+    ]
+   ]
+  },
+  {
+   "osm": "way/442872376",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     7.06,
+     -36.2
+    ],
+    [
+     7.11,
+     -39.12
+    ],
+    [
+     7.21,
+     -45.49
+    ],
+    [
+     7.12,
+     -49.89
+    ],
+    [
+     5.51,
+     -55.28
+    ],
+    [
+     1.19,
+     -63.64
+    ]
+   ]
+  },
+  {
+   "osm": "way/442872377",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     7.06,
+     -36.2
+    ],
+    [
+     7.69,
+     -13.81
+    ],
+    [
+     7.86,
+     -8.98
+    ]
+   ]
+  },
+  {
+   "osm": "way/442872385",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     54.17,
+     -14.08
+    ],
+    [
+     53.76,
+     -36.98
+    ],
+    [
+     53.71,
+     -45.69
+    ]
+   ]
+  },
+  {
+   "osm": "way/442872386",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     242.13,
+     -8.69
+    ],
+    [
+     243.57,
+     -14.67
+    ],
+    [
+     244.2,
+     -17.31
+    ],
+    [
+     244.33,
+     -41.49
+    ],
+    [
+     253.07,
+     -41.87
+    ],
+    [
+     258.97,
+     -41.28
+    ],
+    [
+     263.47,
+     -39.99
+    ],
+    [
+     269.41,
+     -35.8
+    ]
+   ]
+  },
+  {
+   "osm": "way/442973718",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     311.37,
+     243.5
+    ],
+    [
+     347.14,
+     241.07
+    ]
+   ]
+  },
+  {
+   "osm": "way/442973719",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     347.14,
+     241.07
+    ],
+    [
+     352.63,
+     229.42
+    ],
+    [
+     364.43,
+     204.39
+    ]
+   ]
+  },
+  {
+   "osm": "way/442973721",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     310.05,
+     210.02
+    ],
+    [
+     352.63,
+     229.42
+    ]
+   ]
+  },
+  {
+   "osm": "way/442973722",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     347.14,
+     241.07
+    ],
+    [
+     381.05,
+     256.77
+    ]
+   ]
+  },
+  {
+   "osm": "way/442973755",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -26.69,
+     175.18
+    ],
+    [
+     -75.37,
+     177.95
+    ],
+    [
+     -82.61,
+     178.0
+    ]
+   ]
+  },
+  {
+   "osm": "way/442973760",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     401.69,
+     151.31
+    ],
+    [
+     411.82,
+     146.56
+    ],
+    [
+     422.68,
+     141.65
+    ]
+   ]
+  },
+  {
+   "osm": "way/442975083",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     331.44,
+     325.04
+    ],
+    [
+     319.27,
+     356.23
+    ],
+    [
+     307.76,
+     384.86
+    ]
+   ]
+  },
+  {
+   "osm": "way/442975084",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     299.97,
+     326.59
+    ],
+    [
+     319.27,
+     356.23
+    ],
+    [
+     332.99,
+     382.65
+    ]
+   ]
+  },
+  {
+   "osm": "way/493510587",
+   "name": "Avenida de La Marina",
+   "kind": "primary",
+   "line": [
+    [
+     -11.36,
+     -44.91
+    ],
+    [
+     -33.86,
+     -44.44
+    ],
+    [
+     -76.73,
+     -43.64
+    ],
+    [
+     -85.35,
+     -43.45
+    ],
+    [
+     -90.26,
+     -43.34
+    ],
+    [
+     -194.05,
+     -41.76
+    ],
+    [
+     -228.03,
+     -41.25
+    ]
+   ]
+  },
+  {
+   "osm": "way/548646916",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -54.35,
+     46.26
+    ],
+    [
+     -48.62,
+     52.74
+    ]
+   ]
+  },
+  {
+   "osm": "way/548646920",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -30.77,
+     150.39
+    ],
+    [
+     -15.65,
+     161.69
+    ]
+   ]
+  },
+  {
+   "osm": "way/548646922",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -23.46,
+     190.46
+    ],
+    [
+     -17.98,
+     182.13
+    ],
+    [
+     -12.15,
+     173.27
+    ],
+    [
+     -8.16,
+     167.24
+    ]
+   ]
+  },
+  {
+   "osm": "way/548646924",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -60.96,
+     70.28
+    ],
+    [
+     -57.92,
+     71.58
+    ],
+    [
+     -54.63,
+     71.92
+    ],
+    [
+     -51.4,
+     71.24
+    ],
+    [
+     -48.41,
+     69.54
+    ],
+    [
+     -46.18,
+     67.04
+    ],
+    [
+     -44.76,
+     63.86
+    ],
+    [
+     -44.45,
+     60.45
+    ],
+    [
+     -45.09,
+     57.53
+    ],
+    [
+     -46.51,
+     54.89
+    ],
+    [
+     -48.62,
+     52.74
+    ],
+    [
+     -51.24,
+     51.27
+    ],
+    [
+     -52.67,
+     50.92
+    ],
+    [
+     -54.09,
+     50.58
+    ],
+    [
+     -57.02,
+     50.68
+    ],
+    [
+     -60.05,
+     51.66
+    ],
+    [
+     -62.65,
+     53.49
+    ],
+    [
+     -64.6,
+     55.98
+    ],
+    [
+     -65.73,
+     58.94
+    ],
+    [
+     -65.84,
+     60.52
+    ],
+    [
+     -65.94,
+     62.1
+    ],
+    [
+     -65.17,
+     65.3
+    ],
+    [
+     -63.46,
+     68.11
+    ],
+    [
+     -60.96,
+     70.28
+    ]
+   ]
+  },
+  {
+   "osm": "way/548646926",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -53.24,
+     77.24
+    ],
+    [
+     -60.96,
+     70.28
+    ]
+   ]
+  },
+  {
+   "osm": "way/614583138",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     227.31,
+     330.3
+    ],
+    [
+     226.92,
+     316.93
+    ]
+   ]
+  },
+  {
+   "osm": "way/615393133",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     186.62,
+     41.91
+    ],
+    [
+     187.44,
+     22.96
+    ],
+    [
+     184.7,
+     -9.6
+    ]
+   ]
+  },
+  {
+   "osm": "way/615393137",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     281.54,
+     12.41
+    ],
+    [
+     283.71,
+     8.05
+    ],
+    [
+     284.34,
+     6.61
+    ],
+    [
+     286.66,
+     1.16
+    ],
+    [
+     289.61,
+     -4.96
+    ],
+    [
+     291.17,
+     -8.31
+    ],
+    [
+     294.09,
+     -27.8
+    ],
+    [
+     289.55,
+     -40.54
+    ]
+   ]
+  },
+  {
+   "osm": "way/615393139",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     365.68,
+     32.88
+    ],
+    [
+     381.18,
+     27.37
+    ]
+   ]
+  },
+  {
+   "osm": "way/615393140",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     357.18,
+     69.24
+    ],
+    [
+     359.98,
+     67.46
+    ],
+    [
+     364.48,
+     65.0
+    ]
+   ]
+  },
+  {
+   "osm": "way/615393142",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     380.07,
+     85.89
+    ],
+    [
+     385.07,
+     83.77
+    ],
+    [
+     393.03,
+     80.39
+    ]
+   ]
+  },
+  {
+   "osm": "way/615642555",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     140.47,
+     45.44
+    ],
+    [
+     128.17,
+     29.59
+    ],
+    [
+     116.64,
+     16.2
+    ],
+    [
+     105.97,
+     16.73
+    ]
+   ]
+  },
+  {
+   "osm": "way/615642560",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     106.27,
+     22.62
+    ],
+    [
+     105.97,
+     16.73
+    ],
+    [
+     105.48,
+     5.16
+    ]
+   ]
+  },
+  {
+   "osm": "way/615642650",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     281.54,
+     12.41
+    ],
+    [
+     283.0,
+     19.96
+    ],
+    [
+     284.14,
+     23.56
+    ],
+    [
+     284.13,
+     28.93
+    ],
+    [
+     282.67,
+     33.95
+    ],
+    [
+     279.99,
+     37.03
+    ],
+    [
+     276.6,
+     44.09
+    ],
+    [
+     270.31,
+     45.54
+    ]
+   ]
+  },
+  {
+   "osm": "way/615642651",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     270.31,
+     45.54
+    ],
+    [
+     277.17,
+     64.53
+    ],
+    [
+     271.7,
+     65.49
+    ],
+    [
+     238.45,
+     67.71
+    ],
+    [
+     231.5,
+     76.43
+    ],
+    [
+     198.92,
+     78.35
+    ]
+   ]
+  },
+  {
+   "osm": "way/615643144",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     303.75,
+     167.55
+    ],
+    [
+     303.52,
+     175.66
+    ]
+   ]
+  },
+  {
+   "osm": "way/615643145",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     303.52,
+     175.66
+    ],
+    [
+     303.5,
+     183.06
+    ],
+    [
+     254.59,
+     186.33
+    ]
+   ]
+  },
+  {
+   "osm": "way/615643147",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     407.55,
+     58.44
+    ],
+    [
+     418.87,
+     40.03
+    ]
+   ]
+  },
+  {
+   "osm": "way/615643148",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     193.43,
+     156.0
+    ],
+    [
+     146.93,
+     158.12
+    ],
+    [
+     146.75,
+     143.64
+    ],
+    [
+     192.54,
+     141.58
+    ]
+   ]
+  },
+  {
+   "osm": "way/615643816",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     263.84,
+     157.94
+    ],
+    [
+     263.81,
+     156.7
+    ]
+   ]
+  },
+  {
+   "osm": "way/615644289",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     192.54,
+     141.58
+    ],
+    [
+     223.05,
+     140.34
+    ]
+   ]
+  },
+  {
+   "osm": "way/615644290",
+   "name": "Plaza Central",
+   "kind": "corridor",
+   "line": [
+    [
+     167.67,
+     98.41
+    ],
+    [
+     165.54,
+     59.61
+    ]
+   ]
+  },
+  {
+   "osm": "way/615644301",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     358.43,
+     1.33
+    ],
+    [
+     377.61,
+     -5.46
+    ]
+   ]
+  },
+  {
+   "osm": "way/615644382",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     271.7,
+     65.49
+    ],
+    [
+     280.17,
+     156.65
+    ]
+   ]
+  },
+  {
+   "osm": "way/615644383",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     105.98,
+     55.67
+    ],
+    [
+     108.47,
+     102.04
+    ]
+   ]
+  },
+  {
+   "osm": "way/615644728",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     188.7,
+     174.58
+    ],
+    [
+     188.63,
+     183.15
+    ]
+   ]
+  },
+  {
+   "osm": "way/615644729",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     188.63,
+     183.15
+    ],
+    [
+     189.46,
+     197.31
+    ]
+   ]
+  },
+  {
+   "osm": "way/615644730",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     161.67,
+     199.33
+    ],
+    [
+     189.46,
+     197.31
+    ],
+    [
+     214.66,
+     195.62
+    ]
+   ]
+  },
+  {
+   "osm": "way/615644731",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     46.08,
+     181.2
+    ],
+    [
+     46.29,
+     190.85
+    ]
+   ]
+  },
+  {
+   "osm": "way/677199249",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -54.35,
+     46.26
+    ],
+    [
+     -50.6,
+     31.29
+    ]
+   ]
+  },
+  {
+   "osm": "way/677199250",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -13.38,
+     163.33
+    ],
+    [
+     -15.65,
+     161.69
+    ],
+    [
+     -18.33,
+     160.89
+    ],
+    [
+     -21.13,
+     161.01
+    ],
+    [
+     -23.74,
+     162.06
+    ],
+    [
+     -25.84,
+     163.89
+    ],
+    [
+     -27.21,
+     166.32
+    ],
+    [
+     -27.7,
+     169.06
+    ],
+    [
+     -27.24,
+     171.81
+    ],
+    [
+     -25.89,
+     174.26
+    ],
+    [
+     -23.9,
+     176.06
+    ],
+    [
+     -21.44,
+     177.13
+    ],
+    [
+     -18.76,
+     177.38
+    ],
+    [
+     -16.14,
+     176.75
+    ],
+    [
+     -13.85,
+     175.33
+    ],
+    [
+     -12.15,
+     173.27
+    ],
+    [
+     -11.2,
+     170.77
+    ],
+    [
+     -11.09,
+     168.1
+    ],
+    [
+     -11.84,
+     165.53
+    ],
+    [
+     -13.38,
+     163.33
+    ]
+   ]
+  },
+  {
+   "osm": "way/677199251",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -27.7,
+     169.06
+    ],
+    [
+     -30.77,
+     150.39
+    ],
+    [
+     -44.49,
+     114.52
+    ],
+    [
+     -44.93,
+     112.68
+    ],
+    [
+     -53.24,
+     77.24
+    ],
+    [
+     -46.18,
+     67.04
+    ],
+    [
+     -41.63,
+     60.46
+    ]
+   ]
+  },
+  {
+   "osm": "way/677199252",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     1.49,
+     166.33
+    ],
+    [
+     3.81,
+     176.18
+    ],
+    [
+     5.97,
+     185.32
+    ]
+   ]
+  },
+  {
+   "osm": "way/677199256",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -71.27,
+     61.16
+    ],
+    [
+     -62.65,
+     53.49
+    ],
+    [
+     -59.25,
+     50.57
+    ],
+    [
+     -54.35,
+     46.26
+    ]
+   ]
+  },
+  {
+   "osm": "way/677199257",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -46.51,
+     54.89
+    ],
+    [
+     -41.63,
+     60.46
+    ],
+    [
+     -12.26,
+     59.65
+    ]
+   ]
+  },
+  {
+   "osm": "way/677238840",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     358.06,
+     3.7
+    ],
+    [
+     380.36,
+     21.62
+    ]
+   ]
+  },
+  {
+   "osm": "way/677238842",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     358.23,
+     33.95
+    ],
+    [
+     358.35,
+     32.71
+    ],
+    [
+     358.87,
+     31.58
+    ],
+    [
+     359.73,
+     30.69
+    ],
+    [
+     360.84,
+     30.11
+    ],
+    [
+     362.08,
+     29.93
+    ]
+   ]
+  },
+  {
+   "osm": "way/677238844",
+   "name": "Calle Napo",
+   "kind": "residential",
+   "line": [
+    [
+     309.18,
+     313.0
+    ],
+    [
+     308.97,
+     306.0
+    ],
+    [
+     305.44,
+     251.0
+    ],
+    [
+     305.87,
+     249.76
+    ],
+    [
+     306.69,
+     248.72
+    ],
+    [
+     307.8,
+     248.02
+    ],
+    [
+     309.08,
+     247.71
+    ],
+    [
+     311.62,
+     247.55
+    ],
+    [
+     317.07,
+     247.22
+    ],
+    [
+     318.39,
+     247.35
+    ],
+    [
+     319.58,
+     247.9
+    ],
+    [
+     320.53,
+     248.83
+    ],
+    [
+     321.13,
+     250.05
+    ],
+    [
+     321.66,
+     258.89
+    ],
+    [
+     324.53,
+     304.82
+    ],
+    [
+     324.86,
+     312.29
+    ]
+   ]
+  },
+  {
+   "osm": "way/677238845",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     283.95,
+     224.76
+    ],
+    [
+     282.57,
+     222.98
+    ],
+    [
+     280.67,
+     221.76
+    ],
+    [
+     279.89,
+     221.58
+    ],
+    [
+     278.48,
+     221.23
+    ],
+    [
+     276.23,
+     221.46
+    ],
+    [
+     274.18,
+     222.41
+    ],
+    [
+     272.57,
+     223.98
+    ],
+    [
+     271.57,
+     225.99
+    ],
+    [
+     271.3,
+     228.23
+    ],
+    [
+     271.79,
+     230.41
+    ],
+    [
+     272.92,
+     232.26
+    ],
+    [
+     274.58,
+     233.64
+    ],
+    [
+     276.1,
+     234.23
+    ],
+    [
+     276.6,
+     234.43
+    ],
+    [
+     278.78,
+     234.54
+    ],
+    [
+     280.86,
+     233.94
+    ],
+    [
+     282.66,
+     232.73
+    ],
+    [
+     283.97,
+     231.0
+    ],
+    [
+     284.31,
+     229.99
+    ],
+    [
+     284.66,
+     228.96
+    ],
+    [
+     284.65,
+     226.8
+    ],
+    [
+     283.95,
+     224.76
+    ]
+   ]
+  },
+  {
+   "osm": "way/677238846",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     299.32,
+     234.68
+    ],
+    [
+     293.62,
+     232.88
+    ],
+    [
+     284.31,
+     229.99
+    ]
+   ]
+  },
+  {
+   "osm": "way/677238847",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     273.33,
+     243.47
+    ],
+    [
+     276.1,
+     234.23
+    ]
+   ]
+  },
+  {
+   "osm": "way/677238848",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     279.89,
+     221.58
+    ],
+    [
+     282.84,
+     211.75
+    ]
+   ]
+  },
+  {
+   "osm": "way/677238849",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     271.57,
+     225.99
+    ],
+    [
+     261.61,
+     222.82
+    ],
+    [
+     231.09,
+     213.64
+    ]
+   ]
+  },
+  {
+   "osm": "way/962780272",
+   "name": "Avenida de La Marina",
+   "kind": "primary",
+   "line": [
+    [
+     364.11,
+     -55.71
+    ],
+    [
+     295.11,
+     -49.76
+    ],
+    [
+     280.64,
+     -49.26
+    ],
+    [
+     254.49,
+     -48.76
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586517",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     35.16,
+     172.03
+    ],
+    [
+     29.05,
+     133.32
+    ],
+    [
+     27.68,
+     108.55
+    ],
+    [
+     23.14,
+     43.54
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586518",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     36.67,
+     181.78
+    ],
+    [
+     35.16,
+     172.03
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586519",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     195.41,
+     -5.24
+    ],
+    [
+     205.19,
+     -5.2
+    ],
+    [
+     211.35,
+     -5.1
+    ],
+    [
+     218.05,
+     -5.08
+    ],
+    [
+     223.46,
+     -4.81
+    ],
+    [
+     228.71,
+     -4.66
+    ],
+    [
+     232.48,
+     -4.36
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586520",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     187.12,
+     -4.95
+    ],
+    [
+     188.91,
+     19.63
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586522",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     286.51,
+     21.77
+    ],
+    [
+     287.67,
+     20.63
+    ],
+    [
+     289.45,
+     19.95
+    ],
+    [
+     291.86,
+     19.91
+    ],
+    [
+     294.25,
+     20.43
+    ],
+    [
+     299.62,
+     23.0
+    ],
+    [
+     312.94,
+     32.29
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586523",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     312.94,
+     32.29
+    ],
+    [
+     316.26,
+     34.72
+    ],
+    [
+     318.18,
+     36.8
+    ],
+    [
+     332.87,
+     65.81
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586524",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     340.07,
+     102.26
+    ],
+    [
+     342.34,
+     108.6
+    ],
+    [
+     352.43,
+     104.43
+    ],
+    [
+     356.63,
+     99.32
+    ],
+    [
+     364.3,
+     85.63
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586525",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     364.3,
+     85.63
+    ],
+    [
+     365.54,
+     83.37
+    ],
+    [
+     366.9,
+     80.17
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586950",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     315.21,
+     51.23
+    ],
+    [
+     297.99,
+     59.42
+    ],
+    [
+     277.17,
+     64.53
+    ]
+   ]
+  },
+  {
+   "osm": "way/1004586951",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     315.21,
+     51.23
+    ],
+    [
+     336.46,
+     46.47
+    ],
+    [
+     338.14,
+     46.09
+    ]
+   ]
+  },
+  {
+   "osm": "way/1005617655",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     280.17,
+     156.65
+    ],
+    [
+     283.48,
+     169.25
+    ]
+   ]
+  },
+  {
+   "osm": "way/1005617656",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     146.93,
+     158.12
+    ],
+    [
+     38.62,
+     160.19
+    ],
+    [
+     34.4,
+     94.97
+    ],
+    [
+     30.92,
+     36.93
+    ]
+   ]
+  },
+  {
+   "osm": "way/1005617657",
+   "name": null,
+   "kind": "steps",
+   "line": [
+    [
+     34.4,
+     94.97
+    ],
+    [
+     27.68,
+     108.55
+    ]
+   ]
+  },
+  {
+   "osm": "way/1006860005",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     77.75,
+     179.68
+    ],
+    [
+     79.5,
+     189.05
+    ]
+   ]
+  },
+  {
+   "osm": "way/1006860006",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     79.5,
+     189.05
+    ],
+    [
+     80.79,
+     196.09
+    ],
+    [
+     85.67,
+     195.81
+    ]
+   ]
+  },
+  {
+   "osm": "way/1006860007",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     96.32,
+     201.21
+    ],
+    [
+     61.84,
+     203.61
+    ]
+   ]
+  },
+  {
+   "osm": "way/1006860008",
+   "name": null,
+   "kind": "steps",
+   "line": [
+    [
+     85.67,
+     195.81
+    ],
+    [
+     95.42,
+     195.73
+    ],
+    [
+     96.32,
+     201.21
+    ]
+   ]
+  },
+  {
+   "osm": "way/1006860009",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     379.79,
+     14.84
+    ],
+    [
+     380.36,
+     21.62
+    ],
+    [
+     381.18,
+     27.37
+    ],
+    [
+     382.08,
+     32.43
+    ],
+    [
+     384.16,
+     41.54
+    ],
+    [
+     386.86,
+     53.33
+    ],
+    [
+     389.97,
+     65.82
+    ]
+   ]
+  },
+  {
+   "osm": "way/1006860010",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     403.05,
+     95.6
+    ],
+    [
+     404.15,
+     98.16
+    ],
+    [
+     411.23,
+     114.52
+    ],
+    [
+     412.38,
+     117.16
+    ],
+    [
+     413.88,
+     120.12
+    ]
+   ]
+  },
+  {
+   "osm": "way/1009348243",
+   "name": "Calle Chamaya",
+   "kind": "pedestrian",
+   "line": [
+    [
+     229.22,
+     172.37
+    ],
+    [
+     229.7,
+     189.99
+    ]
+   ]
+  },
+  {
+   "osm": "way/1009348244",
+   "name": "Rio Ucayali",
+   "kind": "pedestrian",
+   "line": [
+    [
+     145.4,
+     177.01
+    ],
+    [
+     146.41,
+     190.5
+    ]
+   ]
+  },
+  {
+   "osm": "way/1009348245",
+   "name": "Rio Ucayali",
+   "kind": "residential",
+   "line": [
+    [
+     146.41,
+     190.5
+    ],
+    [
+     148.51,
+     217.96
+    ]
+   ]
+  },
+  {
+   "osm": "way/1009348262",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     383.74,
+     112.74
+    ],
+    [
+     375.89,
+     97.77
+    ],
+    [
+     371.56,
+     89.5
+    ],
+    [
+     366.9,
+     80.17
+    ]
+   ]
+  },
+  {
+   "osm": "way/1009348263",
+   "name": null,
+   "kind": "primary_link",
+   "line": [
+    [
+     401.23,
+     150.29
+    ],
+    [
+     401.79,
+     146.8
+    ],
+    [
+     403.29,
+     143.62
+    ],
+    [
+     405.62,
+     140.96
+    ],
+    [
+     408.6,
+     139.04
+    ],
+    [
+     413.02,
+     137.89
+    ],
+    [
+     417.55,
+     138.37
+    ],
+    [
+     422.07,
+     140.25
+    ]
+   ]
+  },
+  {
+   "osm": "way/1011127098",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     5.97,
+     185.32
+    ],
+    [
+     12.58,
+     184.09
+    ]
+   ]
+  },
+  {
+   "osm": "way/1011127100",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -13.38,
+     163.33
+    ],
+    [
+     -8.16,
+     167.24
+    ],
+    [
+     1.49,
+     166.33
+    ]
+   ]
+  },
+  {
+   "osm": "way/1011127101",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -17.79,
+     -5.21
+    ],
+    [
+     -12.26,
+     59.65
+    ],
+    [
+     -9.14,
+     96.14
+    ],
+    [
+     -7.74,
+     112.46
+    ],
+    [
+     1.49,
+     166.33
+    ]
+   ]
+  },
+  {
+   "osm": "way/1011127102",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     5.97,
+     185.32
+    ],
+    [
+     14.03,
+     219.31
+    ],
+    [
+     26.58,
+     260.5
+    ],
+    [
+     53.02,
+     328.22
+    ],
+    [
+     9.14,
+     339.12
+    ]
+   ]
+  },
+  {
+   "osm": "way/1011127103",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     184.67,
+     -11.41
+    ],
+    [
+     184.83,
+     -17.28
+    ],
+    [
+     184.72,
+     -19.88
+    ],
+    [
+     182.81,
+     -23.09
+    ],
+    [
+     180.04,
+     -26.1
+    ]
+   ]
+  },
+  {
+   "osm": "way/1011256433",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     332.87,
+     65.81
+    ],
+    [
+     337.85,
+     63.73
+    ]
+   ]
+  },
+  {
+   "osm": "way/1011256434",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     332.87,
+     65.81
+    ],
+    [
+     337.93,
+     87.95
+    ],
+    [
+     340.07,
+     102.26
+    ]
+   ]
+  },
+  {
+   "osm": "way/1011256435",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     50.76,
+     -14.15
+    ],
+    [
+     48.02,
+     -9.46
+    ],
+    [
+     47.1,
+     -7.86
+    ],
+    [
+     45.12,
+     -5.76
+    ],
+    [
+     19.42,
+     -5.15
+    ]
+   ]
+  },
+  {
+   "osm": "way/1017251288",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     5.57,
+     4.73
+    ],
+    [
+     5.15,
+     10.62
+    ],
+    [
+     5.18,
+     14.4
+    ]
+   ]
+  },
+  {
+   "osm": "way/1017251290",
+   "name": null,
+   "kind": "corridor",
+   "line": [
+    [
+     23.14,
+     43.54
+    ],
+    [
+     70.89,
+     42.68
+    ]
+   ]
+  },
+  {
+   "osm": "way/1104546908",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     -9.43,
+     2.35
+    ],
+    [
+     -1.81,
+     7.34
+    ],
+    [
+     0.16,
+     8.62
+    ]
+   ]
+  },
+  {
+   "osm": "way/1104546909",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     0.16,
+     8.62
+    ],
+    [
+     1.65,
+     9.64
+    ],
+    [
+     3.64,
+     11.76
+    ],
+    [
+     5.18,
+     14.4
+    ]
+   ]
+  },
+  {
+   "osm": "way/1104546910",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     10.89,
+     129.17
+    ],
+    [
+     8.44,
+     131.09
+    ],
+    [
+     6.76,
+     132.39
+    ],
+    [
+     2.13,
+     134.31
+    ]
+   ]
+  },
+  {
+   "osm": "way/1104546911",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     26.15,
+     45.78
+    ],
+    [
+     19.29,
+     47.05
+    ],
+    [
+     16.22,
+     50.25
+    ],
+    [
+     13.41,
+     55.43
+    ],
+    [
+     12.9,
+     61.01
+    ],
+    [
+     16.54,
+     109.15
+    ],
+    [
+     17.08,
+     116.24
+    ],
+    [
+     16.45,
+     120.76
+    ],
+    [
+     13.24,
+     126.44
+    ],
+    [
+     10.89,
+     129.17
+    ]
+   ]
+  },
+  {
+   "osm": "way/1115793107",
+   "name": "Avenida José de la Riva Agüero",
+   "kind": "tertiary",
+   "line": [
+    [
+     -9.43,
+     2.35
+    ],
+    [
+     -9.8,
+     -3.52
+    ],
+    [
+     -9.91,
+     -5.69
+    ],
+    [
+     -10.11,
+     -13.15
+    ]
+   ]
+  },
+  {
+   "osm": "way/1115793108",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     5.18,
+     14.4
+    ],
+    [
+     5.66,
+     27.79
+    ],
+    [
+     6.98,
+     33.9
+    ],
+    [
+     9.97,
+     39.29
+    ],
+    [
+     15.63,
+     42.78
+    ],
+    [
+     26.15,
+     45.78
+    ]
+   ]
+  },
+  {
+   "osm": "way/1115793110",
+   "name": "Avenida José de la Riva Agüero",
+   "kind": "tertiary",
+   "line": [
+    [
+     -15.1,
+     -26.35
+    ],
+    [
+     -15.3,
+     -32.17
+    ],
+    [
+     -15.54,
+     -38.64
+    ],
+    [
+     -11.36,
+     -44.91
+    ]
+   ]
+  },
+  {
+   "osm": "way/1115793111",
+   "name": "Avenida José de la Riva Agüero",
+   "kind": "tertiary",
+   "line": [
+    [
+     -5.63,
+     -24.67
+    ],
+    [
+     -5.32,
+     -19.01
+    ],
+    [
+     -10.11,
+     -13.15
+    ]
+   ]
+  },
+  {
+   "osm": "way/1115793113",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     269.41,
+     -35.8
+    ],
+    [
+     271.38,
+     -38.01
+    ],
+    [
+     273.07,
+     -39.88
+    ]
+   ]
+  },
+  {
+   "osm": "way/1118957255",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     362.08,
+     29.93
+    ],
+    [
+     363.31,
+     30.17
+    ],
+    [
+     364.39,
+     30.79
+    ],
+    [
+     365.21,
+     31.73
+    ],
+    [
+     365.68,
+     32.88
+    ],
+    [
+     365.74,
+     34.12
+    ],
+    [
+     365.4,
+     35.3
+    ],
+    [
+     364.69,
+     36.3
+    ],
+    [
+     363.7,
+     37.03
+    ],
+    [
+     362.52,
+     37.39
+    ]
+   ]
+  },
+  {
+   "osm": "way/1118957256",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     355.06,
+     -0.18
+    ],
+    [
+     355.87,
+     -0.36
+    ],
+    [
+     356.69,
+     -0.27
+    ],
+    [
+     356.94,
+     -0.15
+    ],
+    [
+     357.42,
+     0.06
+    ],
+    [
+     358.03,
+     0.62
+    ],
+    [
+     358.43,
+     1.33
+    ],
+    [
+     358.57,
+     2.13
+    ],
+    [
+     358.46,
+     2.94
+    ],
+    [
+     358.06,
+     3.7
+    ],
+    [
+     357.44,
+     4.29
+    ],
+    [
+     356.65,
+     4.64
+    ],
+    [
+     355.78,
+     4.71
+    ],
+    [
+     355.38,
+     4.61
+    ],
+    [
+     354.94,
+     4.49
+    ],
+    [
+     354.24,
+     4.0
+    ],
+    [
+     353.72,
+     3.3
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122158607",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     187.12,
+     -4.95
+    ],
+    [
+     172.53,
+     -4.35
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122158608",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     138.21,
+     -3.47
+    ],
+    [
+     136.71,
+     -3.58
+    ],
+    [
+     135.08,
+     -3.82
+    ],
+    [
+     134.01,
+     -4.36
+    ],
+    [
+     133.12,
+     -5.0
+    ],
+    [
+     129.1,
+     -9.03
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122158609",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     187.12,
+     -4.95
+    ],
+    [
+     195.41,
+     -5.24
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122158610",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     286.51,
+     21.77
+    ],
+    [
+     285.92,
+     18.78
+    ],
+    [
+     284.92,
+     16.87
+    ],
+    [
+     283.7,
+     14.86
+    ],
+    [
+     281.54,
+     12.41
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122158611",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     281.54,
+     12.41
+    ],
+    [
+     294.25,
+     20.43
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122158612",
+   "name": "Plaza San Miguel",
+   "kind": "footway",
+   "line": [
+    [
+     105.05,
+     -9.14
+    ],
+    [
+     105.06,
+     -7.52
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122158613",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     17.63,
+     183.32
+    ],
+    [
+     12.18,
+     150.98
+    ],
+    [
+     8.44,
+     131.09
+    ],
+    [
+     7.24,
+     119.16
+    ],
+    [
+     6.59,
+     111.86
+    ],
+    [
+     5.14,
+     95.52
+    ],
+    [
+     2.53,
+     66.3
+    ],
+    [
+     0.83,
+     43.15
+    ],
+    [
+     -1.81,
+     7.34
+    ],
+    [
+     -2.18,
+     -3.26
+    ],
+    [
+     -1.86,
+     -4.91
+    ],
+    [
+     -0.72,
+     -6.81
+    ],
+    [
+     2.37,
+     -8.82
+    ],
+    [
+     4.88,
+     -9.07
+    ],
+    [
+     7.86,
+     -8.98
+    ],
+    [
+     22.55,
+     -9.16
+    ],
+    [
+     48.02,
+     -9.46
+    ],
+    [
+     105.12,
+     -10.13
+    ],
+    [
+     106.03,
+     -10.15
+    ],
+    [
+     127.6,
+     -11.02
+    ],
+    [
+     130.16,
+     -11.13
+    ],
+    [
+     184.67,
+     -11.41
+    ],
+    [
+     218.13,
+     -11.4
+    ],
+    [
+     223.6,
+     -11.13
+    ],
+    [
+     231.52,
+     -10.45
+    ],
+    [
+     242.13,
+     -8.69
+    ],
+    [
+     252.4,
+     -6.05
+    ],
+    [
+     262.84,
+     -2.37
+    ],
+    [
+     284.34,
+     6.61
+    ],
+    [
+     292.68,
+     10.47
+    ],
+    [
+     300.82,
+     15.56
+    ],
+    [
+     312.16,
+     24.13
+    ],
+    [
+     329.87,
+     39.17
+    ],
+    [
+     338.14,
+     46.09
+    ],
+    [
+     346.08,
+     54.02
+    ],
+    [
+     352.7,
+     61.61
+    ],
+    [
+     357.18,
+     69.24
+    ],
+    [
+     362.65,
+     78.56
+    ],
+    [
+     365.54,
+     83.37
+    ],
+    [
+     395.88,
+     147.35
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122158614",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     105.05,
+     -9.14
+    ],
+    [
+     105.12,
+     -10.13
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122160890",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     9.14,
+     339.12
+    ],
+    [
+     -46.85,
+     351.61
+    ],
+    [
+     -62.23,
+     283.57
+    ],
+    [
+     -71.44,
+     230.42
+    ],
+    [
+     -75.37,
+     177.95
+    ],
+    [
+     -76.42,
+     113.63
+    ],
+    [
+     -76.56,
+     60.95
+    ],
+    [
+     -77.3,
+     25.36
+    ],
+    [
+     -77.2,
+     -5.43
+    ],
+    [
+     -45.12,
+     -6.32
+    ],
+    [
+     -20.04,
+     -6.38
+    ],
+    [
+     -17.79,
+     -5.21
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122160892",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -76.42,
+     113.63
+    ],
+    [
+     -44.93,
+     112.68
+    ],
+    [
+     -7.74,
+     112.46
+    ],
+    [
+     -0.82,
+     112.24
+    ],
+    [
+     6.59,
+     111.86
+    ]
+   ]
+  },
+  {
+   "osm": "way/1122160893",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -17.79,
+     -5.21
+    ],
+    [
+     -9.91,
+     -5.69
+    ],
+    [
+     -0.72,
+     -6.81
+    ]
+   ]
+  },
+  {
+   "osm": "way/1148965521",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     335.95,
+     38.21
+    ],
+    [
+     332.05,
+     38.84
+    ],
+    [
+     329.87,
+     39.17
+    ],
+    [
+     327.67,
+     39.51
+    ]
+   ]
+  },
+  {
+   "osm": "way/1175525128",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     393.03,
+     80.39
+    ],
+    [
+     395.93,
+     79.16
+    ]
+   ]
+  },
+  {
+   "osm": "way/1175525129",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     371.56,
+     89.5
+    ],
+    [
+     380.07,
+     85.89
+    ]
+   ]
+  },
+  {
+   "osm": "way/1175525130",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     384.15,
+     54.7
+    ],
+    [
+     386.86,
+     53.33
+    ]
+   ]
+  },
+  {
+   "osm": "way/1175525131",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     364.48,
+     65.0
+    ],
+    [
+     373.94,
+     59.84
+    ],
+    [
+     384.15,
+     54.7
+    ]
+   ]
+  },
+  {
+   "osm": "way/1183629910",
+   "name": "Prolongación Avenida Mariscal José de la Mar",
+   "kind": "secondary",
+   "line": [
+    [
+     155.59,
+     323.13
+    ],
+    [
+     164.2,
+     322.37
+    ],
+    [
+     173.13,
+     321.56
+    ],
+    [
+     205.55,
+     318.58
+    ]
+   ]
+  },
+  {
+   "osm": "way/1203812244",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     25.44,
+     -13.95
+    ],
+    [
+     22.55,
+     -9.16
+    ],
+    [
+     21.43,
+     -7.74
+    ],
+    [
+     19.42,
+     -5.15
+    ]
+   ]
+  },
+  {
+   "osm": "way/1203812245",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -7.39,
+     43.36
+    ],
+    [
+     0.83,
+     43.15
+    ],
+    [
+     2.94,
+     43.05
+    ]
+   ]
+  },
+  {
+   "osm": "way/1203833311",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     105.98,
+     55.67
+    ],
+    [
+     105.3,
+     36.55
+    ]
+   ]
+  },
+  {
+   "osm": "way/1324232784",
+   "name": "Prolongación Avenida Mariscal José de la Mar",
+   "kind": "secondary",
+   "line": [
+    [
+     480.07,
+     317.74
+    ],
+    [
+     472.17,
+     318.12
+    ],
+    [
+     434.35,
+     319.99
+    ],
+    [
+     339.77,
+     324.64
+    ],
+    [
+     335.02,
+     324.87
+    ],
+    [
+     331.44,
+     325.04
+    ],
+    [
+     309.75,
+     326.11
+    ],
+    [
+     303.38,
+     326.42
+    ],
+    [
+     299.97,
+     326.59
+    ],
+    [
+     236.37,
+     329.72
+    ]
+   ]
+  },
+  {
+   "osm": "way/1324232785",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     147.43,
+     -16.17
+    ],
+    [
+     141.17,
+     -26.16
+    ],
+    [
+     140.22,
+     -27.68
+    ],
+    [
+     127.13,
+     -27.61
+    ],
+    [
+     123.17,
+     -23.83
+    ],
+    [
+     114.04,
+     -15.38
+    ]
+   ]
+  },
+  {
+   "osm": "way/1324232786",
+   "name": "Plaza San Miguel",
+   "kind": "footway",
+   "line": [
+    [
+     116.96,
+     -45.95
+    ],
+    [
+     116.79,
+     -32.59
+    ],
+    [
+     105.21,
+     -23.01
+    ],
+    [
+     105.23,
+     -15.2
+    ],
+    [
+     105.12,
+     -10.13
+    ]
+   ]
+  },
+  {
+   "osm": "way/1324232787",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     105.21,
+     -23.01
+    ],
+    [
+     113.02,
+     -23.21
+    ],
+    [
+     122.34,
+     -30.51
+    ]
+   ]
+  },
+  {
+   "osm": "way/1324232788",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     116.79,
+     -32.59
+    ],
+    [
+     122.34,
+     -30.51
+    ]
+   ]
+  },
+  {
+   "osm": "way/1324232789",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     129.1,
+     -9.03
+    ],
+    [
+     127.6,
+     -11.02
+    ],
+    [
+     123.85,
+     -15.58
+    ]
+   ]
+  },
+  {
+   "osm": "way/1333590620",
+   "name": "Avenida José de la Riva Agüero",
+   "kind": "tertiary",
+   "line": [
+    [
+     -11.36,
+     -44.91
+    ],
+    [
+     -6.68,
+     -38.68
+    ],
+    [
+     -6.23,
+     -32.63
+    ],
+    [
+     -5.63,
+     -24.67
+    ]
+   ]
+  },
+  {
+   "osm": "way/1336527453",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     389.97,
+     65.82
+    ],
+    [
+     395.93,
+     79.16
+    ]
+   ]
+  },
+  {
+   "osm": "way/1336527455",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     393.28,
+     11.25
+    ],
+    [
+     389.48,
+     12.22
+    ],
+    [
+     379.79,
+     14.84
+    ]
+   ]
+  },
+  {
+   "osm": "way/1337753023",
+   "name": "Prolongación Avenida Mariscal José de la Mar",
+   "kind": "secondary",
+   "line": [
+    [
+     236.37,
+     329.72
+    ],
+    [
+     227.31,
+     330.3
+    ],
+    [
+     165.6,
+     334.61
+    ],
+    [
+     160.74,
+     334.95
+    ],
+    [
+     108.05,
+     339.89
+    ]
+   ]
+  },
+  {
+   "osm": "way/1337753024",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     302.77,
+     313.29
+    ],
+    [
+     303.38,
+     326.42
+    ]
+   ]
+  },
+  {
+   "osm": "way/1337753025",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     339.28,
+     311.63
+    ],
+    [
+     339.77,
+     324.64
+    ]
+   ]
+  },
+  {
+   "osm": "way/1337760264",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     3.81,
+     176.18
+    ],
+    [
+     -17.98,
+     182.13
+    ]
+   ]
+  },
+  {
+   "osm": "way/1340173028",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     263.81,
+     156.7
+    ],
+    [
+     263.22,
+     134.25
+    ]
+   ]
+  },
+  {
+   "osm": "way/1343334948",
+   "name": "Calle Napo",
+   "kind": "residential",
+   "line": [
+    [
+     309.75,
+     326.11
+    ],
+    [
+     309.18,
+     313.0
+    ]
+   ]
+  },
+  {
+   "osm": "way/1343475005",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     -18.53,
+     -32.02
+    ],
+    [
+     -15.3,
+     -32.17
+    ],
+    [
+     -6.23,
+     -32.63
+    ],
+    [
+     -2.78,
+     -32.81
+    ],
+    [
+     -0.22,
+     -32.97
+    ],
+    [
+     0.9,
+     -33.23
+    ],
+    [
+     2.0,
+     -33.86
+    ],
+    [
+     7.11,
+     -39.12
+    ]
+   ]
+  },
+  {
+   "osm": "way/1343479388",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     184.7,
+     -9.6
+    ],
+    [
+     184.67,
+     -11.41
+    ]
+   ]
+  },
+  {
+   "osm": "way/1350827243",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     381.18,
+     27.37
+    ],
+    [
+     398.74,
+     24.3
+    ],
+    [
+     408.93,
+     22.52
+    ]
+   ]
+  },
+  {
+   "osm": "way/1363642880",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     366.9,
+     80.17
+    ],
+    [
+     363.91,
+     74.24
+    ],
+    [
+     362.5,
+     71.47
+    ],
+    [
+     359.98,
+     67.46
+    ],
+    [
+     355.7,
+     60.63
+    ],
+    [
+     353.79,
+     57.56
+    ],
+    [
+     350.02,
+     52.6
+    ],
+    [
+     346.87,
+     49.05
+    ],
+    [
+     343.17,
+     44.96
+    ],
+    [
+     335.95,
+     38.21
+    ],
+    [
+     329.1,
+     31.4
+    ],
+    [
+     323.2,
+     25.19
+    ]
+   ]
+  },
+  {
+   "osm": "way/1363642881",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     399.19,
+     145.37
+    ],
+    [
+     394.8,
+     136.3
+    ],
+    [
+     391.39,
+     129.25
+    ],
+    [
+     383.74,
+     112.74
+    ]
+   ]
+  },
+  {
+   "osm": "way/1363642882",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     323.2,
+     25.19
+    ],
+    [
+     317.43,
+     13.55
+    ],
+    [
+     309.46,
+     -6.84
+    ]
+   ]
+  },
+  {
+   "osm": "way/1364656358",
+   "name": "Avenida de La Marina",
+   "kind": "tertiary",
+   "line": [
+    [
+     -10.11,
+     -13.15
+    ],
+    [
+     -48.47,
+     -13.02
+    ]
+   ]
+  },
+  {
+   "osm": "way/1364656359",
+   "name": "Avenida de La Marina",
+   "kind": "tertiary",
+   "line": [
+    [
+     -48.47,
+     -13.02
+    ],
+    [
+     -76.6,
+     -12.92
+    ],
+    [
+     -79.7,
+     -12.83
+    ],
+    [
+     -85.33,
+     -12.69
+    ]
+   ]
+  },
+  {
+   "osm": "way/1364656362",
+   "name": "Prolongación Avenida Mariscal José de la Mar",
+   "kind": "secondary",
+   "line": [
+    [
+     205.55,
+     318.58
+    ],
+    [
+     226.92,
+     316.93
+    ],
+    [
+     235.71,
+     316.33
+    ]
+   ]
+  },
+  {
+   "osm": "way/1367411591",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     395.93,
+     79.16
+    ],
+    [
+     400.96,
+     90.79
+    ],
+    [
+     403.05,
+     95.6
+    ]
+   ]
+  },
+  {
+   "osm": "way/1384703711",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     105.06,
+     -7.52
+    ],
+    [
+     113.22,
+     -7.55
+    ],
+    [
+     113.19,
+     -4.79
+    ],
+    [
+     105.1,
+     -4.78
+    ]
+   ]
+  },
+  {
+   "osm": "way/1384703713",
+   "name": "Plaza San Miguel",
+   "kind": "footway",
+   "line": [
+    [
+     105.1,
+     -4.78
+    ],
+    [
+     105.48,
+     5.16
+    ]
+   ]
+  },
+  {
+   "osm": "way/1384703714",
+   "name": "Plaza San Miguel",
+   "kind": "steps",
+   "line": [
+    [
+     105.06,
+     -7.52
+    ],
+    [
+     105.1,
+     -4.78
+    ]
+   ]
+  },
+  {
+   "osm": "way/1384728883",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     106.27,
+     22.62
+    ],
+    [
+     106.31,
+     25.94
+    ]
+   ]
+  },
+  {
+   "osm": "way/1384728884",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     105.3,
+     36.55
+    ],
+    [
+     108.5,
+     37.13
+    ],
+    [
+     111.51,
+     35.89
+    ],
+    [
+     113.37,
+     33.24
+    ],
+    [
+     113.49,
+     30.01
+    ],
+    [
+     111.83,
+     27.23
+    ],
+    [
+     108.93,
+     25.77
+    ],
+    [
+     106.31,
+     25.94
+    ],
+    [
+     105.69,
+     26.12
+    ],
+    [
+     103.15,
+     28.15
+    ],
+    [
+     102.12,
+     31.21
+    ],
+    [
+     102.91,
+     34.34
+    ],
+    [
+     105.3,
+     36.55
+    ]
+   ]
+  },
+  {
+   "osm": "way/1384728885",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     106.27,
+     22.62
+    ],
+    [
+     93.14,
+     23.43
+    ],
+    [
+     70.89,
+     42.68
+    ]
+   ]
+  },
+  {
+   "osm": "way/1453237599",
+   "name": null,
+   "kind": "service",
+   "line": [
+    [
+     19.42,
+     -5.15
+    ],
+    [
+     13.55,
+     -5.01
+    ],
+    [
+     10.12,
+     -3.87
+    ],
+    [
+     5.57,
+     4.73
+    ]
+   ]
+  },
+  {
+   "osm": "way/1461320754",
+   "name": null,
+   "kind": "footway",
+   "line": [
+    [
+     5.14,
+     95.52
+    ],
+    [
+     -3.01,
+     95.97
+    ],
+    [
+     -9.14,
+     96.14
+    ]
+   ]
+  },
+  {
+   "osm": "way/1583333423",
+   "name": "Avenida Universitaria",
+   "kind": "primary",
+   "line": [
+    [
+     378.27,
+     1.54
+    ],
+    [
+     378.74,
+     5.61
+    ],
+    [
+     379.79,
+     14.84
+    ]
+   ]
+  }
+ ]
+}

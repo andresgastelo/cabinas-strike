@@ -1,0 +1,112 @@
+[
+ {
+  "file": "2003_official_store_floor_plan_ground_level.png",
+  "source_page_url": "http://web.archive.org/web/20050123155336/http://www.plazasanmiguel.com.pe:80/tiendas/mapa_interactivo_6102003.swf",
+  "image_url": "http://web.archive.org/web/20050123155336/http://www.plazasanmiguel.com.pe:80/tiendas/mapa_interactivo_6102003.swf",
+  "author": "Plaza San Miguel (mall operator)",
+  "licence": "unknown / all rights reserved",
+  "date": "2003 (file name 6102003); archived 2005-01-23",
+  "what_it_shows": "Official store map, rendered locally from the archived Flash vector file; translucent highlight layers removed.",
+  "geometry_notes": "Schematic: topology and store order usable, distances not metric. No stairs drawn; one level only."
+ },
+ {
+  "file": "2003_official_store_floor_plan_legend.png",
+  "source_page_url": "http://web.archive.org/web/20050123155336/http://www.plazasanmiguel.com.pe:80/tiendas/mapa_interactivo_6102003.swf",
+  "image_url": "http://web.archive.org/web/20050123155336/http://www.plazasanmiguel.com.pe:80/tiendas/mapa_interactivo_6102003.swf",
+  "author": "Plaza San Miguel (mall operator)",
+  "licence": "unknown / all rights reserved",
+  "date": "2003; archived 2005-01-23",
+  "what_it_shows": "Store-number legend for the 2003 plan.",
+  "geometry_notes": "Matches unit numbers to tenants, 2003 only."
+ },
+ {
+  "file": "2003_official_store_floor_plan_original.swf",
+  "source_page_url": "http://web.archive.org/web/20050123155336/http://www.plazasanmiguel.com.pe:80/tiendas/mapa_interactivo_6102003.swf",
+  "image_url": "http://web.archive.org/web/20050123155336/http://www.plazasanmiguel.com.pe:80/tiendas/mapa_interactivo_6102003.swf",
+  "author": "Plaza San Miguel (mall operator)",
+  "licence": "unknown / all rights reserved",
+  "date": "2003; archived 2005-01-23",
+  "what_it_shows": "Original archived vector file.",
+  "geometry_notes": "Source of the two PNG renders."
+ },
+ {
+  "file": "2026_osm_site_plan_metric.png",
+  "source_page_url": "https://www.openstreetmap.org/relation/6932724",
+  "image_url": null,
+  "author": "OpenStreetMap contributors; drawn locally",
+  "licence": "ODbL",
+  "date": "data 2026-12-28",
+  "what_it_shows": "Metric site plan with outline, courtyard, corridors, entrances, shops.",
+  "geometry_notes": "Building bbox 388.1 x 174.3 m."
+ },
+ {
+  "file": "2026_osm_building_and_courtyard_rings.json",
+  "source_page_url": "https://www.openstreetmap.org/relation/6932724",
+  "image_url": null,
+  "author": "OpenStreetMap contributors",
+  "licence": "ODbL",
+  "date": "data 2026-12-28",
+  "what_it_shows": "Outline and courtyard rings in metres.",
+  "geometry_notes": "Courtyard ring 139.8 x 79.4 m bbox, 3043 m2 before subtracting the 294 m2 island building."
+ },
+ {
+  "file": "1976_aerial_oblique_mall_first_stage.jpeg",
+  "source_page_url": "https://repositorio.usil.edu.pe/server/api/core/bitstreams/136514bb-fba8-44a5-a0da-12655975482c/content",
+  "image_url": null,
+  "author": "unknown; credited in thesis to Plaza San Miguel website",
+  "licence": "unknown / all rights reserved",
+  "date": "1976 per thesis caption",
+  "what_it_shows": "Oblique aerial of the original mall and parking.",
+  "geometry_notes": "Large flat Sears box joined to a low wing with open courts. Pre-expansion."
+ },
+ {
+  "file": "2018_drone_view_expansion_under_construction_cosapi.jpeg",
+  "source_page_url": "https://www.cosapi.com.pe/Upload/boletin/archivo/revista_cuadrilla_179.pdf",
+  "image_url": null,
+  "author": "COSAPI (Cuadrilla 179, p.3)",
+  "licence": "unknown / all rights reserved",
+  "date": "2018 (Jan-Sep issue)",
+  "what_it_shows": "Elevated view of the expansion block under construction.",
+  "geometry_notes": "Flat rectangular slab on a regular column grid beside a curved-front block."
+ },
+ {
+  "file": "2025pub_elevated_view_plaza_central_courtyard.jpg",
+  "source_page_url": "https://accep.org.pe/2025/02/19/plaza-san-miguel-creceria-5-este-ano-y-proyecta-una-ampliacion-de-1700-m2/",
+  "image_url": "https://accep.org.pe/wp-content/uploads/2025/02/images-2025-02-19T113950.427.jpeg",
+  "author": "unknown",
+  "licence": "unknown / all rights reserved",
+  "date": "published 2025-02-19; photo date unknown",
+  "what_it_shows": "Plaza Central from above.",
+  "geometry_notes": "Open sky, level-2 deck around an angular void to level 1, lift block, flat roofs with orange fascia, tall blank anchor wall."
+ },
+ {
+  "file": "2019pub_elevated_view_plaza_central.jpeg",
+  "source_page_url": "https://repositorio.usil.edu.pe/server/api/core/bitstreams/136514bb-fba8-44a5-a0da-12655975482c/content",
+  "image_url": null,
+  "author": "unknown; thesis credits Peru Retail",
+  "licence": "unknown / all rights reserved",
+  "date": "unknown (source article cited as 2019)",
+  "what_it_shows": "Plaza Central from a raised viewpoint.",
+  "geometry_notes": "Lift block with screen, level-2 walkways, blank anchor wall."
+ },
+ {
+  "file": "2016arch_elevated_view_universitaria_side_ripley_wong.jpg",
+  "source_page_url": "http://web.archive.org/web/2018/http://plazasanmiguel.com.pe/images/psm_web_nosotros_04.jpg",
+  "image_url": "http://plazasanmiguel.com.pe/images/psm_web_nosotros_04.jpg",
+  "author": "Plaza San Miguel (mall operator)",
+  "licence": "unknown / all rights reserved",
+  "date": "unknown; archived 2016-07-03",
+  "what_it_shows": "Ripley and Wong seen over the park and parking.",
+  "geometry_notes": "Pre-repaint facades; Ripley taller than the low mall wings."
+ },
+ {
+  "file": "plazasanmiguel_official_store_directory_by_corridor_2026.json",
+  "source_page_url": "https://plazasanmiguel.com.pe/brands",
+  "image_url": null,
+  "author": "Plaza San Miguel (mall operator)",
+  "licence": "unknown / all rights reserved",
+  "date": "retrieved 2026-12-28",
+  "what_it_shows": "Current stores grouped by corridor and level.",
+  "geometry_notes": "No coordinates."
+ }
+]

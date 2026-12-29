@@ -1,0 +1,13 @@
+*.hdr filter=lfs diff=lfs merge=lfs -text
+*.uasset filter=lfs diff=lfs merge=lfs -text
+*.umap filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+assets/materials/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+assets/materials/**/*.png filter=lfs diff=lfs merge=lfs -text
+assets/materials/**/*.exr filter=lfs diff=lfs merge=lfs -text
+assets/props/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+assets/props/**/*.png filter=lfs diff=lfs merge=lfs -text
+assets/props/**/*.exr filter=lfs diff=lfs merge=lfs -text
+assets/props/**/*.bin filter=lfs diff=lfs merge=lfs -text
+renders/*.png filter=lfs diff=lfs merge=lfs -text

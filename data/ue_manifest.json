@@ -1,0 +1,1389 @@
+{
+ "note": "Numbers the Unreal build is checked against -> data/ue_manifest.json. Run after every export: python tools/make_ue_manifest.py\nSource metres: x east, y north, z up. Expected Unreal centimetres: (100x, -100y, 100z). That mapping is UNVERIFIED until task U3 measures it.",
+ "status": "UNVERIFIED in Unreal",
+ "player": {
+  "capsule_radius_cm": 34,
+  "capsule_half_height_cm": 88,
+  "eye_height_cm": 170,
+  "walk_cm_s": 150,
+  "run_cm_s": 400,
+  "max_step_cm": 45,
+  "floor_angle_deg": 45
+ },
+ "player_start": {
+  "source_m": [
+   108,
+   25
+  ],
+  "ue_cm": [
+   10800,
+   -2500,
+   100.0
+  ],
+  "ue_yaw": -38.16
+ },
+ "goals": {
+  "courtyard": {
+   "source_m": [
+    199,
+    72
+   ],
+   "ue_cm": [
+    19900,
+    -7200,
+    0
+   ]
+  },
+  "north_boulevard": {
+   "source_m": [
+    193,
+    176
+   ],
+   "ue_cm": [
+    19300,
+    -17600,
+    0
+   ]
+  },
+  "shopping_center": {
+   "source_m": [
+    254.9535337714373,
+    284.4955998405396
+   ],
+   "ue_cm": [
+    25495.4,
+    -28449.6,
+    0
+   ]
+  }
+ },
+ "walk_route": {
+  "length_m": 255,
+  "source_m": [
+   [
+    106.0,
+    -8.0
+   ],
+   [
+    106.0,
+    -2.971
+   ],
+   [
+    106.0,
+    2.058
+   ],
+   [
+    106.006,
+    7.087
+   ],
+   [
+    106.17,
+    12.113
+   ],
+   [
+    106.502,
+    17.131
+   ],
+   [
+    107.731,
+    22.262
+   ],
+   [
+    110.803,
+    26.225
+   ],
+   [
+    114.338,
+    29.802
+   ],
+   [
+    117.63,
+    33.592
+   ],
+   [
+    120.077,
+    37.983
+   ],
+   [
+    123.151,
+    41.947
+   ],
+   [
+    127.137,
+    44.973
+   ],
+   [
+    132.311,
+    46.086
+   ],
+   [
+    137.278,
+    47.833
+   ],
+   [
+    141.162,
+    51.02
+   ],
+   [
+    144.851,
+    54.438
+   ],
+   [
+    148.447,
+    57.953
+   ],
+   [
+    152.006,
+    61.506
+   ],
+   [
+    155.564,
+    65.061
+   ],
+   [
+    159.168,
+    68.568
+   ],
+   [
+    163.22,
+    71.512
+   ],
+   [
+    168.414,
+    72.476
+   ],
+   [
+    173.443,
+    72.5
+   ],
+   [
+    178.471,
+    72.542
+   ],
+   [
+    183.447,
+    73.206
+   ],
+   [
+    188.264,
+    74.633
+   ],
+   [
+    192.773,
+    76.857
+   ],
+   [
+    197.944,
+    77.958
+   ],
+   [
+    202.933,
+    78.399
+   ],
+   [
+    201.359,
+    83.285
+   ],
+   [
+    198.635,
+    87.5
+   ],
+   [
+    197.205,
+    92.298
+   ],
+   [
+    196.772,
+    97.307
+   ],
+   [
+    194.817,
+    102.222
+   ],
+   [
+    193.113,
+    107.213
+   ],
+   [
+    193.0,
+    112.239
+   ],
+   [
+    193.0,
+    117.268
+   ],
+   [
+    193.0,
+    122.297
+   ],
+   [
+    193.0,
+    127.326
+   ],
+   [
+    193.0,
+    132.355
+   ],
+   [
+    193.0,
+    137.384
+   ],
+   [
+    193.0,
+    142.413
+   ],
+   [
+    193.0,
+    147.442
+   ],
+   [
+    193.0,
+    152.471
+   ],
+   [
+    192.951,
+    157.5
+   ],
+   [
+    191.789,
+    162.655
+   ],
+   [
+    188.969,
+    166.801
+   ],
+   [
+    185.525,
+    170.464
+   ],
+   [
+    181.974,
+    174.025
+   ],
+   [
+    178.418,
+    177.582
+   ]
+  ],
+  "ue_cm": [
+   [
+    10600.0,
+    800.0,
+    0
+   ],
+   [
+    10600.0,
+    297.1,
+    0
+   ],
+   [
+    10600.0,
+    -205.8,
+    0
+   ],
+   [
+    10600.6,
+    -708.7,
+    0
+   ],
+   [
+    10617.0,
+    -1211.3,
+    0
+   ],
+   [
+    10650.2,
+    -1713.1,
+    0
+   ],
+   [
+    10773.1,
+    -2226.2,
+    0
+   ],
+   [
+    11080.3,
+    -2622.5,
+    0
+   ],
+   [
+    11433.8,
+    -2980.2,
+    0
+   ],
+   [
+    11763.0,
+    -3359.2,
+    0
+   ],
+   [
+    12007.7,
+    -3798.3,
+    0
+   ],
+   [
+    12315.1,
+    -4194.7,
+    0
+   ],
+   [
+    12713.7,
+    -4497.3,
+    0
+   ],
+   [
+    13231.1,
+    -4608.6,
+    0
+   ],
+   [
+    13727.8,
+    -4783.3,
+    0
+   ],
+   [
+    14116.2,
+    -5102.0,
+    0
+   ],
+   [
+    14485.1,
+    -5443.8,
+    0
+   ],
+   [
+    14844.7,
+    -5795.3,
+    0
+   ],
+   [
+    15200.6,
+    -6150.6,
+    0
+   ],
+   [
+    15556.4,
+    -6506.1,
+    0
+   ],
+   [
+    15916.8,
+    -6856.8,
+    0
+   ],
+   [
+    16322.0,
+    -7151.2,
+    0
+   ],
+   [
+    16841.4,
+    -7247.6,
+    0
+   ],
+   [
+    17344.3,
+    -7250.0,
+    0
+   ],
+   [
+    17847.1,
+    -7254.2,
+    0
+   ],
+   [
+    18344.7,
+    -7320.6,
+    0
+   ],
+   [
+    18826.4,
+    -7463.3,
+    0
+   ],
+   [
+    19277.3,
+    -7685.7,
+    0
+   ],
+   [
+    19794.4,
+    -7795.8,
+    0
+   ],
+   [
+    20293.3,
+    -7839.9,
+    0
+   ],
+   [
+    20135.9,
+    -8328.5,
+    0
+   ],
+   [
+    19863.5,
+    -8750.0,
+    0
+   ],
+   [
+    19720.5,
+    -9229.8,
+    0
+   ],
+   [
+    19677.2,
+    -9730.7,
+    0
+   ],
+   [
+    19481.7,
+    -10222.2,
+    0
+   ],
+   [
+    19311.3,
+    -10721.3,
+    0
+   ],
+   [
+    19300.0,
+    -11223.9,
+    0
+   ],
+   [
+    19300.0,
+    -11726.8,
+    0
+   ],
+   [
+    19300.0,
+    -12229.7,
+    0
+   ],
+   [
+    19300.0,
+    -12732.6,
+    0
+   ],
+   [
+    19300.0,
+    -13235.5,
+    0
+   ],
+   [
+    19300.0,
+    -13738.4,
+    0
+   ],
+   [
+    19300.0,
+    -14241.3,
+    0
+   ],
+   [
+    19300.0,
+    -14744.2,
+    0
+   ],
+   [
+    19300.0,
+    -15247.1,
+    0
+   ],
+   [
+    19295.1,
+    -15750.0,
+    0
+   ],
+   [
+    19178.9,
+    -16265.5,
+    0
+   ],
+   [
+    18896.9,
+    -16680.1,
+    0
+   ],
+   [
+    18552.5,
+    -17046.4,
+    0
+   ],
+   [
+    18197.4,
+    -17402.5,
+    0
+   ],
+   [
+    17841.8,
+    -17758.2,
+    0
+   ]
+  ]
+ },
+ "escalators": [
+  {
+   "foot_m": [
+    214.90860238166846,
+    73.70523810146477
+   ],
+   "foot_ue_cm": [
+    21490.9,
+    -7370.5,
+    0
+   ],
+   "direction": [
+    0.9934523731690349,
+    -0.11424702291443903
+   ],
+   "ue_yaw": 6.56,
+   "run_m": 9.0,
+   "rise_m": 5.0,
+   "width_m": 1.55,
+   "evidence": "photos; position and size ESTIMATED"
+  },
+  {
+   "foot_m": [
+    215.09139761833154,
+    75.29476189853523
+   ],
+   "foot_ue_cm": [
+    21509.1,
+    -7529.5,
+    0
+   ],
+   "direction": [
+    0.9934523731690349,
+    -0.11424702291443903
+   ],
+   "ue_yaw": 6.56,
+   "run_m": 9.0,
+   "rise_m": 5.0,
+   "width_m": 1.55,
+   "evidence": "photos; position and size ESTIMATED"
+  },
+  {
+   "foot_m": [
+    84.5837055,
+    40.73460550000001
+   ],
+   "foot_ue_cm": [
+    8458.4,
+    -4073.5,
+    0
+   ],
+   "direction": [
+    -0.7071,
+    0.7071
+   ],
+   "ue_yaw": -135.0,
+   "run_m": 9.0,
+   "rise_m": 5.0,
+   "width_m": 1.55,
+   "evidence": "photos; position and size ESTIMATED"
+  },
+  {
+   "foot_m": [
+    81.46539449999999,
+    37.6162945
+   ],
+   "foot_ue_cm": [
+    8146.5,
+    -3761.6,
+    0
+   ],
+   "direction": [
+    -0.7071,
+    0.7071
+   ],
+   "ue_yaw": -135.0,
+   "run_m": 9.0,
+   "rise_m": 5.0,
+   "width_m": 1.55,
+   "evidence": "photos; position and size ESTIMATED"
+  },
+  {
+   "foot_m": [
+    132.705,
+    39.8
+   ],
+   "foot_ue_cm": [
+    13270.5,
+    -3980.0,
+    0
+   ],
+   "direction": [
+    0,
+    1
+   ],
+   "ue_yaw": -90.0,
+   "run_m": 9.0,
+   "rise_m": 5.0,
+   "width_m": 1.55,
+   "evidence": "photos; position and size ESTIMATED"
+  },
+  {
+   "foot_m": [
+    128.295,
+    39.8
+   ],
+   "foot_ue_cm": [
+    12829.5,
+    -3980.0,
+    0
+   ],
+   "direction": [
+    0,
+    1
+   ],
+   "ue_yaw": -90.0,
+   "run_m": 9.0,
+   "rise_m": 5.0,
+   "width_m": 1.55,
+   "evidence": "photos; position and size ESTIMATED"
+  }
+ ],
+ "lamps": [
+  {
+   "kind": "lamp",
+   "ue_cm": [
+    4600,
+    -18136.0,
+    0
+   ]
+  },
+  {
+   "kind": "lamp",
+   "ue_cm": [
+    7900,
+    -17997.0,
+    0
+   ]
+  },
+  {
+   "kind": "lamp",
+   "ue_cm": [
+    14500,
+    -17733.0,
+    0
+   ]
+  },
+  {
+   "kind": "lamp",
+   "ue_cm": [
+    17800,
+    -17255.0,
+    0
+   ]
+  },
+  {
+   "kind": "lamp",
+   "ue_cm": [
+    21100,
+    -17076.0,
+    0
+   ]
+  },
+  {
+   "kind": "lamp",
+   "ue_cm": [
+    24400,
+    -16924.0,
+    0
+   ]
+  },
+  {
+   "kind": "lamp",
+   "ue_cm": [
+    31000,
+    -16479.0,
+    0
+   ]
+  },
+  {
+   "kind": "lamp",
+   "ue_cm": [
+    34300,
+    -15909.0,
+    0
+   ]
+  },
+  {
+   "kind": "lamp",
+   "ue_cm": [
+    37600,
+    -15443.0,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    7400,
+    -600,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    7400,
+    -1800,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    7400,
+    -3000,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    9000,
+    -2600,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    9200,
+    -4400,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    10400,
+    -1400,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    10800,
+    -4400,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    11800,
+    -1400,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    11800,
+    -3000,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    12100,
+    -4600,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    13000,
+    -1400,
+    0
+   ]
+  },
+  {
+   "kind": "post",
+   "ue_cm": [
+    13400,
+    -2600,
+    0
+   ]
+  }
+ ],
+ "props_in_source": {
+  "tree": 41,
+  "palm": 16,
+  "lamp": 9,
+  "post": 12,
+  "pot": 81,
+  "table": 9,
+  "car": 167
+ },
+ "cameras": [
+  {
+   "name": "CAM_overview",
+   "source_m": [
+    70,
+    -120,
+    95
+   ],
+   "look_at_m": [
+    165,
+    65,
+    0
+   ],
+   "ue_cm": [
+    7000,
+    12000,
+    9500
+   ],
+   "ue_yaw": -62.82,
+   "ue_pitch": -24.55,
+   "lens_mm": 30,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_overview.png",
+   "photos": [
+    "references/aerial_plans/1976_aerial_oblique_mall_first_stage.jpeg",
+    "references/aerial_plans/2003_official_store_floor_plan_ground_level.png",
+    "references/aerial_plans/2003_official_store_floor_plan_legend.png",
+    "references/aerial_plans/2003_official_store_floor_plan_original.swf",
+    "references/aerial_plans/2016arch_elevated_view_universitaria_side_ripley_wong.jpg",
+    "references/aerial_plans/2018_drone_view_expansion_under_construction_cosapi.jpeg",
+    "references/aerial_plans/2019pub_elevated_view_plaza_central.jpeg",
+    "references/aerial_plans/2025pub_elevated_view_plaza_central_courtyard.jpg",
+    "references/aerial_plans/2026_osm_building_and_courtyard_rings.json",
+    "references/aerial_plans/2026_osm_site_plan_metric.png",
+    "references/aerial_plans/plazasanmiguel_official_store_directory_by_corridor_2026.json",
+    "references/falabella/01_drone_falabella_roof_terrace_forecourt_pub2021.jpg",
+    "references/falabella/02_drone_falabella_between_tower_ripley_blue_block_pub2021.jpg"
+   ]
+  },
+  {
+   "name": "CAM_la_marina",
+   "source_m": [
+    14,
+    -40,
+    21
+   ],
+   "look_at_m": [
+    66,
+    8,
+    10
+   ],
+   "ue_cm": [
+    1400,
+    4000,
+    2100
+   ],
+   "ue_yaw": -42.71,
+   "ue_pitch": -8.84,
+   "lens_mm": 30,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_la_marina.png",
+   "photos": [
+    "references/exterior/01_la_marina_frontage_elevated_by2025_hires.jpg",
+    "references/exterior/02_la_marina_frontage_elevated_by2025_wider_crop.jpg",
+    "references/falabella/04_la_marina_oblique_falabella_plazavea_pub2026.jpg"
+   ]
+  },
+  {
+   "name": "CAM_forecourt",
+   "source_m": [
+    101,
+    25,
+    1.7
+   ],
+   "look_at_m": [
+    76,
+    47,
+    4.2
+   ],
+   "ue_cm": [
+    10100,
+    -2500,
+    170.0
+   ],
+   "ue_yaw": -138.65,
+   "ue_pitch": 4.29,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_forecourt.png",
+   "photos": [
+    "references/forecourt_entrance/03_forecourt_arcade_front_2025.jpg",
+    "references/forecourt_entrance/13_arcade_paving_ceiling_hires_2025.jpg",
+    "references/vertical_circulation/01_drone_forecourt_stair_and_level2_gallery.jpg"
+   ]
+  },
+  {
+   "name": "CAM_ripley_stair",
+   "source_m": [
+    116,
+    24,
+    1.7
+   ],
+   "look_at_m": [
+    134,
+    43,
+    3.6
+   ],
+   "ue_cm": [
+    11600,
+    -2400,
+    170.0
+   ],
+   "ue_yaw": -46.55,
+   "ue_pitch": 4.15,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_ripley_stair.png",
+   "photos": [
+    "references/forecourt_entrance/04_arcade_escalator_ripley_2025.jpg",
+    "references/forecourt_entrance/05_escalator_stairs_ripley_door_2025.jpg",
+    "references/forecourt_entrance/10_arcade_columns_escalator_2026.jpg"
+   ]
+  },
+  {
+   "name": "CAM_escalators",
+   "source_m": [
+    205,
+    80,
+    1.7
+   ],
+   "look_at_m": [
+    221,
+    74,
+    2.8
+   ],
+   "ue_cm": [
+    20500,
+    -8000,
+    170.0
+   ],
+   "ue_yaw": 20.56,
+   "ue_pitch": 3.68,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_escalators.png",
+   "photos": [
+    "references/vertical_circulation/05_top_of_twin_escalators_level2_looking_west.jpg",
+    "references/vertical_circulation/09_sheet_2022_walk_vertical_elements.jpg",
+    "references/courtyard_interior/17_open_air_escalator_night.jpg"
+   ]
+  },
+  {
+   "name": "CAM_boulevard",
+   "source_m": [
+    250,
+    176,
+    1.7
+   ],
+   "look_at_m": [
+    130,
+    180,
+    7
+   ],
+   "ue_cm": [
+    25000,
+    -17600,
+    170.0
+   ],
+   "ue_yaw": -178.09,
+   "ue_pitch": 2.53,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_boulevard.png",
+   "photos": [
+    "references/cineplanet_boulevard/01_boulevard_west_view_amphitheatre_coney_2022-05.jpg",
+    "references/cineplanet_boulevard/03_boulevard_west_view_restaurant_block_2021-11.jpg",
+    "references/exterior/09_boulevard_mantaro_fair_axis_2022.jpg"
+   ]
+  },
+  {
+   "name": "CAM_courtyard",
+   "source_m": [
+    226,
+    77,
+    1.7
+   ],
+   "look_at_m": [
+    185,
+    84,
+    4.5
+   ],
+   "ue_cm": [
+    22600,
+    -7700,
+    170.0
+   ],
+   "ue_yaw": -170.31,
+   "ue_pitch": 3.85,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_courtyard.png",
+   "photos": [
+    "references/courtyard_interior/02_courtyard_axis_void_planters_ripley_2021.jpg",
+    "references/courtyard_interior/04_mall_street_two_retail_levels_2025.jpg",
+    "references/courtyard_centre/04_under_deck_shops_and_seating_day.jpg"
+   ]
+  },
+  {
+   "name": "CAM_restaurant_deck",
+   "source_m": [
+    234,
+    146,
+    6.7
+   ],
+   "look_at_m": [
+    165,
+    147,
+    6.5
+   ],
+   "ue_cm": [
+    23400,
+    -14600,
+    670.0
+   ],
+   "ue_yaw": -179.17,
+   "ue_pitch": -0.17,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_restaurant_deck.png",
+   "photos": [
+    "references/food_restaurants/01_plaza_a_la_carta_tanta_segundo_muelle_front.jpg",
+    "references/food_restaurants/03_plaza_a_la_carta_deck_looking_to_lucio_2022.jpg"
+   ]
+  },
+  {
+   "name": "CAM_gallery",
+   "source_m": [
+    196.5,
+    104,
+    6.7
+   ],
+   "look_at_m": [
+    190,
+    66,
+    4.2
+   ],
+   "ue_cm": [
+    19650.0,
+    -10400,
+    670.0
+   ],
+   "ue_yaw": 99.71,
+   "ue_pitch": -3.71,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_gallery.png",
+   "photos": [
+    "references/courtyard_interior/03_open_air_mall_street_from_level2_2026.jpg",
+    "references/courtyard_interior/05_upper_gallery_railing_open_void.jpg",
+    "references/vertical_circulation/08_level2_galleries_pionier_side_night_2026.jpg"
+   ]
+  },
+  {
+   "name": "CAM_shopping_center",
+   "source_m": [
+    324,
+    334,
+    11
+   ],
+   "look_at_m": [
+    290,
+    296,
+    4
+   ],
+   "ue_cm": [
+    32400,
+    -33400,
+    1100
+   ],
+   "ue_yaw": 131.82,
+   "ue_pitch": -7.82,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_shopping_center.png",
+   "photos": [
+    "references/shopping_center_san_miguel/01_drone_ne_corner_entrance_close_2023.jpg",
+    "references/shopping_center_san_miguel/02_drone_ne_corner_roof_and_lamar_2023.jpg",
+    "references/shopping_center_san_miguel/03_street_level_ne_corner_entrance_2021.jpg"
+   ]
+  },
+  {
+   "name": "CAM_gap",
+   "source_m": [
+    232,
+    218,
+    15
+   ],
+   "look_at_m": [
+    284,
+    238,
+    0
+   ],
+   "ue_cm": [
+    23200,
+    -21800,
+    1500
+   ],
+   "ue_yaw": -21.04,
+   "ue_pitch": -15.07,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_gap.png",
+   "photos": [
+    "references/shopping_center_san_miguel/05_chamaya_facade_view_south_to_plaza_2026.jpg",
+    "references/shopping_center_san_miguel/08_chamaya_south_end_route_to_boulevard_2026.jpg",
+    "references/boulevard_and_gap/01_sheet_2022_walk_behind_the_mall.jpg"
+   ]
+  },
+  {
+   "name": "CAM_amphitheatre",
+   "source_m": [
+    131,
+    176,
+    3.2
+   ],
+   "look_at_m": [
+    112,
+    179,
+    0.3
+   ],
+   "ue_cm": [
+    13100,
+    -17600,
+    320.0
+   ],
+   "ue_yaw": -171.03,
+   "ue_pitch": -8.57,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_amphitheatre.png",
+   "photos": [
+    "references/cineplanet_boulevard/09_amphitheatre_sunken_stage_2022.jpg",
+    "references/cineplanet_boulevard/10_boulevard_2019_amphitheatre.jpg",
+    "references/exterior/06_boulevard_mantaro_sunken_seating_2021.jpg"
+   ]
+  },
+  {
+   "name": "CAM_coney",
+   "source_m": [
+    250,
+    163,
+    1.7
+   ],
+   "look_at_m": [
+    290,
+    176,
+    4.5
+   ],
+   "ue_cm": [
+    25000,
+    -16300,
+    170.0
+   ],
+   "ue_yaw": -18.0,
+   "ue_pitch": 3.81,
+   "lens_mm": 24,
+   "sensor_mm": 36,
+   "blender_still": "renders/v3_day_coney.png",
+   "photos": [
+    "references/parking_neighbours/01_coney_park_boulevard_entrance_red_by2024-12.jpg",
+    "references/parking_neighbours/04_coney_park_corner_from_boulevard_blue_2022-07.jpg",
+    "references/video_walkthroughs/11_boulevard_mantaro_elevated_view_coney_park_2021.jpg"
+   ]
+  }
+ ],
+ "landmarks": [
+  {
+   "node": "LOGO_cineplanet PRIME",
+   "source_m": [
+    84.221,
+    170.99,
+    19.0
+   ],
+   "ue_cm": [
+    8422.1,
+    -17099.0,
+    1900.0
+   ]
+  },
+  {
+   "node": "LOGO_KFC",
+   "source_m": [
+    34.289,
+    1.66,
+    7.0
+   ],
+   "ue_cm": [
+    3428.9,
+    -166.0,
+    700.0
+   ]
+  },
+  {
+   "node": "LOGO_RAYMI STORE",
+   "source_m": [
+    171.051,
+    161.56,
+    8.8
+   ],
+   "ue_cm": [
+    17105.1,
+    -16156.0,
+    880.0
+   ]
+  },
+  {
+   "node": "LOGO_MAYBELLINE",
+   "source_m": [
+    199.79,
+    100.233,
+    3.8
+   ],
+   "ue_cm": [
+    19979.0,
+    -10023.3,
+    380.0
+   ]
+  },
+  {
+   "node": "LOGO_PICCADILLY",
+   "source_m": [
+    161.531,
+    93.41,
+    3.8
+   ],
+   "ue_cm": [
+    16153.1,
+    -9341.0,
+    380.0
+   ]
+  },
+  {
+   "node": "LOGO_Ecco",
+   "source_m": [
+    206.26,
+    71.7,
+    3.8
+   ],
+   "ue_cm": [
+    20626.0,
+    -7170.0,
+    380.0
+   ]
+  },
+  {
+   "node": "LOGO_ADIDAS ORIGINAL’S",
+   "source_m": [
+    188.709,
+    139.72,
+    3.8
+   ],
+   "ue_cm": [
+    18870.9,
+    -13972.0,
+    380.0
+   ]
+  },
+  {
+   "node": "LOGO_NM VIAJES EXPRESS",
+   "source_m": [
+    280.322,
+    57.97,
+    8.8
+   ],
+   "ue_cm": [
+    28032.2,
+    -5797.0,
+    880.0
+   ]
+  },
+  {
+   "node": "LOGO_Pandero Casa",
+   "source_m": [
+    154.608,
+    101.09,
+    3.8
+   ],
+   "ue_cm": [
+    15460.8,
+    -10109.0,
+    380.0
+   ]
+  },
+  {
+   "node": "LOGO_SHAWARMASS",
+   "source_m": [
+    183.95,
+    46.467,
+    3.8
+   ],
+   "ue_cm": [
+    18395.0,
+    -4646.7,
+    380.0
+   ]
+  },
+  {
+   "node": "LOGO_MBO",
+   "source_m": [
+    282.9,
+    67.029,
+    8.8
+   ],
+   "ue_cm": [
+    28290.0,
+    -6702.9,
+    880.0
+   ]
+  }
+ ],
+ "glb": {
+  "file": "export/PlazaSanMiguel.glb",
+  "nodes": 3812,
+  "meshes": 1713,
+  "materials": 331,
+  "images": 359,
+  "static_part_bounds_m": {
+   "min": [
+    -74.93,
+    -74.94,
+    -1.8
+   ],
+   "max": [
+    504.87,
+    384.0,
+    30
+   ]
+  }
+ },
+ "names": {
+  "PSM_": "building part: PSM_<material>_<part>_<50 m tile x>_<tile y>",
+  "ESC_": "escalator parts",
+  "LOGO_": "transparent logo picture",
+  "PLATE_": "sign backing",
+  "SIGN_": "solid letters",
+  "I_": "placed prop (tree, palm, lamp, car, pot, table)"
+ },
+ "no_collision": [
+  "LOGO_",
+  "PLATE_",
+  "SIGN_",
+  "leaf",
+  "letters",
+  "lampglow",
+  "shoplight",
+  "passglow"
+ ],
+ "translucent": [
+  "PSM_glass",
+  "PSM_clearglass",
+  "PSM_rail"
+ ]
+}

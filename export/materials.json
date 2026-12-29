@@ -1,0 +1,344 @@
+{
+ "PSM_wall": {
+  "paint": "#ECE6DA",
+  "texture": "wall_white_plaster",
+  "tile_m": 2.5,
+  "paint_strength": 0.75
+ },
+ "PSM_wall3": {
+  "paint": "#E6DFD0",
+  "texture": "wall_white_plaster",
+  "tile_m": 2.5,
+  "paint_strength": 0.75
+ },
+ "PSM_column": {
+  "paint": "#8D9298",
+  "texture": "wall_light_concrete",
+  "tile_m": 2,
+  "paint_strength": 0.5
+ },
+ "PSM_signA": {
+  "paint": "#17181B",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_signB": {
+  "paint": "#A3202A",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_signC": {
+  "paint": "#1F3A70",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_signD": {
+  "paint": "#EDEAE3",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_floor": {
+  "paint": "#D9D3C6",
+  "texture": "floor_cream_tile",
+  "tile_m": 1.8,
+  "paint_strength": 0.4
+ },
+ "PSM_cream": {
+  "paint": "#E8DFCB",
+  "texture": "floor_cream_tile",
+  "tile_m": 1.8,
+  "paint_strength": 0.4
+ },
+ "PSM_canopy": {
+  "paint": "#F0ECE4",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 3,
+  "paint_strength": 0.85
+ },
+ "PSM_orange": {
+  "paint": "#D55200",
+  "texture": "wall_orange_parapet_paint",
+  "tile_m": 2,
+  "paint_strength": 0.95
+ },
+ "PSM_roof": {
+  "paint": "#A6A49E",
+  "texture": "sidewalk_concrete",
+  "tile_m": 3,
+  "paint_strength": 0.4
+ },
+ "PSM_neighbour": {
+  "paint": "#CFC8BA",
+  "texture": "wall_light_concrete",
+  "tile_m": 3,
+  "paint_strength": 0.55
+ },
+ "PSM_sc": {
+  "paint": "#F1EEE6",
+  "texture": "wall_white_plaster",
+  "tile_m": 2.5,
+  "paint_strength": 0.8
+ },
+ "PSM_ground": {
+  "paint": "#A9A69E",
+  "texture": "sidewalk_concrete",
+  "tile_m": 2.5,
+  "paint_strength": 0.3
+ },
+ "PSM_road": {
+  "paint": "#47484B",
+  "texture": "road_asphalt",
+  "tile_m": 7,
+  "paint_strength": 0.85
+ },
+ "PSM_paving": {
+  "paint": "#A98672",
+  "texture": "paving_red_brick",
+  "tile_m": 2.2,
+  "paint_strength": 0.35
+ },
+ "PSM_tile": {
+  "paint": "#C49A78",
+  "texture": "floor_tan_wood_plank_tile",
+  "tile_m": 2,
+  "paint_strength": 0.55
+ },
+ "PSM_darktile": {
+  "paint": "#5A5C5E",
+  "texture": "floor_dark_grey_tile",
+  "tile_m": 1.8,
+  "paint_strength": 0.4
+ },
+ "PSM_tower": {
+  "paint": "#ECEAE4",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 4,
+  "paint_strength": 0.85
+ },
+ "PSM_ripley": {
+  "paint": "#9C4322",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 4,
+  "paint_strength": 0.95
+ },
+ "PSM_blue": {
+  "paint": "#123F80",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 4,
+  "paint_strength": 0.96
+ },
+ "PSM_white": {
+  "paint": "#F1EFEA",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 4,
+  "paint_strength": 0.85
+ },
+ "PSM_greybase": {
+  "paint": "#6E737A",
+  "texture": "wall_light_concrete",
+  "tile_m": 3,
+  "paint_strength": 0.6
+ },
+ "PSM_brown": {
+  "paint": "#6A321A",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 3,
+  "paint_strength": 0.95
+ },
+ "PSM_pale": {
+  "paint": "#CFCBC2",
+  "texture": "kerb_concrete",
+  "tile_m": 2,
+  "paint_strength": 0.35
+ },
+ "PSM_herring": {
+  "paint": "#70767A",
+  "texture": "paving_grey_herringbone",
+  "tile_m": 1.6,
+  "paint_strength": 0.3
+ },
+ "PSM_grass": {
+  "paint": "#6E8F3C",
+  "texture": "grass_lawn",
+  "tile_m": 2,
+  "paint_strength": 0.3
+ },
+ "PSM_soil": {
+  "paint": "#5A4330",
+  "texture": "planter_soil",
+  "tile_m": 1,
+  "paint_strength": 0
+ },
+ "PSM_green": {
+  "paint": "#3F7A46",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_navy": {
+  "paint": "#14264A",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_ochre": {
+  "paint": "#8A5A22",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 3,
+  "paint_strength": 0.93
+ },
+ "PSM_stonebeige": {
+  "paint": "#C9BDA4",
+  "texture": "wall_light_concrete",
+  "tile_m": 3,
+  "paint_strength": 0.5
+ },
+ "PSM_convred": {
+  "paint": "#8E2B30",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 3,
+  "paint_strength": 0.93
+ },
+ "PSM_lime": {
+  "paint": "#86B81E",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_magenta": {
+  "paint": "#B82C70",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_conblue": {
+  "paint": "#1E56A0",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_conyellow": {
+  "paint": "#E8B50C",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_signblank": {
+  "paint": "#D5CFC3",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_gold": {
+  "paint": "#C8871A",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_skyblue": {
+  "paint": "#4FA9D2",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_curtain": {
+  "paint": "#2C3F66",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_teal": {
+  "paint": "#2E8C86",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_screen": {
+  "paint": "#E9861A",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_hedge": {
+  "paint": "#55752F",
+  "texture": "grass_lawn",
+  "tile_m": 0.8,
+  "paint_strength": 0.35
+ },
+ "PSM_sandpave": {
+  "paint": "#B0966E",
+  "texture": "paving_red_brick",
+  "tile_m": 2.2,
+  "paint_strength": 0.6
+ },
+ "PSM_greypave": {
+  "paint": "#73777B",
+  "texture": "paving_red_brick",
+  "tile_m": 2.2,
+  "paint_strength": 0.75
+ },
+ "PSM_shopwall": {
+  "paint": "#F2EFE8",
+  "texture": "wall_white_plaster",
+  "tile_m": 2.5,
+  "paint_strength": 0.8
+ },
+ "PSM_goodsA": {
+  "paint": "#B08A62",
+  "texture": "wood_goods",
+  "tile_m": 0.8,
+  "paint_strength": 0.55
+ },
+ "PSM_goodsB": {
+  "paint": "#D8D4CC",
+  "texture": "fabric_shop",
+  "tile_m": 0.5,
+  "paint_strength": 0.5
+ },
+ "PSM_goodsC": {
+  "paint": "#5C6B7E",
+  "texture": "fabric_shop",
+  "tile_m": 0.5,
+  "paint_strength": 0.75
+ },
+ "PSM_handrail": {
+  "paint": "#17171A",
+  "texture": "rubber_black",
+  "tile_m": 0.4,
+  "paint_strength": 0.6
+ },
+ "PSM_escstep": {
+  "paint": "#3C4043",
+  "texture": "metal_brushed_steel",
+  "tile_m": 0.4,
+  "paint_strength": 0.6
+ },
+ "PSM_escedge": {
+  "paint": "#E0B01E",
+  "texture": "cladding_smooth_painted_panel",
+  "tile_m": 2,
+  "paint_strength": 0.96
+ },
+ "PSM_frame": {
+  "paint": "#222426",
+  "texture": "metal_dark_frame",
+  "tile_m": 1,
+  "paint_strength": 0.5
+ },
+ "PSM_metal": {
+  "paint": "#8E9296",
+  "texture": "metal_brushed_steel",
+  "tile_m": 1,
+  "paint_strength": 0.3
+ },
+ "PSM_bark": {
+  "paint": "#8C8272",
+  "texture": "bark_tree",
+  "tile_m": 0.7,
+  "paint_strength": 0.45
+ }
+}

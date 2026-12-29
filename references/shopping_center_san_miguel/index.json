@@ -1,0 +1,101 @@
+[
+ {
+  "file": "01_drone_ne_corner_entrance_close_2023.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=qxWPA862kKs",
+  "image_url": "https://i.ytimg.com/vi/qxWPA862kKs/maxres1.jpg",
+  "author": "Joao Tena (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2023-07-07",
+  "what_it_shows": "Drone view of the curved corner entrance, both adjoining facades and roof.",
+  "geometry_notes": "Two shop floors plus parapet. Curved white corner split by a full-height opening; level 2 balcony visible inside. Round roof drum with metal frame behind the sign. Projecting glazed boxes on level 2.",
+  "how_identified": "Building sign reads SHOPPING CENTER SAN MIGUEL. Looks west along Av. La Mar, so this is the NE corner (La Mar / Calle Napo)."
+ },
+ {
+  "file": "02_drone_ne_corner_roof_and_lamar_2023.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=qxWPA862kKs",
+  "image_url": "https://i.ytimg.com/vi/qxWPA862kKs/maxresdefault.jpg",
+  "author": "Joao Tena (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2023-07-07",
+  "what_it_shows": "Wider drone view with roof, Av. La Mar with median, and parking.",
+  "geometry_notes": "Mostly flat roof, taller white blocks toward the rear/south. Round drum partly open or uncovered. Diagonal parking on both visible streets.",
+  "how_identified": "Building sign reads SHOPPING CENTER SAN MIGUEL."
+ },
+ {
+  "file": "03_street_level_ne_corner_entrance_2021.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=P_rVkGUMkbo",
+  "image_url": "https://i.ytimg.com/vi/P_rVkGUMkbo/maxres1.jpg",
+  "author": "WalkingPe (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2021-11-04",
+  "what_it_shows": "Eye-level view of the corner entrance.",
+  "geometry_notes": "ESTIMATE from eye level: sign panels reach about 9-10 m. Yellow 3D letters, blue SAN MIGUEL, four coloured icon tiles. Dark roll-up gate/lintel between white piers, planters, entry almost level with the pavement.",
+  "how_identified": "Building sign reads SHOPPING CENTER SAN MIGUEL."
+ },
+ {
+  "file": "04_nw_corner_and_chamaya_facade_2022.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=XUCtH35Tooc",
+  "image_url": "https://i.ytimg.com/vi/XUCtH35Tooc/maxres2.jpg",
+  "author": "RutaPerú (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2022-05-23",
+  "what_it_shows": "NW corner with the Calle Chamaya facade running right.",
+  "geometry_notes": "Two floors. Repeating glazed boxes project over awnings and small ground shops; orange-brown columns. Taller plain corner block and another raised block along the roof.",
+  "how_identified": "Matches the orange columns and boxes of image 05 and the OSM street layout; the name sign is not visible."
+ },
+ {
+  "file": "05_chamaya_facade_view_south_to_plaza_2026.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=z-DEgF4NdAQ",
+  "image_url": "https://i.ytimg.com/vi/z-DEgF4NdAQ/maxres1.jpg",
+  "author": "24 Horas (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2026-12-16",
+  "what_it_shows": "Calle Chamaya looking south: this building on the left, Coney and the orange-banded mall at the end.",
+  "geometry_notes": "Straight sight line to Plaza San Miguel. Two traffic lanes with parking on both sides. TV graphics cover the lower part.",
+  "how_identified": "A second frame of this video shows the facade opposite the Santander Consumer (formerly CrediScotia) corner, mapped in OSM west of Chamaya."
+ },
+ {
+  "file": "07_chamaya_shop_bays_awnings_night_2026.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=fzYq1h6NjH8",
+  "image_url": "https://i.ytimg.com/vi/fzYq1h6NjH8/maxresdefault.jpg",
+  "author": "RPP Noticias (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2026-12-16",
+  "what_it_shows": "Closed ground-floor shops at night: Tecnico Celular, iWorldPeru.",
+  "geometry_notes": "Two shops between each pair of columns. ESTIMATE: column spacing about 5 m, each shop about 2.5 m wide. Roller shutters, sloping awnings. A sign reads TIENDA: 168.",
+  "how_identified": "Same columns, boxes and awnings as 04/05; 24 Horas and Buenos Dias Peru place the robbed shop in the shopping center."
+ },
+ {
+  "file": "08_chamaya_south_end_route_to_boulevard_2026.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=EQtZtWdzsyc",
+  "image_url": "https://i.ytimg.com/vi/EQtZtWdzsyc/maxres1.jpg",
+  "author": "Buenos Días Perú (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2026-12-16",
+  "what_it_shows": "ROUTE image (left panel): south end of Calle Chamaya toward Coney and the mall.",
+  "geometry_notes": "Planted island with trees on the left, parking, two-storey frontage on the right, mall across the end of the street.",
+  "how_identified": "Same Coney sign and orange-banded mall as 05. Shows the route, not clearly this building."
+ },
+ {
+  "file": "09_interior_shopfront_42m2_ground_floor.jpg",
+  "source_page_url": "https://urbania.pe/inmueble/clasificado/alcllcin-alquiler-de-local-comercial-en-san-miguel-lima-151202198",
+  "image_url": "https://img10.naventcdn.com/avisos/111/01/51/20/21/98/1200x1200/1635742736.jpg",
+  "author": "Inmobiliaria Crew (listing publisher)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; listing published about 2026-10-06",
+  "what_it_shows": "Ground-floor clothes shop (frank olivier) and jewellery stall seen from the circulation area.",
+  "geometry_notes": "Frameless glass front, white column, cream tiles with grey bands and dark diamonds. Listing: 42 m2, first floor, next to the main entrance.",
+  "how_identified": "Listing names Shopping Center San Miguel, Av. La Mar 2271/2275; floor pattern matches 01."
+ },
+ {
+  "file": "10_interior_small_stall_9m2_2023.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=qxWPA862kKs",
+  "image_url": "https://i.ytimg.com/vi/qxWPA862kKs/maxres3.jpg",
+  "author": "Joao Tena (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2023-07-07",
+  "what_it_shows": "Phone-accessory stall with glass counters.",
+  "geometry_notes": "Video description gives 9 m2 for the unit on sale; assumed to be this stall. Glass partitions to the neighbours.",
+  "how_identified": "Same video as 01/02, whose description names the centre and address."
+ }
+]

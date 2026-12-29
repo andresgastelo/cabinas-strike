@@ -1,0 +1,1975 @@
+{
+ "source": "https://plazasanmiguel.com.pe/brands",
+ "retrieved": "2026-12-28",
+ "rights": "Trademarks of their owners. Private reference use only; do not publish.",
+ "stores": [
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/adidas_logo.jpg",
+   "name": "ADIDAS",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "adidas.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/64",
+   "name": "ADIDAS ORIGINAL’S",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "adidas-originals.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/229",
+   "name": "ARAMIS KIDS",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "aramis-kids.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/231",
+   "name": "ARUMA",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "aruma.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/417",
+   "name": "ATARASHII",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "atarashii.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/autollave.png",
+   "name": "AUTOLLAVE",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "autollave.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/35",
+   "name": "AZALEIA",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "azaleia.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/addel.png",
+   "name": "Addel",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "addel.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/adidas_kids_logo.jpg",
+   "name": "Adidas Kids",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "adidas-kids.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/american_web.png",
+   "name": "American Eagle",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "american-eagle.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/logo_arezzo.png",
+   "name": "Arezzo",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "arezzo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/418",
+   "name": "Asics",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "asics.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/BBC_logo.png",
+   "name": "BABY CLUB CHIC",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "baby-club-chic.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/203.png",
+   "name": "BABY INFANTI STORE",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "baby-infanti-store.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/109",
+   "name": "BALIQ",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "baliq.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/banco_falabella.png",
+   "name": "BANCO FALABELLA",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "banco-falabella.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/19",
+   "name": "BARLETTO",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "barletto.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/36",
+   "name": "BATA",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "bata.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/232",
+   "name": "BATH & BODY WORKS",
+   "location": "Plaza central, 1er nivel",
+   "file": "bath-body-works.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/BBVA_logo.png",
+   "name": "BBVA",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "bbva.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/bcp_logo.png",
+   "name": "BCP",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "bcp.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/264",
+   "name": "BE!  SMART",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "be-smart.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/beauty_pacific_logo_web.jpg",
+   "name": "BEAUTY PACIFIC",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "beauty-pacific.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/209",
+   "name": "BEMBOS",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "bembos.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/189",
+   "name": "BEMBOS FC",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "bembos-fc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/bibi_logo.png",
+   "name": "BIBI",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "bibi.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/bitel_logo.png",
+   "name": "BITEL CAC",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "bitel-cac.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/20",
+   "name": "BOBA STATION",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "boba-station.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/38",
+   "name": "BRUNO FERRINI",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "bruno-ferrini.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/13",
+   "name": "BUBBA BAGS",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "bubba-bags.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/190",
+   "name": "BURGER KING FC",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "burger-king-fc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/BYD_Mesa_de_trabajo_1.png",
+   "name": "BYD",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "byd.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/baby_mania_logo__2.jpg",
+   "name": "Baby Manía",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "baby-mania.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/bambu_lab_logo.png",
+   "name": "Bambu Lab",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "bambu-lab.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/barber.png",
+   "name": "Barber X",
+   "location": "Zona Express, sótano 1",
+   "file": "barber-x.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/410",
+   "name": "Bembos snack",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "bembos-snack.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/beso_freances_logo.png",
+   "name": "Beso Frances",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "beso-frances.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/bitel_modulo_.png",
+   "name": "Bitel Módulo",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "bitel-modulo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/blossom_web.jpg",
+   "name": "Blossom",
+   "location": "Zona Express, sótano 1",
+   "file": "blossom.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/bobocha_logo.png",
+   "name": "Bobocha",
+   "location": null,
+   "file": "bobocha.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/logos_brincalandia_logo.jpg",
+   "name": "Brincalandia",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "brincalandia.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/129",
+   "name": "CAFFARENA",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "caffarena.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/calimod.jpg",
+   "name": "CALIMOD",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "calimod.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/130",
+   "name": "CALVIN KLEIN",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "calvin-klein.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/131",
+   "name": "CAMILA VIALI",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "camila-viali.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/93",
+   "name": "CASA & IDEAS",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "casa-ideas.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/132",
+   "name": "CAT",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "cat.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/65",
+   "name": "CENTRAL SPORT",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "central-sport.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/210",
+   "name": "CHILIS",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "chilis.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/191",
+   "name": "CHINA WOK FC",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "china-wok-fc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/82",
+   "name": "CINE PLANET",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "cine-planet.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/cineplanet_logo.png",
+   "name": "CINE PLANET PRIME",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "cine-planet-prime.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/21",
+   "name": "CINNABON",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "cinnabon.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/claro_logo.png",
+   "name": "CLARO",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "claro.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/399",
+   "name": "CLAUDIA CUPCAKES",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "claudia-cupcakes.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/colloky_logo.png",
+   "name": "COLLOKY",
+   "location": "Plaza central, 2do nivel",
+   "file": "colloky.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/columbia_logo.png",
+   "name": "COLUMBIA",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "columbia.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/84",
+   "name": "CONEY ACTIVE",
+   "location": "Torre de tiendas Riva Agüero, 4to nivel",
+   "file": "coney-active.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/85",
+   "name": "CONEY PARK",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "coney-park.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/401",
+   "name": "CONVERSE",
+   "location": "Plaza central, 1er nivel",
+   "file": "converse.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/266",
+   "name": "COOLBOX",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "coolbox.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/cordano_logo.png",
+   "name": "CORDANO",
+   "location": "Zona Express, sótano 1",
+   "file": "cordano.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/bowling_logo.png",
+   "name": "COSMIC BOWLING",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "cosmic-bowling.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/14",
+   "name": "CREPIER",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "crepier.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/15",
+   "name": "CREPIER STORES",
+   "location": "Plaza central, 2do nivel",
+   "file": "crepier-stores.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/56",
+   "name": "CRISOL",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "crisol.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/41",
+   "name": "CROCS",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "crocs.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/calidda_logo_.jpg",
+   "name": "Calidda",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "calidda.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/cabron_lucha.png",
+   "name": "Carbón de la Lucha",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "carbon-de-la-lucha.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/364",
+   "name": "Claro Módulo",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "claro-modulo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/cuylogo.jpg",
+   "name": "Cuy Games",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "cuy-games.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/398",
+   "name": "D'MUJERES",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "d-mujeres.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/data_web.png",
+   "name": "DATACELL",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "datacell.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/dbs_logo.jpg",
+   "name": "DBS Beauty Store",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "dbs-beauty-store.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/22",
+   "name": "DELICASS",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "delicass.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/392",
+   "name": "DERMASHOP",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "dermashop.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/397",
+   "name": "DESPEGAR",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "despegar.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/258",
+   "name": "DHL",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "dhl.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/171",
+   "name": "DIM SUM EXPRESS",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "dim-sum-express.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/372",
+   "name": "DJI",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "dji.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/135",
+   "name": "DOCKERS",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "dockers.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/donmamino_Mesa_de_trabajo_1.png",
+   "name": "DON MAMINO",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "don-mamino.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/don_2.jpg",
+   "name": "DON SALAZAR",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "don-salazar.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/23",
+   "name": "DUNKIN DONUTS",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "dunkin-donuts.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/dermotienda.png",
+   "name": "Dermotienda",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "dermotienda.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/390",
+   "name": "Direct TV",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "direct-tv.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/dollarcity.png",
+   "name": "Dollarcity",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "dollarcity.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/logo_dreame_.jpg",
+   "name": "Dreame",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "dreame.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/381",
+   "name": "Drimer",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "drimer.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/dunkin_modulo.jpg",
+   "name": "Dunkin Módulo",
+   "location": null,
+   "file": "dunkin-modulo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/duo.jpg",
+   "name": "Duograph",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "duograph.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/detalos_logo.png",
+   "name": "DÉTALOS",
+   "location": "Zona Express, sótano 1",
+   "file": "detalos.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/42",
+   "name": "ECCO",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "ecco.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/211",
+   "name": "EDO",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "edo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/87",
+   "name": "EL BAUL DE ANTONIA",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "el-baul-de-antonia.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/259",
+   "name": "ENTEL",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "entel.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/Frame_37.jpg",
+   "name": "ENTEL",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "entel.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/268",
+   "name": "ENTEL CAC",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "entel-cac.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/236",
+   "name": "ESIKA",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "esika.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/eureka.png",
+   "name": "EUREKA",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "eureka.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/181",
+   "name": "EYES ILLUSION",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "eyes-illusion.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/288",
+   "name": "FALABELLA",
+   "location": "Plaza central, 1er nivel",
+   "file": "falabella.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/43",
+   "name": "FASENI",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "faseni.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/237",
+   "name": "FASHION TV",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "fashion-tv.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/67",
+   "name": "FOOTLOOSE",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "footloose.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/freh_logo_1.jpg",
+   "name": "FREH",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "freh.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/212",
+   "name": "FRIDAY'S",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "friday-s.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/frutix_nuevo_logo.jpg",
+   "name": "FRUTIX",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "frutix.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/fabulandia.jpg",
+   "name": "Fabulandia",
+   "location": null,
+   "file": "fabulandia.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/375",
+   "name": "Franqueza",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "franqueza.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/freezy_1.jpg",
+   "name": "FreezyDerm",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "freezyderm.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/gales_logo.png",
+   "name": "GALES BY ANI",
+   "location": "Plaza central, 1er nivel",
+   "file": "gales-by-ani.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/138",
+   "name": "GAP",
+   "location": "Plaza central, 1er nivel",
+   "file": "gap.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/24",
+   "name": "GELATERIA LARITZA D`",
+   "location": "Plaza central, 1er nivel",
+   "file": "gelateria-laritza-d.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/182",
+   "name": "GMO",
+   "location": "Plaza central, 1er nivel",
+   "file": "gmo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/184",
+   "name": "GRANDVISION BY ECONOLENTES",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "grandvision-by-econolentes.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/139",
+   "name": "GUESS",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "guess.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/140",
+   "name": "GZUCK",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "gzuck.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/1_ganaboom_.png",
+   "name": "Ganaboom",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "ganaboom.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/gelarti_logo.jpg",
+   "name": "Gelarti",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "gelarti.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/gemuuu.jpg",
+   "name": "Gemu",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "gemu.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/go_enjoy_1.jpg",
+   "name": "Go Enjoy City",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "go-enjoy-city.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/hiper_logo.png",
+   "name": "HIPER ASIA",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "hiper-asia.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/44",
+   "name": "HUSH PUPPIES",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "hush-puppies.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/haagen_daz.png",
+   "name": "Haagen Daz",
+   "location": "Plaza central, 2do nivel",
+   "file": "haagen-daz.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/helado_lima_web.jpg",
+   "name": "Helado de Lima",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "helado-de-lima.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/honor_logo.jpg",
+   "name": "Honor",
+   "location": null,
+   "file": "honor.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/59",
+   "name": "IBERO LIBRERIAS",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "ibero-librerias.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/116",
+   "name": "ILARIA",
+   "location": "Plaza central, 2do nivel",
+   "file": "ilaria.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/335",
+   "name": "ILARIA M",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "ilaria-m.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/238",
+   "name": "INKAFARMA",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "inkafarma.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/7",
+   "name": "INTERBANK",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "interbank.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/117",
+   "name": "INVICTA",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "invicta.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/118",
+   "name": "ISADORA",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "isadora.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/269",
+   "name": "ISHOP",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "ishop.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/inkatoys_logo.png",
+   "name": "Inka Toys",
+   "location": "Zona Express, sótano 1",
+   "file": "inka-toys.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/142",
+   "name": "JOAQUIM MIRO",
+   "location": "Plaza central, 1er nivel",
+   "file": "joaquim-miro.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/jardin_logo.png",
+   "name": "Jardin Del Zen",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "jardin-del-zen.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/136",
+   "name": "John Holden",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "john-holden.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/juan_v_logo.jpg",
+   "name": "Juan Valdez",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "juan-valdez.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/kallma_logo.png",
+   "name": "K'ALLMA",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "k-allma.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/240",
+   "name": "KAMILL",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "kamill.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/225",
+   "name": "KAYSER",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "kayser.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/143",
+   "name": "KEBEYA",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "kebeya.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/356.png",
+   "name": "KFC",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "kfc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/356",
+   "name": "KFC",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "kfc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/145",
+   "name": "KIDS MADE HERE",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "kids-made-here.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/kizunna_logo.png",
+   "name": "KIZUNA MASSAGE",
+   "location": "Zona Express, sótano 1",
+   "file": "kizuna-massage.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/243",
+   "name": "L'OCCITANE",
+   "location": "Plaza central, 1er nivel",
+   "file": "l-occitane.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/bisteka.jpg",
+   "name": "LA BISTECCA PASTA GRILL",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "la-bistecca-pasta-grill.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/216",
+   "name": "LA BODEGA DE LA TRATTORIA",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "la-bodega-de-la-trattoria.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/26",
+   "name": "LA CASA DEL ALFAJOR",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "la-casa-del-alfajor.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/galleteria_logo_web.png",
+   "name": "LA GALLETERIA",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "la-galleteria.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/iberica.png",
+   "name": "LA IBERICA M",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "la-iberica-m.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/174",
+   "name": "LA LUCHA",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "la-lucha.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/241",
+   "name": "LA ROCHE POSAY",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "la-roche-posay.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/lacoste_web.jpg",
+   "name": "LACOSTE",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "lacoste.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/226",
+   "name": "LANCASTER",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "lancaster.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/205",
+   "name": "LEGO",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "lego.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/227",
+   "name": "LEONISA",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "leonisa.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/147",
+   "name": "LEVI'S",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "levi-s.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/lg_logo.png",
+   "name": "LG Módulo",
+   "location": "Plaza central, 2do nivel",
+   "file": "lg-modulo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/285",
+   "name": "LISTO",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "listo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/217",
+   "name": "LONGHORN",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "longhorn.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/web_L1.png",
+   "name": "LOUNGE 59",
+   "location": "Alameda la Marina, 2do nivel",
+   "file": "lounge-59.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/lua_moon.jpg",
+   "name": "LUA MOON",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "lua-moon.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/27",
+   "name": "LUCIO CAFFE",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "lucio-caffe.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/fidelia_logoo.png",
+   "name": "La Fidelia",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "la-fidelia.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/la_salchicheria_logo_web_.jpg",
+   "name": "La salchichería",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "la-salchicheria.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/244",
+   "name": "MAC",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "mac.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/218",
+   "name": "MADAM TUSAN",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "madam-tusan.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/69",
+   "name": "MARATHON SPORTS",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "marathon-sports.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/373",
+   "name": "MASON NATURAL",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "mason-natural.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/245",
+   "name": "MAYBELLINE",
+   "location": "Plaza central, 1er nivel",
+   "file": "maybelline.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/148",
+   "name": "MBO",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "mbo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/194",
+   "name": "MC DONALD'S FC",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "mc-donald-s-fc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/194.png",
+   "name": "MC POSTRES",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "mc-postres.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/melantho_Mesa_de_trabajo_1.png",
+   "name": "MELANTHO",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "melantho.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/melissa.png",
+   "name": "MELISSA",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "melissa.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/149",
+   "name": "MENTHA & CHOCOLATE",
+   "location": "Plaza central, 1er nivel",
+   "file": "mentha-chocolate.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/xiaomi_logo_web.jpg",
+   "name": "MI STORE",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "mi-store.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/image_49.jpg",
+   "name": "MIA",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "mia.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/246",
+   "name": "MIFARMA",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "mifarma.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/166",
+   "name": "MIFARMA BEAUTY",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "mifarma-beauty.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/mikaela_logo.png",
+   "name": "MIKAELA",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "mikaela.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/96",
+   "name": "MINISO",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "miniso.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/247",
+   "name": "MINNA",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "minna.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/224",
+   "name": "MISS LADY",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "miss-lady.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/70",
+   "name": "MONARK",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "monark.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/8",
+   "name": "MONEY GRAM",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "money-gram.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/248",
+   "name": "MONTALVO",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "montalvo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/45",
+   "name": "MOSSA SHOES",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "mossa-shoes.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/274.png",
+   "name": "MOVISTAR CAC",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "movistar-cac.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/150",
+   "name": "MUNDO COMICS URBAN",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "mundo-comics-urban.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/89",
+   "name": "MUNDO PELOTAS",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "mundo-pelotas.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/376",
+   "name": "Madam Crepe",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "madam-crepe.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/logo_web.png",
+   "name": "Maison Arabia",
+   "location": "Plaza central, 2do nivel",
+   "file": "maison-arabia.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/maiso_narabia_tienda.jpg",
+   "name": "Maison Arabia Tienda",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "maison-arabia-tienda.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/minaji_logo_o.jpg",
+   "name": "Minaij",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "minaij.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/minaji_logo.png",
+   "name": "Minaji",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "minaji.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/movistar_modulo.jpg",
+   "name": "Movistar Módulo",
+   "location": null,
+   "file": "movistar-modulo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/municipalidad_sanmiguel.png",
+   "name": "Municipalidad de San Miguel",
+   "location": "Zona Express, sótano 1",
+   "file": "municipalidad-de-san-miguel.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/412",
+   "name": "NATURA",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "natura.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/natural_logo.png",
+   "name": "NATURAL FLOWERS",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "natural-flowers.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/151",
+   "name": "NAUTICA",
+   "location": "Plaza central, 1er nivel",
+   "file": "nautica.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/newera_logo.png",
+   "name": "NEW ERA",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "new-era.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/71",
+   "name": "NIKE",
+   "location": "Plaza central, 2do nivel",
+   "file": "nike.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/logo_nuevo_nm_viajes.jpg",
+   "name": "NM VIAJES EXPRESS",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "nm-viajes-express.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/north_logo.png",
+   "name": "NORTH STAR",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "north-star.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/153",
+   "name": "NORTON",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "norton.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/154",
+   "name": "NOW",
+   "location": "Plaza central, 1er nivel",
+   "file": "now.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/249",
+   "name": "NUTRI POINT",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "nutri-point.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/new_balance_logo.jpg",
+   "name": "New Balance",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "new-balance.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/nixblix_web.jpg",
+   "name": "Nixblix",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "nixblix.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/OWAK_WEB.png",
+   "name": "OAKBERRY",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "oakberry.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/olo_logo.png",
+   "name": "OLO INTERNET",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "olo-internet.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/open_pucp_logo.png",
+   "name": "OPEN PUCP",
+   "location": "Universitaria, 5to nivel",
+   "file": "open-pucp.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/logo_orgullo_curly.jpg",
+   "name": "Orgullo Curly",
+   "location": "Zona Express, sótano 1",
+   "file": "orgullo-curly.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/otto_logo.png",
+   "name": "Otto Grill",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "otto-grill.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/46",
+   "name": "PAEZ",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "paez.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/294",
+   "name": "PANDERO",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "pandero.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/122",
+   "name": "PANDORA",
+   "location": "Plaza central, 1er nivel",
+   "file": "pandora.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/195",
+   "name": "PAPA JOHN'S FC",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "papa-john-s-fc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/28",
+   "name": "PAPAS QUEEN'S",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "papas-queen-s.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/415",
+   "name": "PARAİSO",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "paraiso.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/219",
+   "name": "PARDO'S CHICKEN",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "pardo-s-chicken.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/pausa_logo.png",
+   "name": "PAUSA PERU",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "pausa-peru.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/277",
+   "name": "PC FACTORY",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "pc-factory.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/362",
+   "name": "PERFUMES FACTORY",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "perfumes-factory.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/nuevo_logo_p_money.jpg",
+   "name": "PERU MONEY",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "peru-money.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/278",
+   "name": "PHANTOM",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "phantom.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/48",
+   "name": "PICCADILLY",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "piccadilly.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/155",
+   "name": "PIERRE CARDIN",
+   "location": "Plaza central, 2do nivel",
+   "file": "pierre-cardin.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/29",
+   "name": "PINKBERRY",
+   "location": "Plaza central, 1er nivel",
+   "file": "pinkberry.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/156",
+   "name": "PIONIER",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "pionier.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/355.png",
+   "name": "PIZZA HUT",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "pizza-hut.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/355",
+   "name": "PIZZA HUT",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "pizza-hut.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/platanitos_logo.png",
+   "name": "PLATANITOS BOUTIQUE",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "platanitos-boutique.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/plazaVea_logo.png",
+   "name": "PLAZA VEA",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "plaza-vea.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/popeyes_logo.png",
+   "name": "POPEYES FC",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "popeyes-fc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/16",
+   "name": "PORTA",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "porta.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/252",
+   "name": "PREMIER BY DEAD SEA PREMIER",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "premier-by-dead-sea-premier.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/253",
+   "name": "PROBELA",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "probela.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/411",
+   "name": "Pandero Casa",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "pandero-casa.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/LogoParfois_3.png",
+   "name": "Parfois",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "parfois.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/pastipan_logo4.jpg",
+   "name": "Pastipan",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "pastipan.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/fantasmal_.png",
+   "name": "Phantasmal Club",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "phantasmal-club.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/phome.jpg",
+   "name": "Pia Beauty & Home",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "pia-beauty-home.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/385",
+   "name": "Pichara",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "pichara.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/371",
+   "name": "Praia Brava",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "praia-brava.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/419",
+   "name": "Puma",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "puma.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/q_churros_web.jpg",
+   "name": "Q'CHURROS",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "q-churros.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/198",
+   "name": "QOMBO FC",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "qombo-fc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/98.png",
+   "name": "QUALITY PRODUCTS MÓDULO",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "quality-products-modulo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/quality_logo_.png",
+   "name": "QUALITY PRODUCTS TIENDA",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "quality-products-tienda.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/rayban_logo.png",
+   "name": "RAYBAN",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "rayban.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/raymi_store_logo_.jpg",
+   "name": "RAYMI STORE",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "raymi-store.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/record_logo.png",
+   "name": "RECORD",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "record.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/74",
+   "name": "REEBOK",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "reebok.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/123",
+   "name": "RELOJERIA Y JOYERIA ESPINOZA",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "relojeria-y-joyeria-espinoza.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/50",
+   "name": "RENZO COSTA",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "renzo-costa.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/51",
+   "name": "RENZO COSTA MODULO",
+   "location": "Plaza central, 2do nivel",
+   "file": "renzo-costa-modulo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/287",
+   "name": "RIPLEY",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "ripley.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/rome_web.png",
+   "name": "ROME",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "rome.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/rosatel_logo.jpg",
+   "name": "ROSATEL",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "rosatel.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/101",
+   "name": "ROSEN",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "rosen.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/102",
+   "name": "RUMAH",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "rumah.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/17",
+   "name": "SAMSONITE",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "samsonite.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/279",
+   "name": "SAMSUNG",
+   "location": "Plaza central, 1er nivel",
+   "file": "samsung.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/178",
+   "name": "SAN ROQUE",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "san-roque.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/santaNatura_Mesa_de_trabajo_1.png",
+   "name": "SANTA NATURA",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "santa-natura.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/sarcleti_2.png",
+   "name": "SARCLETTI",
+   "location": "Alameda la Marina, 2do nivel",
+   "file": "sarcletti.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/10",
+   "name": "SCOTIABANK",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "scotiabank.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/221",
+   "name": "SEGUNDO MUELLE",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "segundo-muelle.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/179",
+   "name": "SHAWARMASS",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "shawarmass.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/228",
+   "name": "SICUREZZA",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "sicurezza.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/110",
+   "name": "SIFRAH",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "sifrah.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/skechers_logo.png",
+   "name": "SKECHERS",
+   "location": "Plaza central, 2do nivel",
+   "file": "skechers.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/smartfit_logo.png",
+   "name": "SMART FIT",
+   "location": "Universitaria, 4to nivel",
+   "file": "smart-fit.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/103",
+   "name": "SOLE",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "sole.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/sonocentro.png",
+   "name": "SONOCENTRO",
+   "location": "Zona Express, sótano 1",
+   "file": "sonocentro.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/sony_logo.png",
+   "name": "SONY",
+   "location": "Corredor Universitaria, 2do nivel",
+   "file": "sony.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/396",
+   "name": "SQUEEZE",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "squeeze.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/30",
+   "name": "STARBUCKS COFFEE",
+   "location": "Plaza central, 2do nivel",
+   "file": "starbucks-coffee.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/199",
+   "name": "SUBWAY FC",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "subway-fc.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/186",
+   "name": "SUNGLASS HUT",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "sunglass-hut.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/104",
+   "name": "SUPERPET",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "superpet.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/124",
+   "name": "SWAROVSKI",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "swarovski.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/sentua.jpg",
+   "name": "Sentua",
+   "location": "Plaza central, 1er nivel",
+   "file": "sentua.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/shimaya_LW.png",
+   "name": "Shimaya Ramen",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "shimaya-ramen.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/silvy_logo.jpg",
+   "name": "Silvy Joyeria",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "silvy-joyeria.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/383",
+   "name": "Suntime",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "suntime.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/62",
+   "name": "TAI LOY",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "tai-loy.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/tanguis_logo.png",
+   "name": "TANGÜIS",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "tanguis.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/222",
+   "name": "TANTA",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "tanta.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/32",
+   "name": "TEN REN",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "ten-ren.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/76",
+   "name": "THE NORTH FACE",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "the-north-face.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/thn_logo.png",
+   "name": "THN",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "thn.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/254",
+   "name": "TIJERITAS",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "tijeritas.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/18",
+   "name": "TIZZA",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "tizza.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/125",
+   "name": "TODOMODA",
+   "location": "Plaza central, 1er nivel",
+   "file": "todomoda.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/160",
+   "name": "TOMMY HILFIGER",
+   "location": "Plaza central, 1er nivel",
+   "file": "tommy-hilfiger.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/126",
+   "name": "TOUS",
+   "location": "Plaza central, 2do nivel",
+   "file": "tous.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/tramontina1.png",
+   "name": "TRAMONTINA",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "tramontina.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/78",
+   "name": "TRIATHLON",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "triathlon.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/391",
+   "name": "TU MOMENTO FIT",
+   "location": "Universitaria, 4to nivel",
+   "file": "tu-momento-fit.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/tazas.png",
+   "name": "Tazas Bacanes",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "tazas-bacanes.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/the_friend_of_logo.png",
+   "name": "The friend of Pablo",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "the-friend-of-pablo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/toquex_logo.png",
+   "name": "Toque X",
+   "location": "Zona Express, sótano 1",
+   "file": "toque-x.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/414",
+   "name": "UNBRANDED CO",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "unbranded-co.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/up_web_logo_1.jpg",
+   "name": "UP Burger",
+   "location": "Torre de Tiendas Riva Agüero, 3er nivel",
+   "file": "up-burger.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/ututu.jpg",
+   "name": "Universo Tutu",
+   "location": "Corredor Universitaria, 3er nivel",
+   "file": "universo-tutu.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/54",
+   "name": "VELEZ",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "velez.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/295",
+   "name": "VIAJES EL CORTE INGLES",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "viajes-el-corte-ingles.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/413",
+   "name": "VIALE",
+   "location": "Torre de Tiendas Riva Agüero, 2do nivel",
+   "file": "viale.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/255",
+   "name": "VICTORIA'S SECRET BEAUTY ACCESSORIES",
+   "location": "Plaza central, 2do nivel",
+   "file": "victoria-s-secret-beauty-accessories.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/187",
+   "name": "VISION CENTER",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "vision-center.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/vans_logo1.jpg",
+   "name": "Vans",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "vans.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/275",
+   "name": "Vitapoint",
+   "location": "Alameda La Marina, 1er nivel",
+   "file": "vitapoint.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/358",
+   "name": "WAYU",
+   "location": "Corredor Mantaro, 2do nivel",
+   "file": "wayu.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/12",
+   "name": "WESTERN UNION",
+   "location": "Plaza Financiera, 3er nivel",
+   "file": "western-union.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/283",
+   "name": "WIN",
+   "location": "Torre de Tiendas Riva Agüero, 1er nivel",
+   "file": "win.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/263",
+   "name": "WONG",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "wong.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/wayra_logo_1.png",
+   "name": "Wayra",
+   "location": "Corredor Mantaro, 1er nivel",
+   "file": "wayra.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/yopo_logo.png",
+   "name": "YOPO",
+   "location": "Plaza a la Carta, 2do nivel",
+   "file": "yopo.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/yote_logo_1_.jpg",
+   "name": "Yoté",
+   "location": "Boulevard Plaza Mantaro, 1er nivel",
+   "file": "yote.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/zara_logo.png",
+   "name": "ZARA",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "zara.png"
+  },
+  {
+   "url": "https://d2pm4x1rp707yw.cloudfront.net/brands/284",
+   "name": "ZONA CEL",
+   "location": "Corredor Universitaria, 1er nivel",
+   "file": "zona-cel.png"
+  }
+ ]
+}

@@ -1,0 +1,1646 @@
+{
+"source": "https://plazasanmiguel.com.pe/brands",
+"retrieved": "2026-12-28",
+"stores": [
+{
+"name": "ADIDAS",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "ADIDAS ORIGINAL’S",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "ARAMIS KIDS",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "ARUMA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "ATARASHII",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "AUTOLLAVE",
+"category": "Vehículos y Viajes",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "AZALEIA",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "Addel",
+"category": "Moda Femenina y Masculina",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Adidas Kids",
+"category": "Moda Infantil y Juvenil",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "American Eagle",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "Arezzo",
+"category": "Calzado y Articulos de Cuero",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "Asics",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "BABY CLUB CHIC",
+"category": "Moda Infantil y Juvenil",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "BABY INFANTI STORE",
+"category": "Moda Infantil y Juvenil",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "BALIQ",
+"category": "Joyería y Relojería",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "BANCO FALABELLA",
+"category": "Bancos y Casas de cambio",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "BARLETTO",
+"category": "Cafeterías, Postres y Helados",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "BATA",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "BATH & BODY WORKS",
+"category": "Salud, Belleza y Perfumería",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "BBVA",
+"category": "Bancos y Casas de cambio",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "BCP",
+"category": "Bancos y Casas de cambio",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "BE!  SMART",
+"category": "Tecnología",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "BEAUTY PACIFIC",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "BEMBOS",
+"category": "Restaurantes",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "BEMBOS FC",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "BIBI",
+"category": "Moda Infantil y Juvenil",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "BITEL CAC",
+"category": "Servicios y Centros de Atención",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "BOBA STATION",
+"category": "Cafeterías, Postres y Helados",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "BRUNO FERRINI",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "BUBBA BAGS",
+"category": "Bolsos y Accesorios",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "BURGER KING FC",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "BYD",
+"category": "Vehículos y Viajes",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "Baby Manía",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Bambu Lab",
+"category": "Tecnología",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Barber X",
+"category": "Salud, Belleza y Perfumería",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "Bembos snack",
+"category": "Módulos de Comida",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "Beso Frances",
+"category": "Cafeterías, Postres y Helados",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "Bitel Módulo",
+"category": "Tecnología",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "Blossom",
+"category": "Salud, Belleza y Perfumería",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "Bobocha",
+"category": "Cafeterías, Postres y Helados",
+"location": "-"
+},
+{
+"name": "Brincalandia",
+"category": "Entretenimiento y Diversión",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "CAFFARENA",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "CALIMOD",
+"category": "Calzado y Articulos de Cuero",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "CALVIN KLEIN",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "CAMILA VIALI",
+"category": "Moda Femenina y Masculina",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "CASA & IDEAS",
+"category": "Hogar y Mascotas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "CAT",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "CENTRAL SPORT",
+"category": "Deportes y Outdoor",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "CHILIS",
+"category": "Restaurantes",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "CHINA WOK FC",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "CINE PLANET",
+"category": "Entretenimiento y Diversión",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "CINE PLANET PRIME",
+"category": "Entretenimiento y Diversión",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "CINNABON",
+"category": "Cafeterías, Postres y Helados",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "CLARO",
+"category": "Servicios y Centros de Atención",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "CLAUDIA CUPCAKES",
+"category": "Cafeterías, Postres y Helados",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "COLLOKY",
+"category": "Moda Infantil y Juvenil",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "COLUMBIA",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "CONEY ACTIVE",
+"category": "Entretenimiento y Diversión",
+"location": "Torre de tiendas Riva Agüero, 4to nivel"
+},
+{
+"name": "CONEY PARK",
+"category": "Entretenimiento y Diversión",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "CONVERSE",
+"category": "Calzado y Articulos de Cuero",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "COOLBOX",
+"category": "Tecnología",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "CORDANO",
+"category": "Ropa Interior y de Baño",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "COSMIC BOWLING",
+"category": "Entretenimiento y Diversión",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "CREPIER",
+"category": "Bolsos y Accesorios",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "CREPIER STORES",
+"category": "Bolsos y Accesorios",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "CRISOL",
+"category": "Cultura, Educación y Arte",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "CROCS",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "Calidda",
+"category": "Servicios",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "Carbón de la Lucha",
+"category": "Restaurantes",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "Claro Módulo",
+"category": "Tecnología",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "Cuy Games",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "D'MUJERES",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "DATACELL",
+"category": "Tecnología",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "DBS Beauty Store",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "DELICASS",
+"category": "Cafeterías, Postres y Helados",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "DERMASHOP",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "DESPEGAR",
+"category": "Vehículos y Viajes",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "DHL",
+"category": "Servicios y Centros de Atención",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "DIM SUM EXPRESS",
+"category": "Módulos de Comida",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "DJI",
+"category": "Tecnología",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "DOCKERS",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "DON MAMINO",
+"category": "Cafeterías, Postres y Helados",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "DON SALAZAR",
+"category": "Cafeterías, Postres y Helados",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "DUNKIN DONUTS",
+"category": "Cafeterías, Postres y Helados",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "Dermotienda",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "Direct TV",
+"category": "Servicios",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "Dollarcity",
+"category": "Hogar y Mascotas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "Dreame",
+"category": "Hogar y Mascotas",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Drimer",
+"category": "Hogar y Mascotas",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "Dunkin Módulo",
+"category": "Cafeterías, Postres y Helados",
+"location": "-"
+},
+{
+"name": "Duograph",
+"category": "Entretenimiento y Diversión",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "DÉTALOS",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "ECCO",
+"category": "Calzado y Articulos de Cuero",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "EDO",
+"category": "Restaurantes",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "EL BAUL DE ANTONIA",
+"category": "Entretenimiento y Diversión",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "ENTEL",
+"category": "Servicios y Centros de Atención",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "ENTEL",
+"category": "Servicios y Centros de Atención",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "ENTEL CAC",
+"category": "Tecnología",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "ESIKA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "EUREKA",
+"category": "Entretenimiento y Diversión",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "EYES ILLUSION",
+"category": "Ópticas",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "FALABELLA",
+"category": "Tiendas por Departamentos",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "FASENI",
+"category": "Calzado y Articulos de Cuero",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "FASHION TV",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "FOOTLOOSE",
+"category": "Deportes y Outdoor",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "FREH",
+"category": "Cafeterías, Postres y Helados",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "FRIDAY'S",
+"category": "Restaurantes",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "FRUTIX",
+"category": "Módulos de Comida",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "Fabulandia",
+"category": "Entretenimiento y Diversión",
+"location": "-"
+},
+{
+"name": "Franqueza",
+"category": "Cafeterías, Postres y Helados",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "FreezyDerm",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "GALES BY ANI",
+"category": "Joyería y Relojería",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "GAP",
+"category": "Moda Femenina y Masculina",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "GELATERIA LARITZA D`",
+"category": "Cafeterías, Postres y Helados",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "GMO",
+"category": "Ópticas",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "GRANDVISION BY ECONOLENTES",
+"category": "Ópticas",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "GUESS",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "GZUCK",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "Ganaboom",
+"category": "Entretenimiento y Diversión",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "Gelarti",
+"category": "Cafeterías, Postres y Helados",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Gemu",
+"category": "Entretenimiento y Diversión",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "Go Enjoy City",
+"category": "Entretenimiento y Diversión",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "HIPER ASIA",
+"category": "Hogar y Mascotas",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "HUSH PUPPIES",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "Haagen Daz",
+"category": "Cafeterías, Postres y Helados",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "Helado de Lima",
+"category": "Cafeterías, Postres y Helados",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "Honor",
+"category": "Tecnología",
+"location": "-"
+},
+{
+"name": "IBERO LIBRERIAS",
+"category": "Cultura, Educación y Arte",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "ILARIA",
+"category": "Joyería y Relojería",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "ILARIA M",
+"category": "Joyería y Relojería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "INKAFARMA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "INTERBANK",
+"category": "Bancos y Casas de cambio",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "INVICTA",
+"category": "Joyería y Relojería",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "ISADORA",
+"category": "Joyería y Relojería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "ISHOP",
+"category": "Tecnología",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Inka Toys",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "JOAQUIM MIRO",
+"category": "Moda Femenina y Masculina",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "Jardin Del Zen",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "John Holden",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "Juan Valdez",
+"category": "Cafeterías, Postres y Helados",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "K'ALLMA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "KAMILL",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "KAYSER",
+"category": "Ropa Interior y de Baño",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "KEBEYA",
+"category": "Moda Femenina y Masculina",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "KFC",
+"category": "Restaurantes",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "KFC",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "KIDS MADE HERE",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "KIZUNA MASSAGE",
+"category": "Servicios y Centros de Atención",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "L'OCCITANE",
+"category": "Salud, Belleza y Perfumería",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "LA BISTECCA PASTA GRILL",
+"category": "Restaurantes",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "LA BODEGA DE LA TRATTORIA",
+"category": "Restaurantes",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "LA CASA DEL ALFAJOR",
+"category": "Cafeterías, Postres y Helados",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "LA GALLETERIA",
+"category": "Cafeterías, Postres y Helados",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "LA IBERICA M",
+"category": "Módulos de Comida",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "LA LUCHA",
+"category": "Módulos de Comida",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "LA ROCHE POSAY",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "LACOSTE",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "LANCASTER",
+"category": "Ropa Interior y de Baño",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "LEGO",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "LEONISA",
+"category": "Ropa Interior y de Baño",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "LEVI'S",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "LG Módulo",
+"category": "Tecnología",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "LISTO",
+"category": "Tiendas de Conveniencia",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "LONGHORN",
+"category": "Restaurantes",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "LOUNGE 59",
+"category": "Salud, Belleza y Perfumería",
+"location": "Alameda la Marina, 2do nivel"
+},
+{
+"name": "LUA MOON",
+"category": "Joyería y Relojería",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "LUCIO CAFFE",
+"category": "Cafeterías, Postres y Helados",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "La Fidelia",
+"category": "Cafeterías, Postres y Helados",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "La salchichería",
+"category": "Módulos de Comida",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "MAC",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "MADAM TUSAN",
+"category": "Restaurantes",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "MARATHON SPORTS",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "MASON NATURAL",
+"category": "Salud, Belleza y Perfumería",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "MAYBELLINE",
+"category": "Salud, Belleza y Perfumería",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "MBO",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "MC DONALD'S FC",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "MC POSTRES",
+"category": "Módulos de Comida",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "MELANTHO",
+"category": "Joyería y Relojería",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "MELISSA",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "MENTHA & CHOCOLATE",
+"category": "Moda Femenina y Masculina",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "MI STORE",
+"category": "Tecnología",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "MIA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "MIFARMA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "MIFARMA BEAUTY",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "MIKAELA",
+"category": "Calzado y Articulos de Cuero",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "MINISO",
+"category": "Hogar y Mascotas",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "MINNA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "MISS LADY",
+"category": "Moda Femenina y Masculina",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "MONARK",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "MONEY GRAM",
+"category": "Bancos y Casas de cambio",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "MONTALVO",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "MOSSA SHOES",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "MOVISTAR CAC",
+"category": "Servicios y Centros de Atención",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "MUNDO COMICS URBAN",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "MUNDO PELOTAS",
+"category": "Entretenimiento y Diversión",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "Madam Crepe",
+"category": "Cafeterías, Postres y Helados",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "Maison Arabia",
+"category": "Salud, Belleza y Perfumería",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "Maison Arabia Tienda",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Minaij",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Minaji",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Movistar Módulo",
+"category": "Servicios y Centros de Atención",
+"location": "-"
+},
+{
+"name": "Municipalidad de San Miguel",
+"category": "Servicios",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "NATURA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "NATURAL FLOWERS",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "NAUTICA",
+"category": "Moda Femenina y Masculina",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "NEW ERA",
+"category": "Moda Femenina y Masculina",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "NIKE",
+"category": "Deportes y Outdoor",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "NM VIAJES EXPRESS",
+"category": "Vehículos y Viajes",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "NORTH STAR",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "NORTON",
+"category": "Moda Femenina y Masculina",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "NOW",
+"category": "Moda Femenina y Masculina",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "NUTRI POINT",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "New Balance",
+"category": "Calzado y Articulos de Cuero",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "Nixblix",
+"category": "Tecnología",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "OAKBERRY",
+"category": "Cafeterías, Postres y Helados",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "OLO INTERNET",
+"category": "Tecnología",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "OPEN PUCP",
+"category": "Cultura, Educación y Arte",
+"location": "Universitaria, 5to nivel"
+},
+{
+"name": "Orgullo Curly",
+"category": "Salud, Belleza y Perfumería",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "Otto Grill",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "PAEZ",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "PANDERO",
+"category": "Vehículos y Viajes",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "PANDORA",
+"category": "Joyería y Relojería",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "PAPA JOHN'S FC",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "PAPAS QUEEN'S",
+"category": "Cafeterías, Postres y Helados",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "PARAİSO",
+"category": "Hogar y Mascotas",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "PARDO'S CHICKEN",
+"category": "Restaurantes",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "PAUSA PERU",
+"category": "Salud, Belleza y Perfumería",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "PC FACTORY",
+"category": "Tecnología",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "PERFUMES FACTORY",
+"category": "Salud, Belleza y Perfumería",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "PERU MONEY",
+"category": "Bancos y Casas de cambio",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "PHANTOM",
+"category": "Tecnología",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "PICCADILLY",
+"category": "Calzado y Articulos de Cuero",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "PIERRE CARDIN",
+"category": "Moda Femenina y Masculina",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "PINKBERRY",
+"category": "Cafeterías, Postres y Helados",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "PIONIER",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "PIZZA HUT",
+"category": "Restaurantes",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "PIZZA HUT",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "PLATANITOS BOUTIQUE",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "PLAZA VEA",
+"category": "Supermercados",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "POPEYES FC",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "PORTA",
+"category": "Bolsos y Accesorios",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "PREMIER BY DEAD SEA PREMIER",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "PROBELA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "Pandero Casa",
+"category": "Servicios y Centros de Atención",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "Parfois",
+"category": "Bolsos y Accesorios",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "Pastipan",
+"category": "Cafeterías, Postres y Helados",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "Phantasmal Club",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "Pia Beauty & Home",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "Pichara",
+"category": "Salud, Belleza y Perfumería",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "Praia Brava",
+"category": "Moda Femenina y Masculina",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "Puma",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "Q'CHURROS",
+"category": "Cafeterías, Postres y Helados",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "QOMBO FC",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "QUALITY PRODUCTS MÓDULO",
+"category": "Hogar y Mascotas",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "QUALITY PRODUCTS TIENDA",
+"category": "Hogar y Mascotas",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "RAYBAN",
+"category": "Ópticas",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "RAYMI STORE",
+"category": "Entretenimiento y Diversión",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "RECORD",
+"category": "Hogar y Mascotas",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "REEBOK",
+"category": "Deportes y Outdoor",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "RELOJERIA Y JOYERIA ESPINOZA",
+"category": "Joyería y Relojería",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "RENZO COSTA",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "RENZO COSTA MODULO",
+"category": "Calzado y Articulos de Cuero",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "RIPLEY",
+"category": "Tiendas por Departamentos",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "ROME",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "ROSATEL",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "ROSEN",
+"category": "Hogar y Mascotas",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "RUMAH",
+"category": "Hogar y Mascotas",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "SAMSONITE",
+"category": "Bolsos y Accesorios",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "SAMSUNG",
+"category": "Tecnología",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "SAN ROQUE",
+"category": "Módulos de Comida",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "SANTA NATURA",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "SARCLETTI",
+"category": "Cafeterías, Postres y Helados",
+"location": "Alameda la Marina, 2do nivel"
+},
+{
+"name": "SCOTIABANK",
+"category": "Bancos y Casas de cambio",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "SEGUNDO MUELLE",
+"category": "Restaurantes",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "SHAWARMASS",
+"category": "Módulos de Comida",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "SICUREZZA",
+"category": "Ropa Interior y de Baño",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "SIFRAH",
+"category": "Joyería y Relojería",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "SKECHERS",
+"category": "Deportes y Outdoor",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "SMART FIT",
+"category": "Gimnasio",
+"location": "Universitaria, 4to nivel"
+},
+{
+"name": "SOLE",
+"category": "Hogar y Mascotas",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "SONOCENTRO",
+"category": "Cultura, Educación y Arte",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "SONY",
+"category": "Tecnología",
+"location": "Corredor Universitaria, 2do nivel"
+},
+{
+"name": "SQUEEZE",
+"category": "Moda Femenina y Masculina",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "STARBUCKS COFFEE",
+"category": "Cafeterías, Postres y Helados",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "SUBWAY FC",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "SUNGLASS HUT",
+"category": "Ópticas",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "SUPERPET",
+"category": "Hogar y Mascotas",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "SWAROVSKI",
+"category": "Joyería y Relojería",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "Sentua",
+"category": "Salud, Belleza y Perfumería",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "Shimaya Ramen",
+"category": "Restaurantes",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "Silvy Joyeria",
+"category": "Joyería y Relojería",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "Suntime",
+"category": "Ópticas",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "TAI LOY",
+"category": "Cultura, Educación y Arte",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "TANGÜIS",
+"category": "Calzado y Articulos de Cuero",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "TANTA",
+"category": "Restaurantes",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "TEN REN",
+"category": "Cafeterías, Postres y Helados",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "THE NORTH FACE",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "THN",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "TIJERITAS",
+"category": "Salud, Belleza y Perfumería",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "TIZZA",
+"category": "Bolsos y Accesorios",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "TODOMODA",
+"category": "Joyería y Relojería",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "TOMMY HILFIGER",
+"category": "Moda Femenina y Masculina",
+"location": "Plaza central, 1er nivel"
+},
+{
+"name": "TOUS",
+"category": "Joyería y Relojería",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "TRAMONTINA",
+"category": "Hogar y Mascotas",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "TRIATHLON",
+"category": "Deportes y Outdoor",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "TU MOMENTO FIT",
+"category": "Cafeterías, Postres y Helados",
+"location": "Universitaria, 4to nivel"
+},
+{
+"name": "Tazas Bacanes",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "The friend of Pablo",
+"category": "Ópticas",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "Toque X",
+"category": "Salud, Belleza y Perfumería",
+"location": "Zona Express, sótano 1"
+},
+{
+"name": "UNBRANDED CO",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "UP Burger",
+"category": "Plaza de Comidas",
+"location": "Torre de Tiendas Riva Agüero, 3er nivel"
+},
+{
+"name": "Universo Tutu",
+"category": "Regalos, Jugueterías y Artesanías",
+"location": "Corredor Universitaria, 3er nivel"
+},
+{
+"name": "VELEZ",
+"category": "Calzado y Articulos de Cuero",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "VIAJES EL CORTE INGLES",
+"category": "Vehículos y Viajes",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "VIALE",
+"category": "Calzado y Articulos de Cuero",
+"location": "Torre de Tiendas Riva Agüero, 2do nivel"
+},
+{
+"name": "VICTORIA'S SECRET BEAUTY ACCESSORIES",
+"category": "Salud, Belleza y Perfumería",
+"location": "Plaza central, 2do nivel"
+},
+{
+"name": "VISION CENTER",
+"category": "Ópticas",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "Vans",
+"category": "Moda Infantil y Juvenil",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "Vitapoint",
+"category": "Salud, Belleza y Perfumería",
+"location": "Alameda La Marina, 1er nivel"
+},
+{
+"name": "WAYU",
+"category": "Hogar y Mascotas",
+"location": "Corredor Mantaro, 2do nivel"
+},
+{
+"name": "WESTERN UNION",
+"category": "Bancos y Casas de cambio",
+"location": "Plaza Financiera, 3er nivel"
+},
+{
+"name": "WIN",
+"category": "Tecnología",
+"location": "Torre de Tiendas Riva Agüero, 1er nivel"
+},
+{
+"name": "WONG",
+"category": "Supermercados",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "Wayra",
+"category": "Deportes y Outdoor",
+"location": "Corredor Mantaro, 1er nivel"
+},
+{
+"name": "YOPO",
+"category": "Restaurantes",
+"location": "Plaza a la Carta, 2do nivel"
+},
+{
+"name": "Yoté",
+"category": "Cafeterías, Postres y Helados",
+"location": "Boulevard Plaza Mantaro, 1er nivel"
+},
+{
+"name": "ZARA",
+"category": "Moda Femenina y Masculina",
+"location": "Corredor Universitaria, 1er nivel"
+},
+{
+"name": "ZONA CEL",
+"category": "Tecnología",
+"location": "Corredor Universitaria, 1er nivel"
+}
+]
+}

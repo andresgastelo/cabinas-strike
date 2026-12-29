@@ -1,0 +1,226 @@
+[
+ {
+  "file": "01_la_marina_frontage_elevated_by2025_hires.jpg",
+  "source_page_url": "https://www.peru-retail.com/plaza-san-miguel-suma-2-000-m%c2%b2-para-nuevos-restaurantes-y-espacios-sociales-que-marcas-llegaran/",
+  "image_url": "https://peruretail.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/Plantillas-Facebook-2-7-3.jpg",
+  "author": "Plaza San Miguel (credited in the Gestion copy, see 02)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; taken by 2025-08-26, when Gestion ran the same photo (this page: 2026-09-22)",
+  "what_it_shows": "Elevated oblique view along the La Marina frontage: food-court/plazaVea block at left, open forecourt, Ripley block beyond, garden strip and avenue at right.",
+  "geometry_notes": "OBSERVED: left block has blank grey base, white panel band, projecting terrace with brown fascia, tall gridded glazing, brown parapet. Forecourt is open, reddish paving, with kiosks, round tree planters, parked cars, a green-topped entrance portal and a pair of escalators rising to an upper level between the two blocks. Ripley is a nearly windowless terracotta box, black sign panels, glazed vertical strip, storefront at ground. Layers from building to avenue: walkway with railing, fence, internal access road, fenced lawn with palms, avenue.",
+  "pixels": [
+   1920,
+   997
+  ]
+ },
+ {
+  "file": "02_la_marina_frontage_elevated_by2025_wider_crop.jpg",
+  "source_page_url": "https://gestion.pe/economia/empresas/plaza-san-miguel-alista-nuevo-proyecto-donde-se-ejecutara-y-que-marcas-asoman-noticia/",
+  "image_url": "https://gestion.pe/resizer/v2/OQIACY7YQBAA3EXJOLFDJBMEWE.png?auth=c0c3c7aecf5cd236927fb067d2e3c5bc60e63accca5773f2d3ec9cd662906f83&width=980&height=528&quality=75&smart=true",
+  "author": "Plaza San Miguel (credited by Gestion)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; published 2025-08-26",
+  "what_it_shows": "SAME PHOTO as 01, smaller but cropped wider; adds the avenue, pylon sign and more of Ripley.",
+  "geometry_notes": "OBSERVED: heavy multi-lane avenue at right; lawn strip carries the mall name; tall pylon with mall logo and digital screen stands on the garden strip beyond the forecourt.",
+  "pixels": [
+   980,
+   528
+  ]
+ },
+ {
+  "file": "03_wong_block_from_avenue_2021.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Wongsanmiguel.jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Wongsanmiguel.jpg/1920px-Wongsanmiguel.jpg",
+  "author": "Gatodemichi",
+  "licence": "CC BY-SA 4.0",
+  "photo_date": "2021-09-27 15:47:31",
+  "what_it_shows": "White Wong block seen from the roadway, long glazed side facing the avenue, planted fenced strip at left. Commons files it under both Av. Universitaria and Av. de La Marina.",
+  "geometry_notes": "OBSERVED: rectangular white panel box, flat roof with stepped cornice; long side has a glazed upper band, a blank white sign band, a lower glazed band, and a full-height glass bay at the far end signed Open PUCP. Fenced lawn, yellow kerb, utility poles along the street.",
+  "pixels": [
+   1920,
+   1440
+  ]
+ },
+ {
+  "file": "04_wong_block_corner_2019.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Wong_San_Miguel.jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Wong_San_Miguel.jpg/1920px-Wong_San_Miguel.jpg",
+  "author": "Daniell Veramendi",
+  "licence": "CC BY-SA 4.0",
+  "photo_date": "2019-10-28",
+  "what_it_shows": "Close corner view of the Wong block from the small park across an access road.",
+  "geometry_notes": "OBSERVED: one side is blank white panels with mall logo and an open, gated ground level; the other has glass over large diagonal braces across the two lower levels, blank white band, dark window band, then pale glazing. Metal fence, access road, second fence, lawn with benches.",
+  "pixels": [
+   1920,
+   1440
+  ]
+ },
+ {
+  "file": "05_boulevard_mantaro_cineplanet_2021.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Sunset_in_Plaza_San_Miguel%2C_Lima%2C_Peru_-_2.jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sunset_in_Plaza_San_Miguel%2C_Lima%2C_Peru_-_2.jpg/1920px-Sunset_in_Plaza_San_Miguel%2C_Lima%2C_Peru_-_2.jpg",
+  "author": "Cifras Confiables",
+  "licence": "CC BY-SA 4.0",
+  "photo_date": "2021-12-23 15:15:59",
+  "what_it_shows": "Pedestrian Boulevard Mantaro looking along its axis: two-level arcade and Cineplanet block at left, Chili's pavilion at right.",
+  "geometry_notes": "OBSERVED: main mall side is a 2-level arcade with square columns, open upper terrace and roof canopy; the windowless blue/grey Cineplanet box rises far above it. Paving is alternating bands of beige slab and grey herringbone blocks across the axis; round planted beds at left, linear planting strips and concrete benches at right; no kerbs.",
+  "pixels": [
+   1920,
+   1469
+  ]
+ },
+ {
+  "file": "06_boulevard_mantaro_sunken_seating_2021.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Sunset_in_Plaza_San_Miguel%2C_Lima%2C_Peru_-_1.jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Sunset_in_Plaza_San_Miguel%2C_Lima%2C_Peru_-_1.jpg/1920px-Sunset_in_Plaza_San_Miguel%2C_Lima%2C_Peru_-_1.jpg",
+  "author": "Cifras Confiables",
+  "licence": "CC BY-SA 4.0",
+  "photo_date": "2021-12-23 15:25:12",
+  "what_it_shows": "Boulevard Mantaro further along, with a round sunken seating area in front of the Cineplanet block.",
+  "geometry_notes": "OBSERVED: circular stepped pit with about 3 seat tiers and a railed stair; behind it shop level plus open upper gallery with glass balustrades, tall blank box above; adjoining cream block with coloured square tiles and one large window.",
+  "pixels": [
+   1920,
+   1431
+  ]
+ },
+ {
+  "file": "07_boulevard_mantaro_dusk_published2022.jpg",
+  "source_page_url": "https://www.peru-retail.com/plaza-san-miguel-el-primer-centro-comercial-del-peru/",
+  "image_url": "https://peruretail.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/Boulevard-Plaza-Mantaro-scaled.jpg",
+  "author": "unknown (Peru Retail page)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; published 2022-01-05; cranes and very small trees suggest it is older than 05",
+  "what_it_shows": "Wide view of Boulevard Mantaro at dusk with Christmas decorations and a crowd.",
+  "geometry_notes": "OBSERVED: clearest view of the arcade bays, Cineplanet box above, and 2-level pavilions with open upper terraces, wood-look ground level on the right; orange bollards at the near end.",
+  "pixels": [
+   1048,
+   590
+  ]
+ },
+ {
+  "file": "08_boulevard_mantaro_chilis_corner_2022.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Comparsa_patriota_en_Plaza_San_Miguel.jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Comparsa_patriota_en_Plaza_San_Miguel.jpg/1920px-Comparsa_patriota_en_Plaza_San_Miguel.jpg",
+  "author": "Suki3464",
+  "licence": "CC BY-SA 4.0",
+  "photo_date": "2022-07-28 12:46:41",
+  "what_it_shows": "Two-level Chili's pavilion on Boulevard Mantaro during a parade; Coney amusement building behind at right.",
+  "geometry_notes": "OBSERVED: free-standing 2-level flat-roofed pavilion: brown cladding and dark glass below, cream frame with two wide terrace openings and glass balustrade above. Banded paving, round tree beds. Blue Coney building beyond.",
+  "pixels": [
+   1920,
+   1440
+  ]
+ },
+ {
+  "file": "09_boulevard_mantaro_fair_axis_2022.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Feria_por_Fiestas_Patrias_a_las_afueras_de_Plaza_San_Miguel.jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Feria_por_Fiestas_Patrias_a_las_afueras_de_Plaza_San_Miguel.jpg/1920px-Feria_por_Fiestas_Patrias_a_las_afueras_de_Plaza_San_Miguel.jpg",
+  "author": "Suki3464",
+  "licence": "CC BY-SA 4.0",
+  "photo_date": "2022-07-28 12:50:11",
+  "what_it_shows": "Craft fair on the axis of Boulevard Mantaro. The stalls are temporary.",
+  "geometry_notes": "OBSERVED: arcade and blue box at left, cream block with coloured squares next to it, separate blue windowless block at right; paving bands readable at eye level. Do not model the stalls.",
+  "pixels": [
+   1920,
+   1440
+  ]
+ },
+ {
+  "file": "10_saga_falabella_entrance_shrine_2019.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Lima_Peru-_Nuestra_Senora_de_la_Evangelizacion_shrine_outside_Plaza_San_Miguel_%28modern_mall%29.jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Lima_Peru-_Nuestra_Senora_de_la_Evangelizacion_shrine_outside_Plaza_San_Miguel_%28modern_mall%29.jpg/1920px-Lima_Peru-_Nuestra_Senora_de_la_Evangelizacion_shrine_outside_Plaza_San_Miguel_%28modern_mall%29.jpg",
+  "author": "Thayne Tuason",
+  "licence": "CC BY 4.0",
+  "photo_date": "2019-11-19 13:42:31",
+  "what_it_shows": "Saga Falabella entrance, curved drop-off road and the shrine garden, with a large concrete building under construction behind.",
+  "geometry_notes": "OBSERVED: entrance is a white projecting frame around a recessed brown sign wall with doors at ground, flanked by lower-looking blank brown wall. Curved drop-off, bollards, lawn, chained posts, arched stone shrine. INFERRED, not confirmed: the unfinished building is the later Riva Aguero expansion.",
+  "pixels": [
+   1920,
+   1440
+  ]
+ },
+ {
+  "file": "11_la_marina_kfc_pads_2016.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:KFC_Plaza_San_Miguel.jpg",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/KFC_Plaza_San_Miguel.jpg/1920px-KFC_Plaza_San_Miguel.jpg",
+  "author": "Daniell Veramendi",
+  "licence": "CC BY-SA 4.0",
+  "photo_date": "2016-08-06 12:56:07",
+  "what_it_shows": "Avenida La Marina side in 2016 seen from the central median: Ripley, then KFC and Pizza Hut, then an orange block.",
+  "geometry_notes": "OBSERVED: low 2-level restaurant building stands beside Ripley, well below its roofline; twin-post pylon and palms on a fenced lawn; pavement, yellow kerb, road. Taken from a moving vehicle; whether the restaurants still stand is not confirmed.",
+  "pixels": [
+   1920,
+   1080
+  ]
+ },
+ {
+  "file": "12_la_marina_from_traffic_2022.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Centro_comercial_Plaza_San_Miguel.jpg",
+  "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Centro_comercial_Plaza_San_Miguel.jpg",
+  "author": "Gu7y2004",
+  "licence": "CC BY-SA 4.0",
+  "photo_date": "2022-10-03",
+  "what_it_shows": "Eye-level approach along the avenue in 2022 with the food-court block at left and Ripley beyond.",
+  "geometry_notes": "OBSERVED: the food-court block reads as a long, mostly blank cream box with brown top band and one glazed bay with terrace; Ripley and pylon follow. Street sign Av. Dintilhac on the opposite side; high-voltage poles along the avenue.",
+  "pixels": [
+   1279,
+   720
+  ]
+ },
+ {
+  "file": "13_OLD_calle_mantaro_before_boulevard_2016.jpg",
+  "source_page_url": "https://www.peru-retail.com/plaza-san-miguel-construira-boulevard-mantaro/",
+  "image_url": "https://peruretail.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/plaza-san-miguel-calle-mantaro-2016.jpg",
+  "author": "unknown; faint watermark looks like Google Street View",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "2016 according to filename; published 2017-10-10",
+  "what_it_shows": "OLD STATE: Calle Mantaro still a vehicle street, looking the opposite way to 05, with the blue mall box at right.",
+  "geometry_notes": "OBSERVED: blue box sits on the open 2-level arcade; blue windowless building opposite; parking on both sides. Street layout no longer valid.",
+  "pixels": [
+   761,
+   589
+  ]
+ },
+ {
+  "file": "14_OLD_calle_mantaro_street_view_2016.jpg",
+  "source_page_url": "https://www.peru-retail.com/plaza-san-miguel-tendria-boulevard-peatonal-2017/",
+  "image_url": "https://peruretail.sfo3.cdn.digitaloceanspaces.com/wp-content/uploads/Plaza-San-Miguel-Calle-Mantaro-3-scaled.jpg",
+  "author": "unknown; street-name overlay suggests Google Street View",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; published 2016-05-30",
+  "what_it_shows": "OLD STATE: Calle Mantaro with traffic; low orange shops at left, 2-level mall arcade at right.",
+  "geometry_notes": "OBSERVED: arcade structure at right (shops below, open terraces above) matches the current boulevard; the low shops at left were later replaced by the pavilions.",
+  "pixels": [
+   1048,
+   568
+  ]
+ },
+ {
+  "file": "15_OLD_ripley_from_la_marina_2009.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Ripleysanmiguel.JPG",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Ripleysanmiguel.JPG/1920px-Ripleysanmiguel.JPG",
+  "author": "Farid91 8",
+  "licence": "Public domain",
+  "photo_date": "2009-02-19",
+  "what_it_shows": "OLD STATE: Ripley from Av. La Marina in 2009, when the building was white.",
+  "geometry_notes": "OBSERVED: same box shape, corner glass strips and sign position as today; pylon sign; avenue with at least 4 lanes in this direction and a planted, fenced strip. Colours obsolete.",
+  "pixels": [
+   1920,
+   1440
+  ]
+ },
+ {
+  "file": "16_OLD_saga_falabella_parking_2009.jpg",
+  "source_page_url": "https://commons.wikimedia.org/wiki/File:Sagafalabellasanmiguel2.JPG",
+  "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Sagafalabellasanmiguel2.JPG/1920px-Sagafalabellasanmiguel2.JPG",
+  "author": "Farid91 8",
+  "licence": "Public domain",
+  "photo_date": "2009-02-19",
+  "what_it_shows": "OLD STATE: Saga Falabella behind open surface parking in 2009.",
+  "geometry_notes": "OBSERVED: wide windowless box with projecting entrance frame, external stair, surface parking up to the pavement. Colours (white/turquoise) obsolete by 2019.",
+  "pixels": [
+   1920,
+   1440
+  ]
+ }
+]

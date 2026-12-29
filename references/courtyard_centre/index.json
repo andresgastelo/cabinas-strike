@@ -1,0 +1,57 @@
+[
+ {
+  "file": "01_satellite_deck_release_2018-01.jpg",
+  "source_page_url": "https://livingatlas.arcgis.com/wayback/",
+  "image_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/10768/{level}/{row}/{col}",
+  "author": "Esri World Imagery Wayback and its imagery providers",
+  "licence": "Esri terms of use / all rights reserved",
+  "photo_date": "unknown; imagery release 2018-01-31",
+  "what_it_shows": "Dark-paved chevron deck on the east side of a roughly trapezoid void, with a lift tower and kiosks on it and tan paving around it.",
+  "geometry_notes": "Crop of zoom-19 tiles 149883-149885 / 279863-279864, enlarged; covers about x=135-255 m, y=35-115 m in site.json metres, north up. The chevron is dark paving that continues, without a visible gap, into tan level 2 walkways to north, east and south. A box (lift tower) stands on the inner edge of its north arm. A dark grey polygon in the bend is probably the stage roof seen in the ground photos.",
+  "how_identified": "Position matched to the OSM outline; overlay on current Esri imagery agreed to within about 1-2 m by eye."
+ },
+ {
+  "file": "02_satellite_deck_release_2024-03.jpg",
+  "source_page_url": "https://livingatlas.arcgis.com/wayback/",
+  "image_url": "https://wayback.maptiles.arcgis.com/arcgis/rest/services/World_Imagery/WMTS/1.0.0/default028mm/MapServer/tile/13968/{level}/{row}/{col}",
+  "author": "Esri World Imagery Wayback and its imagery providers",
+  "licence": "Esri terms of use / all rights reserved",
+  "photo_date": "unknown; imagery release 2024-03-28",
+  "what_it_shows": "Dark-paved chevron deck on the east side of a roughly trapezoid void, with a lift tower and kiosks on it and tan paving around it.",
+  "geometry_notes": "Crop of zoom-19 tiles 149883-149885 / 279863-279864, enlarged; covers about x=135-255 m, y=35-115 m in site.json metres, north up. The chevron is dark paving that continues, without a visible gap, into tan level 2 walkways to north, east and south. A box (lift tower) stands on the inner edge of its north arm. A dark grey polygon in the bend is probably the stage roof seen in the ground photos.",
+  "how_identified": "Position matched to the OSM outline; overlay on current Esri imagery agreed to within about 1-2 m by eye."
+ },
+ {
+  "file": "03_plaza_stage_lift_tower_deck_above_night.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=lgV86BhJivU",
+  "image_url": "https://i.ytimg.com/vi/lgV86BhJivU/maxresdefault.jpg",
+  "author": "Andres Vega (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video listed as about 13 years old in Dec 2026",
+  "what_it_shows": "Lower plaza at night: tall lift tower at left, truss-roofed stage, spectators below and along the level 2 railing. Ripley sign fragment behind.",
+  "geometry_notes": "Deck edge bends at an obtuse angle around the stage. Shops are visible beneath the deck. Lift tower rises above the deck railing. Open sky over the plaza. Wide-angle lens.",
+  "how_identified": "Video title names Plaza San Miguel; Plaza San Miguel logos, Ripley or Lima tenant signs in frame or in sister frames. Match to the chevron is inferred from the bent deck edge, lift tower and stage."
+ },
+ {
+  "file": "04_under_deck_shops_and_seating_day.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=-fxDWF30XOo",
+  "image_url": "https://i.ytimg.com/vi/-fxDWF30XOo/maxres2.jpg",
+  "author": "KPOP A LA VENA (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video listed as about 4 years old in Dec 2026",
+  "what_it_shows": "Daytime dance on the lower plaza, audience and Perfumerias Unidas shopfront beneath the deck.",
+  "geometry_notes": "Round column, flat white soffit with downlights, plain white fascia, glass railing above; low wall used as seating at the plaza edge. Tan paving with white bands.",
+  "how_identified": "Video title names Plaza San Miguel; Plaza San Miguel logos, Ripley or Lima tenant signs in frame or in sister frames. Match to the chevron is inferred from the bent deck edge, lift tower and stage."
+ },
+ {
+  "file": "05_stage_under_open_sky_deck_columns.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=yWhR1iuPNEs",
+  "image_url": "https://i.ytimg.com/vi/yWhR1iuPNEs/maxres1.jpg",
+  "author": "CISNEROS CHRISTIAN (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video listed as about 11 years old in Dec 2026",
+  "what_it_shows": "Christmas event: raised stage with mall logos, truss roof, deck and shop behind.",
+  "geometry_notes": "Stage platform ESTIMATE 0.8-1 m high. Round columns set back from the deck edge, clear walking space and shopfronts behind them. Truss posts are event dressing, not mall structure.",
+  "how_identified": "Video title names Plaza San Miguel; Plaza San Miguel logos, Ripley or Lima tenant signs in frame or in sister frames. Match to the chevron is inferred from the bent deck edge, lift tower and stage."
+ }
+]

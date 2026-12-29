@@ -1,0 +1,112 @@
+[
+ {
+  "file": "01_drone_forecourt_stair_and_level2_gallery.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=gDksNLrAe5k",
+  "image_url": "https://i.ytimg.com/vi/gDksNLrAe5k/maxres1.jpg",
+  "author": "Kike Llinas (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2021-05-23",
+  "what_it_shows": "Drone view west over the La Marina forecourt: stair with an escalator on each side up to the open level 2 gallery; Riva Aguero tower behind it, Ripley roof at lower right.",
+  "geometry_notes": "OBSERVED: one straight stair, 3 flights and 2 landings, flanked by 2 escalators; lands on a level 2 deck corner cut diagonally between the tower east face and the E-W gallery. Climbs diagonally, roughly from SE (foot) to NW (top). Gallery front edge is a planted parapet on round columns, open covered space under it.",
+  "how_identified": "PLAZA SAN MIGUEL sign on blue block; layout matches OSM outline"
+ },
+ {
+  "file": "02_drone_forecourt_stair_crop_6x.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=gDksNLrAe5k",
+  "image_url": "https://i.ytimg.com/vi/gDksNLrAe5k/maxres1.jpg",
+  "author": "Kike Llinas (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2021-05-23",
+  "what_it_shows": "Enlarged crop (6x) of image 01: the forecourt stair and escalators.",
+  "geometry_notes": "ESTIMATE from line profile: about 31 step lines (12 + 11 + 8), but lines are only 2 px apart, so count is +/-4 and may be aliased. At 0.16-0.17 m per riser about 5 m rise. By escalator proportion: escalators about 1.6 m overall, stair about 2.5-3 m clear, whole group about 6-6.5 m wide, about 12-14 m long in plan.",
+  "how_identified": "crop of 01"
+ },
+ {
+  "file": "03_drone_forecourt_wide_ripley_and_courtyard_edge.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=gDksNLrAe5k",
+  "image_url": "https://i.ytimg.com/vi/gDksNLrAe5k/maxres2.jpg",
+  "author": "Kike Llinas (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2021-05-23",
+  "what_it_shows": "Same drone flight, higher and farther: stair, forecourt, Ripley, and part of the courtyard deck at right.",
+  "geometry_notes": "Position of the stair relative to La Marina, the tower and Ripley. Level 2 gallery starts at the tower and runs toward Ripley.",
+  "how_identified": "PLAZA SAN MIGUEL totem and signs"
+ },
+ {
+  "file": "04_level1_mantaro_escalator_at_crocs_2022.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=11subgO27Uo",
+  "image_url": "https://i.ytimg.com/vi/11subgO27Uo/maxres1.jpg",
+  "author": "AltoEnVideos (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2022-08-05",
+  "what_it_shows": "Level 1 corridor: escalator climbing away beside Crocs, to a level 2 bridge with glass railing.",
+  "geometry_notes": "OBSERVED: single visible run in a void in mid-corridor, walkway on the right past it. Column sign points up to Plaza a la Carta restaurants, levels 2 and 3. Directory: Crocs = Corredor Mantaro level 1. Links levels 1-2.",
+  "how_identified": "Plaza a la Carta directory sign; tenants match mall directory"
+ },
+ {
+  "file": "05_top_of_twin_escalators_level2_looking_west.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=Z5JfDwgq-CE",
+  "image_url": "https://i.ytimg.com/vi/Z5JfDwgq-CE/maxresdefault.jpg",
+  "author": "Genesis Navas (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2024-05-16",
+  "what_it_shows": "Crop of a collage thumbnail (3x): from the top of the paired escalators at level 2 down the open street. Ripley left, Samsonite right, Calvin Klein and CAT below left.",
+  "geometry_notes": "OBSERVED: two parallel escalators, tight gap between them, glass balustrade and black handrail, in mid-street. INFERRED: foot west, top east (Ripley, the south block, is on the left). Glass railings with dark posts and metal handrail on both galleries. Links levels 1-2.",
+  "how_identified": "RIPLEY sign and tenants that match the directory"
+ },
+ {
+  "file": "06_tower_level3_escalators_at_tai_loy.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=QPNVion2GhQ",
+  "image_url": "https://i.ytimg.com/vi/QPNVion2GhQ/maxres1.jpg",
+  "author": "Peru'da Bir Türk (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2026-12-07",
+  "what_it_shows": "Escalator landings inside the Riva Aguero tower beside Tai Loy.",
+  "geometry_notes": "OBSERVED: escalator pair around an open void by Tai Loy, dark metal-clad inclined underside of another run above. Directory: Tai Loy = tower level 3. Indoor, not in the open-air streets.",
+  "how_identified": "Tai Loy location in mall directory; video title"
+ },
+ {
+  "file": "07_two_level_street_section_2013.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=J0dzNMQR-CU",
+  "image_url": "https://i.ytimg.com/vi/J0dzNMQR-CU/maxres2.jpg",
+  "author": "F4NATIC0 RUNZER (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "2013 (caption in the image); video published 2022-03-23",
+  "what_it_shows": "Frontal view along the open-air street from a level 2 crossing; galleries both sides and a bridge at the far end.",
+  "geometry_notes": "ESTIMATE of floor to floor from railing (taken as 1.1 m) in the right foreground: about 4-4.5 m before correcting for looking down, so 4.5-5 m likely. Glass infill, dark posts, light round handrail. OLD: blue and white trim is now orange and white.",
+  "how_identified": "Plaza San Miguel logo on banners; compilation video of the mall"
+ },
+ {
+  "file": "08_level2_galleries_pionier_side_night_2026.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=uDlofiVQ1F4",
+  "image_url": "https://i.ytimg.com/vi/uDlofiVQ1F4/maxres1.jpg",
+  "author": "CalleViva 4k (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2026-11-04",
+  "what_it_shows": "Level 2 gallery opposite Pionier, void between, crossing at far end. Person fills the right side.",
+  "geometry_notes": "Glass railing, dark posts, round metal handrail on both sides; level 1 shops directly below the gallery edge.",
+  "how_identified": "Pionier and other tenants match the directory"
+ },
+ {
+  "file": "09_sheet_2022_walk_vertical_elements.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=11subgO27Uo",
+  "image_url": "storyboard frames (i.ytimg.com/sb/11subgO27Uo/), assembled into a sheet, enlarged 2x",
+  "author": "AltoEnVideos (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2022-08-05 (caption in the video says 1 August 2022)",
+  "what_it_shows": "Twelve low-resolution video preview frames, labelled with video time, of stairs, escalators, lift tower and bridges.",
+  "geometry_notes": "Frame 480 s: twin escalators side view, foot on level 1 by the yellow shop under Samsonite, top on level 2; level 3 set back above. Frame 600 s: free-standing lift tower attached to a level 2 bridge that crosses over Plaza Central. Frame 910 s: metal-railed opening in the level 2 deck, probably a stair down.",
+  "how_identified": "Captions in the video and tenant signs"
+ },
+ {
+  "file": "10_sheet_2025_walk_level2_steps_and_ramp.jpg",
+  "source_page_url": "https://www.youtube.com/watch?v=8mv4eFY_48I",
+  "image_url": "storyboard frames (i.ytimg.com/sb/8mv4eFY_48I/), assembled into a sheet, enlarged 2x",
+  "author": "NeoWalk 4K (YouTube channel)",
+  "licence": "unknown / all rights reserved",
+  "photo_date": "unknown; video published 2025-08-02",
+  "what_it_shows": "Six low-resolution video preview frames, labelled with video time, of level changes on level 2.",
+  "geometry_notes": "OBSERVED: about 3-4 low steps (roughly 0.5-0.6 m) between the older level 2 deck and the Levis / American Eagle floor; steel tube handrails; paired escalators start on the raised floor and climb to level 3. Frame 870 s: a ramp with a horizontal-bar steel railing.",
+  "how_identified": "Levis and American Eagle are level 2 in the mall directory"
+ }
+]
