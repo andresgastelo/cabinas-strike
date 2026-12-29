@@ -10,6 +10,12 @@ struct SpawnCandidate {
     bool InBounds;
 };
 
+inline bool SafeRespawnPoint(const SpawnCandidate& p, double exclusionCm) {
+    return std::isfinite(exclusionCm) && exclusionCm >= 0 && p.HasFloor &&
+           p.CapsuleClear && p.InBounds && std::isfinite(p.DeathDistanceCm) &&
+           p.DeathDistanceCm > exclusionCm;
+}
+
 // Server supplies fresh collision probes and uniform random rolls in [0, n).
 // Return count when no safe candidate exists. Retry with fresh probes next tick.
 template<class Roll>
@@ -20,9 +26,7 @@ std::size_t SelectRespawn(double elapsedSeconds, double exclusionCm,
     std::size_t selected = count;
     std::size_t valid = 0;
     for (std::size_t i = 0; i < count; ++i) {
-        const auto& p = points[i];
-        if (!p.HasFloor || !p.CapsuleClear || !p.InBounds ||
-            !std::isfinite(p.DeathDistanceCm) || p.DeathDistanceCm <= exclusionCm) continue;
+        if (!SafeRespawnPoint(points[i], exclusionCm)) continue;
         ++valid;
         if (valid == 1 || roll(valid) == 0) selected = i;
     }
