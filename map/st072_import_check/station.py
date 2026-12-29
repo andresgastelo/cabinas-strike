@@ -39,7 +39,7 @@ def sample(points, station):
             return (station, x+t*(u-x), y+t*(v-y))
 
 
-def compare(points, stream, tolerance):
+def compare(points, stream, tolerance, *, diagnostic=False):
     if not math.isfinite(tolerance) or tolerance < 0:
         raise ValueError('Invalid tolerance')
     rows = csv.reader(stream, strict=True)
@@ -52,6 +52,9 @@ def compare(points, stream, tolerance):
         station, x, y = map(float, row)
         if not all(map(math.isfinite, (station, x, y))) or station <= previous:
             raise ValueError('Expected finite coordinates in increasing station order')
+        # Permit ordinary floating-point subtraction noise at exact meter steps.
+        if not diagnostic and previous >= 0 and station - previous > 1.0 + 1e-9:
+            raise ValueError(f'Coverage gap from {previous:.6f} to {station:.6f} m')
         previous = station
         missing.discard(station)
         error = math.dist((x, y), sample(points, station)[1:])
@@ -67,12 +70,15 @@ if __name__ == '__main__':
     parser.add_argument('survey', type=Path)
     parser.add_argument('capture', type=Path)
     parser.add_argument('--tolerance-cm', type=float, required=True)
+    parser.add_argument('--diagnostic', action='store_true',
+                        help='Allow sparse captures for diagnosis only (exit 3 if within tolerance)')
     args = parser.parse_args()
     try:
         points = load(args.survey)
         with args.capture.open(encoding='utf-8-sig', newline='') as stream:
-            errors = compare(points, stream, args.tolerance_cm)
-        print(json.dumps({'failed_station_m_and_error_cm': errors}))
-        raise SystemExit(int(bool(errors)))
+            errors = compare(points, stream, args.tolerance_cm, diagnostic=args.diagnostic)
+        print(json.dumps({'coverage_mode': 'diagnostic' if args.diagnostic else 'one_meter',
+                          'failed_station_m_and_error_cm': errors}))
+        raise SystemExit(1 if errors else (3 if args.diagnostic else 0))
     except (ValueError, OSError, csv.Error) as exc:
         parser.error(str(exc))

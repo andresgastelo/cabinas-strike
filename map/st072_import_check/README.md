@@ -5,9 +5,9 @@ Use a reviewed V-only scratch copy with Python 3.11+. Supply map/manuel_estacio/
     python -B test_station.py survey.json
     python -B station.py survey.json actual.csv --tolerance-cm 10
 
-Export actual road centerline positions independently from UE as UTF-8 CSV with header station_m,x_cm,y_cm. Use the nine original station labels in ascending order, including the unnamed footway and both shape points. Add intermediate samples to catch spline overshoot. Use the documented import transform to undo world translation and yaw. In this frame Espinar is (0,0), X points east and Y south in centimeters. Never derive the transform by fitting the tested points. Compare like projections using the ST_072 walk convention at latitude -12.0835. Intermediate targets linearly interpolate published station labels rounded to 0.1 m.
+Export actual road centerline positions independently from UE as UTF-8 CSV with header station_m,x_cm,y_cm. Use the nine original station labels in ascending order, including the unnamed footway and both shape points. Require intermediate samples no more than one nominal meter apart to catch spline overshoot. Use the documented import transform to undo world translation and yaw. In this frame Espinar is (0,0), X points east and Y south in centimeters. Never derive the transform by fitting the tested points. Compare like projections using the ST_072 walk convention at latitude -12.0835. Intermediate targets linearly interpolate published station labels rounded to 0.1 m.
 
-Ten centimeters is an example import tolerance, not survey accuracy. Exit 0 means all sampled points were within tolerance, 1 lists station and horizontal error in centimeters, 2 means invalid inputs. Record map/build, projection, tolerance and counts locally. A passing synthetic test cannot verify gameplay, width, elevation, surfaces, access or door locations. Both 255 m and the estimated 473 m for 117 remain unconfirmed. No pin moves or facade placement.
+Ten centimeters is an example import tolerance, not survey accuracy. Exit 0 requires all nine labels, no gap over one meter and all samples within tolerance. Exit 1 lists geometry errors in centimeters. Exit 2 indicates invalid or incomplete inputs. For a sparse diagnostic only, append --diagnostic. This still requires all nine labels and returns 3 even when the sampled positions match. Record map/build, projection, tolerance and counts locally. A passing synthetic test cannot verify gameplay, width, elevation, surfaces, access or door locations. Both 255 m and the estimated 473 m for 117 remain unconfirmed. No pin moves or facade placement.
 
 ## Optional Unreal Editor spline export
 
@@ -28,3 +28,9 @@ Run the portable callback tests with the same pinned survey.
     python -B test_export.py survey.json
 
 The tests simulate translated and rotated positions and a bowed road that matches at every control point. Unreal API calls require separate editor verification.
+
+## Coverage regression
+
+A complete editor export has 556 rows of data. The validator checks the distances between station labels so padding a gap elsewhere cannot hide it. Other independently sampled captures can use a different count with full coverage. The gap check allows 1e-9 m for floating-point noise. Labels alone cannot prove engine provenance.
+
+On a disposable V copy remove one intermediate row and verify exit 2 with the gap endpoints. The untouched export must remain available for geometry review. Never treat a diagnostic exit as a passing run.

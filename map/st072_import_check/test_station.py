@@ -7,13 +7,13 @@ from station import FIELDS, compare, load, sample
 
 
 class Route(unittest.TestCase):
-    def check(self, rows):
+    def check(self, rows, *, diagnostic=True):
         buf = io.StringIO()
         writer = csv.writer(buf)
         writer.writerow(FIELDS)
         writer.writerows(rows)
         buf.seek(0)
-        return compare(self.points, buf, 1)
+        return compare(self.points, buf, 1, diagnostic=diagnostic)
 
     def test_control(self):
         self.assertEqual(len(self.points), 9)
@@ -23,7 +23,7 @@ class Route(unittest.TestCase):
 
     def test_dense(self):
         stations = {p[0] for p in self.points} | set(range(551))
-        self.assertFalse(self.check([sample(self.points, s) for s in sorted(stations)]))
+        self.assertFalse(self.check([sample(self.points, s) for s in sorted(stations)], diagnostic=False))
 
     def test_bad_geometry(self):
         for scale in (-1, 0.01, 100):
