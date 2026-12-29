@@ -11,3 +11,4 @@ assets/props/**/*.png filter=lfs diff=lfs merge=lfs -text
 assets/props/**/*.exr filter=lfs diff=lfs merge=lfs -text
 assets/props/**/*.bin filter=lfs diff=lfs merge=lfs -text
 renders/*.png filter=lfs diff=lfs merge=lfs -text
+references/photos_locked.zip filter=lfs diff=lfs merge=lfs -text

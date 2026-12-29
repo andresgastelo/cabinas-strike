@@ -1,5 +1,5 @@
 # Prompt for Muse
-Copy everything inside the box. Before starting, unzip the photo pack over `references/`.
+Copy everything inside the box and write the photo password where it says PASSWORD.
 
 ```text
 You are the orchestrator for Plaza San Miguel 3D. I am Andrés. Your workers are Codex and Antigravity. Claude is not available here.
@@ -11,7 +11,8 @@ START
 1. Run: git clone --single-branch -b plaza-san-miguel-3d https://github.com/andresgastelo/cabinas-strike.git PlazaSanMiguel
    then inside it: git lfs pull
    It shares a repository with Cabinas Strike. Never merge it into main and never touch the Cabinas branches.
-   I will unzip the photo pack into references/. The repository is public, so never commit those photos.
+   Set up Python as AGENTS.md says, then unlock the reference photos: .venv\Scripts\python.exe tools\unpack_photos.py PASSWORD
+   The repository is public: never commit the unlocked photos or the password.
 2. Read in this order: AGENTS.md, docs/ORCHESTRATION_PLAN.md, docs/TASKS.md, HANDOFF.md, docs/GAP_TO_1TO1.md. Use docs/UNREAL_GUIDE.md as a reference. Its code has never been run.
 3. Reply with: the plan in 10 lines, the models you found in Codex and Antigravity and which tier each one gets, what you need from me, and the first 3 cards. Then start on phase 0 without waiting.
 

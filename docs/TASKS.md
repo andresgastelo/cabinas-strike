@@ -10,7 +10,7 @@ Files the agents create as they go: `docs/ROSTER.md`, `docs/STATUS.md`, `evidenc
 | ID | Tier | Task | Done when | Judge | Status |
 |---|---|---|---|---|---|
 | H1 | Andrés | Install Unreal 5.8.4 from the Epic launcher: Core and Templates, nothing else. Sign in, accept the licence. Keep 150 GB free. | `UnrealEditor.exe` starts | none | TODO |
-| S1 | T1 | Clone as in `README.md`, `git lfs pull`, set up Python. Unzip the photo pack over `references/`. Run `test_layout.py`, `check_glb.py`, `make_ue_manifest.py`. Report graphics card, video memory, RAM, free disk. | 10 PASS, paint colours PASS, logos PASS. The GLB is over 200 MB (a file of about 130 bytes means LFS did not download) | T0 | TODO |
+| S1 | T1 | Clone as in `README.md`, `git lfs pull`, set up Python. Unlock the photos with `tools/unpack_photos.py`. Run `test_layout.py`, `check_glb.py`, `make_ue_manifest.py`. Report graphics card, video memory, RAM, free disk. | 10 PASS, paint colours PASS, logos PASS. The GLB is over 200 MB (a file of about 130 bytes means LFS did not download) | T0 | TODO |
 | S2 | T2 | After H1: project `unreal/Plaza` from the First Person **Blueprint** template, DirectX 12, Lumen, Nanite, virtual shadow maps, One File Per Actor on. Enable Python and Unreal MCP (this PC only, it has no password). | Project opens from the command line twice with no errors in the log | T3 | TODO |
 | S3 | T1 | List the models and usage left in Codex and Antigravity. Muse writes `docs/ROSTER.md`. | Every tier has a name, and the judge is in a different tool than the builder | Andrés | TODO |
 

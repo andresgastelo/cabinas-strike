@@ -10,3 +10,5 @@ pyproj==3.8.0
 requests==2.34.2
 shapely==2.2.0
 urllib3==2.8.1
+pycryptodomex==3.24.2
+pyzipper==0.4.0

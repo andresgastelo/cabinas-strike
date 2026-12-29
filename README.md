@@ -7,4 +7,4 @@ Walkable model of the Plaza San Miguel mall and the Shopping Center San Miguel (
 **Only to change geometry:** Python 3.12+ and Blender 4.5 LTS with an NVIDIA RTX card, then `.\build.ps1`. Modes: `day`, `night`, `both`, `reel` (short video frames), `walk` (long video), `export` (the file for Unreal).
 
 Map data (c) OpenStreetMap contributors, ODbL. Materials, props and skies: Poly Haven and ambientCG, CC0.
-**The reference photos are not here.** Most are all rights reserved, so only their source lists are included. The photo pack is shared privately. Never commit it. Shop names and logos belong to their owners.
+**The reference photos are locked** in `references/photos_locked.zip`, because most are all rights reserved. Unlock with `.venv\Scripts\python.exe tools\unpack_photos.py PASSWORD` (ask Andrés). Never commit them unlocked. Shop names and logos belong to their owners.
