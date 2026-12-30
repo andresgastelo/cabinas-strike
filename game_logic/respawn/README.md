@@ -43,3 +43,12 @@ After V clearance in a two-client UE test use three points at X 0, 70 and 200 cm
 With at most eight candidate volumes and 16 waiting players, compare maximal disjoint subsets before reserving. Prefer maximum simultaneous placements, then earlier waiting rows. Shuffle the input slots and supply longest waits first. The search checks at most 255 nonempty subsets. Larger inputs keep conservative conflict removal. The cutoffs bound work and require profiling before tuning.
 
 On V after clearance place three test volumes at X 70, 0 and 140 cm with 40 cm radii. Make all three safe for two waiting players. Expect the two outer points in all six input orders. Keep the middle point pending in a separate trial and confirm both outer points remain unavailable until release. Record server frame cost at the search limit.
+
+## Spawn planner microbenchmark
+
+    g++ -std=c++17 -O2 SpawnBenchmark.cpp -o benchmark
+    ./benchmark
+
+Run the same benchmark source alongside the headers from #55 and this revision in separate scratch directories. Alternate three pairs using the same compiler and machine. Each line gives mode, assignment checksum and mean microseconds per batch over 10,000 iterations. Compare checksums before comparing the median of the three means. Mode 0 uses eight disjoint spots. Mode 1 uses three isolated clusters of 3, 3 and 2 with every player eligible. Mode 2 uses the clusters with seeded sparse eligibility and includes random generation cost. All modes use 16 players and a fresh reservation book per batch.
+
+The small-pool search skips disjoint pools, restores original probe bits for each trial and stops when the theoretical placement bound and earliest possible player priority are both reached. The fixed storage assumes the existing eight-slot and 16-player limits. Update storage and bit widths before raising limits. Measure live server costs separately using Unreal Insights after V-only clearance.

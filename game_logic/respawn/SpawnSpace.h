@@ -1,5 +1,6 @@
 #pragma once
 #include "SpawnReservations.h"
+#include <array>
 
 namespace Cabinas {
 // Upright capsule in world centimeters. Half height includes both end caps.
@@ -33,24 +34,47 @@ class SpatialReservations {
                            std::vector<RespawnRequest>& rows) {
         const auto n=volumes.size();
         const unsigned all=(1u<<n)-1;
-        std::vector<unsigned> conflicts(n);
+        std::array<unsigned,8> conflicts{};
         for (unsigned i=0;i<n;++i)
             for (unsigned j=0;j<i;++j)
                 if (SpawnConflict(volumes[i],volumes[j])) {
                     conflicts[i]|=1u<<j;
                     conflicts[j]|=1u<<i;
                 }
-        unsigned best=0, bestCount=0, bestPriority=0;
-        for (unsigned mask=1;mask<=all;++mask) {
-            unsigned blocked=0;
-            for (unsigned i=0;i<n;++i)
-                if (mask & (1u<<i)) blocked|=conflicts[i];
-            if ((blocked & mask) || (blocked | mask)!=all) continue;
-            auto trial=rows;
-            for (auto& row:trial)
+        if (std::none_of(conflicts.begin(),conflicts.end(),[](unsigned x){return x!=0;}))
+            return;
+
+        // Freeze original probe bits before reusing the same rows for each mask.
+        std::array<unsigned,16> clear{};
+        for (unsigned i=0;i<rows.size();++i)
+            for (unsigned j=0;j<n;++j)
+                if (rows[i].points[j].CapsuleClear) clear[i]|=1u<<j;
+        auto apply = [&](unsigned mask) {
+            for (unsigned i=0;i<rows.size();++i)
                 for (unsigned j=0;j<n;++j)
-                    if (!(mask & (1u<<j))) row.points[j].CapsuleClear=false;
-            const auto plan=PlanRespawns(trial).value();
+                    rows[i].points[j].CapsuleClear=(clear[i] & mask & (1u<<j))!=0;
+        };
+        std::array<unsigned,256> candidates{};
+        unsigned total=0, upper=0;
+        for (unsigned mask=1;mask<=all;++mask) {
+            unsigned blocked=0, size=0;
+            for (unsigned i=0;i<n;++i)
+                if (mask & (1u<<i)) {
+                    blocked|=conflicts[i];
+                    ++size;
+                    if (blocked & mask) break;
+                }
+            if ((blocked & mask) || (blocked | mask)!=all) continue;
+            candidates[total++]=mask;
+            upper=(std::max)(upper,size);
+        }
+        upper=(std::min)(upper,static_cast<unsigned>(rows.size()));
+        const unsigned idealPriority=((1u<<upper)-1)<<(rows.size()-upper);
+        unsigned best=0, bestCount=0, bestPriority=0;
+        for (unsigned k=0;k<total;++k) {
+            const unsigned mask=candidates[k];
+            apply(mask);
+            const auto plan=PlanRespawns(rows).value();
             unsigned count=0, priority=0;
             for (const auto& assignment:plan) {
                 priority=(priority<<1) | unsigned(assignment.has_value());
@@ -60,11 +84,11 @@ class SpatialReservations {
                 best=mask;
                 bestCount=count;
                 bestPriority=priority;
+                // No later layout can seat more players or improve priority.
+                if (count==upper && priority==idealPriority) break;
             }
         }
-        for (auto& row:rows)
-            for (unsigned j=0;j<n;++j)
-                if (!(best & (1u<<j))) row.points[j].CapsuleClear=false;
+        apply(best);
     }
 public:
     bool Current(const SpawnTicket& ticket) const { return book_.Current(ticket); }
