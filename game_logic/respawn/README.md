@@ -97,3 +97,17 @@ Current reports false during both callbacks to prevent nested consumption.
 The book keeps the slot occupied until TryPlace finishes. Failure permits
 a new reservation. A duplicate callback returns false without changing
 the outer attempt, so never undo another attempt based on false alone.
+
+### Contested spawn priority
+
+Use ReserveLongestWaiting from SpawnPriority.h when building the server
+batch from unordered sessions. Pass one WaitingSpawn per dead life, the
+shared shuffled volume list and a persistent server random generator.
+Measure elapsed seconds from the original death, including retries.
+Longer waits take precedence within the planner's matching rules. Exact
+ties use a fresh shuffle. Invalid timers cannot win a slot. Apply every
+ticket by session and life, never by its position in the input list.
+
+On V after clearance, contest one safe point with waits of 5 and 12
+seconds in both input orders. Expect the 12-second player first. Block
+that player's point alone and verify the other player can still spawn.
