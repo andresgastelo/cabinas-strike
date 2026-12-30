@@ -55,3 +55,21 @@ to both owners. Remaining includes the current rider.
 After V clearance, delay the first callback through a cancellation and
 retry. Verify a different rider can exit, the old callback cannot consume
 a replacement ticket, and the retried rider flees exactly once.
+
+## Stalled animations
+
+TimedExits wraps AnimatedExits for server-controlled timeouts. Supply
+monotonic simulation ticks and a positive duration appropriate for the
+clip. Poll before processing callbacks each tick. At or beyond the
+deadline Poll returns the ticket once. Retain it and request a stop.
+Ordinary Finish callbacks are rejected during cancellation.
+
+Only call ConfirmStopped after movement stops and the door is clear.
+Pass false for a seated rider to retry, or true for an already completed
+physical exit. Dispatch flee only for an accepted outside completion.
+Use Departed for confirmed removal after clearance. If stop confirmation
+never arrives, keep the doorway reserved and escalate to the actor owner.
+
+After V clearance suppress a completion event in an isolated UE session.
+Check one stop request, no overlapping rider, and a safe retry after
+confirmation. Repeat with a late physical exit and verify no reseating.
