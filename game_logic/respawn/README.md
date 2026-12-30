@@ -31,6 +31,15 @@ After V-only clearance, delay one client's placement by a tick and reverse the t
 
 Use SpatialReservations as the single match owner instead of SpawnReservations when candidate volumes may intersect. Supply world-space upright capsule centers in cm and scaled dimensions large enough for every eligible pawn. Use the same coordinate frame for pending and current volumes. Cancel outstanding work before rebasing coordinates. Include any safety margin in both radius and half height. Tangency counts as a conflict.
 
-The wrapper excludes locations touching pending capsules even when their IDs differ or a prior location has streamed out. For conflicts inside a tentative batch, earlier assigned rows win and conflicting columns are removed before retrying. This conservative policy can defer players even when another arrangement would fit more. Keep pools bounded and prioritize longer waits. Only dispatch returned tickets. Continue to check live geometry immediately before placement and release on cancellation.
+The wrapper excludes locations touching pending capsules even when their IDs differ or a prior location has streamed out. For batches beyond the small-pool limits below, conflicts inside a tentative batch are handled as follows. Within each attempt, earlier assigned rows win and conflicting columns are removed before retrying. This conservative policy can defer players even when another arrangement would fit more. Keep pools bounded and prioritize longer waits. Only dispatch returned tickets. Continue to check live geometry immediately before placement and release on cancellation.
 
 After V clearance in a two-client UE test use three points at X 0, 70 and 200 cm with equal Y and Z, radius 40 cm and half height 90 cm. Expect the first and third points. Keep the first pending and offer the second alone next tick. Expect no assignment. Cancel the first and retry. Verify a stale cancellation cannot release the new reservation. Repeat with separate floors and validate floor and ceiling collision independently.
+
+## Small overlapping pools
+
+    g++ -std=c++17 -O2 -Wall -Wextra -Werror -pedantic ConflictTest.cpp -o conflict_test
+    ./conflict_test
+
+With at most eight candidate volumes and 16 waiting players, compare maximal disjoint subsets before reserving. Prefer maximum simultaneous placements, then earlier waiting rows. Shuffle the input slots and supply longest waits first. The search checks at most 255 nonempty subsets. Larger inputs keep conservative conflict removal. The cutoffs bound work and require profiling before tuning.
+
+On V after clearance place three test volumes at X 70, 0 and 140 cm with 40 cm radii. Make all three safe for two waiting players. Expect the two outer points in all six input orders. Keep the middle point pending in a separate trial and confirm both outer points remain unavailable until release. Record server frame cost at the search limit.
