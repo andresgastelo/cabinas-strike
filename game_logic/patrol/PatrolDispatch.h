@@ -20,11 +20,18 @@ public:
     };
     struct Assignment { Id incident, officer, serial; };
 
+    // Issue IDs once per world. Retain only open incidents.
+    std::optional<Id> Open() {
+        if (lastIncident_ == (std::numeric_limits<Id>::max)()) return std::nullopt;
+        open_.insert(++lastIncident_);
+        return lastIncident_;
+    }
+
     // Request one additional responder. An empty result means retry later
     // or the requested total is already covered. Invalid snapshots fail closed.
     std::optional<Assignment> Request(Id incident, unsigned desired,
                                       const std::vector<Candidate>& candidates) {
-        if (!incident || !desired || serial_ == (std::numeric_limits<Id>::max)())
+        if (!open_.count(incident) || !desired || serial_ == (std::numeric_limits<Id>::max)())
             return std::nullopt;
         unsigned assigned = 0;
         for (const auto& entry : active_)
@@ -59,6 +66,7 @@ public:
     }
 
     void Resolve(Id incident) {
+        if (!open_.erase(incident)) return;
         for (auto it = active_.begin(); it != active_.end();) {
             if (it->second.incident == incident) it = active_.erase(it);
             else ++it;
@@ -70,6 +78,8 @@ public:
     PatrolDispatch& operator=(const PatrolDispatch&) = delete;
 private:
     std::map<Id,Assignment> active_;
+    std::set<Id> open_;
+    Id lastIncident_ = 0;
     Id serial_ = 0;
 };
 }
