@@ -48,3 +48,18 @@ discard callbacks through a weak world owner on teardown.
 After V clearance, delay a backup path result until after incident closure
 and officer reassignment. Expect no extra dispatch and no cancellation
 of the new assignment when the old closure event is replayed.
+
+## Simultaneous calls
+
+Before requesting backup, submit one Cover batch per server snapshot
+in priority order. Include one row per open incident with current route
+estimates. Closed or duplicate calls and duplicate officer IDs in a row
+invalidate the batch. Existing assignments stay fixed. Cover maximizes
+newly covered calls, favoring earlier rows in contention. Route time
+orders choices without guaranteeing minimum total travel time.
+Dispatch only returned current tickets and refresh unmatched calls later.
+
+After V clearance, place two incidents on opposite sides of a blocked
+street in a disposable San Miguel session. Officer 1 reaches either and
+is fastest to A. Officer 2 reaches only A. Submit A first and expect
+officer 2 at A and officer 1 at B. Repeat without duplicating orders.
