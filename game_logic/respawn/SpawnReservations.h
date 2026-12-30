@@ -26,6 +26,11 @@ public:
     SpawnReservations(const SpawnReservations&) = delete;
     SpawnReservations& operator=(const SpawnReservations&) = delete;
 
+    bool WaitingAllowed(DeadPlayer p) const {
+        const auto last=completed_.find(p.session);
+        return !pending_.count(p.session) && (last==completed_.end() || last->second<p.life);
+    }
+
     bool Current(const SpawnTicket& t) const {
         const auto it = pending_.find(t.player.session);
         return it != pending_.end() && it->second.serial == t.serial &&
@@ -44,9 +49,7 @@ public:
             const auto p = players[i];
             if (!p.session || !p.life || !unique.insert(p.session).second ||
                 rows[i].points.size()!=slots.size()) return std::nullopt;
-            const auto last=completed_.find(p.session);
-            const bool skip=pending_.count(p.session) ||
-                (last!=completed_.end() && last->second>=p.life);
+            const bool skip=!WaitingAllowed(p);
             for (std::size_t j=0;j<slots.size();++j)
                 if (skip || held_.count(slots[j])) rows[i].points[j].CapsuleClear=false;
         }

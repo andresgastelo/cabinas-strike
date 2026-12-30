@@ -26,6 +26,46 @@ inline bool SpawnConflict(const SpawnVolume& a, const SpawnVolume& b) {
 class SpatialReservations {
     SpawnReservations book_;
     std::map<std::uint64_t,SpawnVolume> active_;
+
+    // Enumerate maximal disjoint sets only for small pools. Any smaller safe
+    // set can be extended to a maximal one without losing a feasible match.
+    static void SelectPool(const std::vector<SpawnVolume>& volumes,
+                           std::vector<RespawnRequest>& rows) {
+        const auto n=volumes.size();
+        const unsigned all=(1u<<n)-1;
+        std::vector<unsigned> conflicts(n);
+        for (unsigned i=0;i<n;++i)
+            for (unsigned j=0;j<i;++j)
+                if (SpawnConflict(volumes[i],volumes[j])) {
+                    conflicts[i]|=1u<<j;
+                    conflicts[j]|=1u<<i;
+                }
+        unsigned best=0, bestCount=0, bestPriority=0;
+        for (unsigned mask=1;mask<=all;++mask) {
+            unsigned blocked=0;
+            for (unsigned i=0;i<n;++i)
+                if (mask & (1u<<i)) blocked|=conflicts[i];
+            if ((blocked & mask) || (blocked | mask)!=all) continue;
+            auto trial=rows;
+            for (auto& row:trial)
+                for (unsigned j=0;j<n;++j)
+                    if (!(mask & (1u<<j))) row.points[j].CapsuleClear=false;
+            const auto plan=PlanRespawns(trial).value();
+            unsigned count=0, priority=0;
+            for (const auto& assignment:plan) {
+                priority=(priority<<1) | unsigned(assignment.has_value());
+                count+=assignment.has_value();
+            }
+            if (count>bestCount || (count==bestCount && priority>bestPriority)) {
+                best=mask;
+                bestCount=count;
+                bestPriority=priority;
+            }
+        }
+        for (auto& row:rows)
+            for (unsigned j=0;j<n;++j)
+                if (!(best & (1u<<j))) row.points[j].CapsuleClear=false;
+    }
 public:
     bool Current(const SpawnTicket& ticket) const { return book_.Current(ticket); }
 
@@ -53,6 +93,13 @@ public:
             for (const auto& held : active_)
                 if (SpawnConflict(volumes[j],held.second)) { exclude(j); break; }
 
+        if (players.size()!=rows.size()) return std::nullopt;
+        if (volumes.size()<=8 && rows.size()<=16 && rows.size()>1) {
+            for (std::size_t i=0;i<rows.size();++i)
+                if (!book_.WaitingAllowed(players[i]))
+                    for (auto& point:rows[i].points) point.CapsuleClear=false;
+            SelectPool(volumes,rows);
+        }
         // Each retry removes at least one conflicting column. No ticket escapes
         // until all tentative placements are mutually compatible.
         for (;;) {
