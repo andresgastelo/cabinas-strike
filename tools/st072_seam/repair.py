@@ -1,0 +1,64 @@
+"""Compare two paired ST_072 captures with identical sampling settings."""
+import argparse
+import csv
+import json
+import math
+from itertools import combinations
+from pathlib import Path
+
+from seam import classify, read
+
+
+def findings(pair, half, step, drift):
+    details = []
+    classify(*pair, half, step, drift, details)
+    return {(d["kind"], d["start"], d["end"], (direction,)) for d in details
+            for direction in (d["passes"] if d["kind"] != "disagreeing_stations" else ["both"])}
+
+
+def obscured(key, pair, half):
+    kind, start, end, passes = key
+    if kind == "missing_stations":
+        return False
+    return any(series[i+half] is None
+               for name, series in zip(("forward", "reverse"), pair) if name in passes or "both" in passes
+               for i in range(start, end+1))
+
+
+def compare_repair(paths, half, step, drift):
+    if len(paths) != 4 or any(a.samefile(b) for a, b in combinations(paths, 2)):
+        raise ValueError
+    if not 1 <= half <= 10000 or not all(math.isfinite(x) and x >= 0 for x in (step, drift)):
+        raise ValueError
+    samples = []
+    for i, path in enumerate(paths):
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            meta, heights = read(stream, half, bool(i % 2))
+        if i == 0:
+            reference = meta
+        elif meta != reference:
+            raise ValueError
+        samples.append(heights)
+    before, after = samples[:2], samples[2:]
+    old = findings(before, half, step, drift)
+    new = findings(after, half, step, drift)
+    hidden = sum(obscured(key, after, half) for key in old - new)
+    revealed = sum(obscured(key, before, half) for key in new - old)
+    return dict(persistent=len(old & new), cleared=len(old-new)-hidden,
+                obscured=hidden, introduced=len(new-old)-revealed,
+                newly_observable=revealed, remaining=len(new))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("captures", nargs=4, type=Path)
+    parser.add_argument("--half", type=int, required=True)
+    parser.add_argument("--step-cm", type=float, required=True)
+    parser.add_argument("--drift-cm", type=float, required=True)
+    args = parser.parse_args()
+    try:
+        report = compare_repair(args.captures, args.half, args.step_cm, args.drift_cm)
+    except (OSError, ValueError, csv.Error):
+        parser.error("Expected four distinct matched captures and valid thresholds")
+    print(json.dumps(report))
+    raise SystemExit(int(report["remaining"] > 0))

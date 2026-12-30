@@ -62,3 +62,24 @@ while walking from -1 toward -2. A disagreement implicates the pair
 without assigning fault. Count a shared step once. If one trace misses,
 the other can still reveal a step. Return to the same camera and spacing
 after a correction. Share only default aggregate output.
+
+## Comparing a repair
+
+In a disposable V review copy, use four distinct files from independent
+captures. Preserve the baseline. Verify build identity, streaming and
+the intended single change locally. Use the original thresholds for both
+pairs. Example with illustrative limits only:
+
+    python -B repair.py old-forward.csv old-reverse.csv new-forward.csv new-reverse.csv --half 10 --step-cm 3 --drift-cm 1
+
+The report matches each missing hit and step by direction and index.
+A step seen in both directions counts twice here. A disagreement counts
+once per station. A moved step therefore clears one interval and introduces
+another even when totals match. Obscured findings lack a required hit
+after the change. Newly observable findings lacked one before. Neither
+proves a fix or a regression. Persistent findings can still change severity.
+Use seam.py --local-details on each pair to locate issues privately.
+
+Exit 2 means invalid inputs, 1 means findings remain and 0 means no flags
+remain in the second pair. A clean baseline and repeat do not prove a
+repair. Confirm visually in both directions at walking speed.
