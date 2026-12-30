@@ -74,3 +74,13 @@ Expect a flat floor at Z 0 to pass. Remove support under one ring sample,
 add a blocking ceiling or lower the floor by 20 cm in separate trials.
 Each must reject the spot and allow a clear alternative. Repeat on San Miguel
 without saving changes to original assets.
+
+Immediately before placement, call SpatialReservations::Recheck(ticket,
+exclusionCm, probe) on the game thread with the authoritative exclusion
+distance and a synchronous probe returning SpawnCandidate for the supplied
+volume. Verify the session is still dead on that life first, cancelling
+obsolete tickets. An empty result means skip placement. Unsafe probes
+release their ticket for replanning, and stale callbacks leave replacements
+alone. On success use the returned capsule without yielding, then call
+Finish(ticket, placed) with the actual placement result. Recheck alone
+does not consume a life or guarantee exactly one placement across callers.
