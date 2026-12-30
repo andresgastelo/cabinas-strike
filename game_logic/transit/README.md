@@ -34,3 +34,24 @@ retry cadence and persistence across world reloads remain engine work.
 After V clearance test a blocked first rider in a disposable UE combi.
 Let another rider leave, clear the first route and verify one exit per
 remaining rider, no collision overlap and one independent driver reaction.
+
+## Asynchronous passenger animations
+
+For a shared doorway use AnimatedExits instead of driving PassengerExits
+directly. Supply the nonzero vehicle ID and unique roster generation from
+the server. Keep this single instance across cell reloads. Never recreate
+it with the same IDs while callbacks can arrive. Bind through a weak world
+owner and dispatch on the game thread.
+
+Begin reserves one rider. Capture the entire ticket before starting an
+animation. On a blocked route or failed start call Finish(ticket, false).
+On timeout first stop the old animation and ensure the door is clear,
+then finish it as failed. The caller owns the timeout. At completion
+check Current and recheck the actor and landing. After a confirmed exit
+dispatch flee only if Finish(ticket, true) succeeds. Update Occupancy
+separately. For an external despawn cancel movement and report Departed
+to both owners. Remaining includes the current rider.
+
+After V clearance, delay the first callback through a cancellation and
+retry. Verify a different rider can exit, the old callback cannot consume
+a replacement ticket, and the retried rider flees exactly once.
