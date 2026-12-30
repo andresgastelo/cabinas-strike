@@ -16,7 +16,7 @@ class Capture(unittest.TestCase):
         streams = []
         for reverse in (False, True):
             out = io.StringIO()
-            write(sample((10, 20), (3, -4), 2, 100, -50, reverse, trace), out)
+            write(sample((10, 20), (3, -4), 2, 100, -50, reverse, trace), out, (10,20), (3,-4), 100, -50, "world", "floor")
             out.seek(0)
             streams.append(out)
         self.assertEqual(calls[:5], [(4,28),(7,24),(10,20),(13,16),(16,12)])
@@ -41,3 +41,23 @@ class Capture(unittest.TestCase):
         split.return_value = (True, True, 0, 0, None, None)
         with self.assertRaises(ValueError):
             run()
+
+    def test_mismatched_capture(self):
+        def flat(reverse, center=(0,0), stride=(1,0), top=10, bottom=-10,
+                 world="world", channel="floor"):
+            out = io.StringIO()
+            rows = sample(center, stride, 2, top, bottom, reverse, lambda *_: 0)
+            write(rows, out, center, stride, top, bottom, world, channel)
+            out.seek(0)
+            return out
+
+        self.assertFalse(any(compare(flat(False), flat(True), 2, 1, 1).values()))
+        for change in [dict(center=(500,0)), dict(stride=(-1,0)), dict(top=20),
+                       dict(bottom=-20), dict(world="other"), dict(channel="other")]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                compare(flat(False), flat(True, **change), 2, 1, 1)
+
+    def test_unidentified_pair(self):
+        legacy = io.StringIO("index,ground_z_cm\n-1,0\n0,0\n1,0\n")
+        with self.assertRaises(ValueError):
+            compare(legacy, legacy, 1, 1, 1)

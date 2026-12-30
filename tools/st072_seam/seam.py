@@ -8,6 +8,13 @@ from pathlib import Path
 
 def read(stream, half, reverse):
     rows = csv.reader(stream, strict=True)
+    meta = next(rows, [])
+    if len(meta) != 9 or meta[0] != "transect_v1" or not all(s.strip() for s in meta[7:]):
+        raise ValueError
+    coords = tuple(map(float, meta[1:7]))
+    x, y, dx, dy, top, bottom = coords
+    if not all(map(math.isfinite, coords)) or top <= bottom or not (dx or dy):
+        raise ValueError
     if next(rows, None) != ["index", "ground_z_cm"]:
         raise ValueError
     samples = []
@@ -16,19 +23,21 @@ def read(stream, half, reverse):
         if len(row) != 2 or row[0] != str(-index if reverse else index):
             raise ValueError
         height = None if row[1] == "MISS" else float(row[1])
-        if height is not None and not math.isfinite(height):
+        if height is not None and not bottom <= height <= top:
             raise ValueError
         samples.append(height)
     if next(rows, None) is not None:
         raise ValueError
-    return samples[::-1] if reverse else samples
+    return (coords, meta[7:]), (samples[::-1] if reverse else samples)
 
 
 def compare(forward, reverse, half, step, drift):
     if not 1 <= half <= 10000 or not all(math.isfinite(x) and x >= 0 for x in (step, drift)):
         raise ValueError
-    a = read(forward, half, False)
-    b = read(reverse, half, True)
+    first, a = read(forward, half, False)
+    second, b = read(reverse, half, True)
+    if first != second:
+        raise ValueError
     return {
         "missing_stations": sum(x is None or y is None for x, y in zip(a, b)),
         "disagreeing_stations": sum(x is not None and y is not None and abs(x-y) > drift
@@ -54,6 +63,6 @@ if __name__ == "__main__":
                 encoding="utf-8-sig", newline="") as r:
             report = compare(f, r, args.half, args.step_cm, args.drift_cm)
     except (OSError, ValueError, csv.Error):
-        parser.error("Invalid thresholds or incomplete opposing captures")
+        parser.error("Invalid thresholds, mismatched transects or incomplete captures")
     print(json.dumps(report))
     raise SystemExit(int(any(report.values())))
