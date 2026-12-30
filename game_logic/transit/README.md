@@ -87,3 +87,19 @@ flee action or clear the door on elapsed time alone.
 After V clearance, suppress one stop callback in an isolated UE session.
 Require one escalation, no door overlap and safe recovery when the actor
 owner verifies the rider is seated and movement has stopped.
+
+## Fixed offline transit suite
+
+After local clearance, review a disposable V copy including the runner and
+all ten pinned inputs. From a configured MSVC developer shell with a
+separate existing V scratch directory run
+
+    python -B test_transit_runner.py
+    python -I run_transit.py V:/scratch
+
+The runner stages only reviewed headers and fixtures, normalizing CRLF.
+Expect six passes, zero failures and exit zero. Keep diagnostics private.
+Linux supports g++ with optional --ubsan. No downloads or queue changes.
+EvacuationFlowTest exercises 64 five-seat layouts with one missed animation
+event per layout. In UE verify one actual flee action per rider and door
+clearance after cancellation before accepting the engine behavior.
