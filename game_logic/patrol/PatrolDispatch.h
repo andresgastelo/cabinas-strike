@@ -1,4 +1,6 @@
 #pragma once
+#include <algorithm>
+#include <utility>
 #include <cmath>
 #include <cstdint>
 #include <limits>
@@ -51,6 +53,65 @@ public:
         Assignment ticket{incident,best->officer,++serial_};
         active_.emplace(ticket.officer,ticket);
         return ticket;
+    }
+
+    struct Call { Id incident; std::vector<Candidate> routes; };
+
+    // One lead per uncovered call. Earlier calls win contention for scarce units.
+    std::optional<std::vector<Assignment>> Cover(std::vector<Call> calls) {
+        std::set<Id> covered, unique;
+        for (const auto& entry : active_) covered.insert(entry.second.incident);
+        for (auto& call : calls) {
+            if (!open_.count(call.incident) || !unique.insert(call.incident).second)
+                return std::nullopt;
+            std::set<Id> seen;
+            for (const auto& c : call.routes)
+                if (!c.officer || !seen.insert(c.officer).second) return std::nullopt;
+            auto& routes = call.routes;
+            routes.erase(std::remove_if(routes.begin(),routes.end(),[&](const Candidate& c){
+                return !c.available || !c.reachable || active_.count(c.officer) ||
+                       !std::isfinite(c.travelSeconds) || c.travelSeconds < 0;
+            }),routes.end());
+            std::sort(routes.begin(),routes.end(),[](const Candidate& a,const Candidate& b){
+                return a.travelSeconds == b.travelSeconds ? a.officer < b.officer
+                                                         : a.travelSeconds < b.travelSeconds;
+            });
+        }
+
+        // Follow alternating routes to move tentative leads only when necessary.
+        std::map<Id,std::size_t> owner;
+        std::vector<Id> lead(calls.size());
+        for (std::size_t root=0; root<calls.size(); ++root) {
+            if (covered.count(calls[root].incident)) continue;
+            std::vector<std::size_t> queue{root};
+            std::map<Id,std::size_t> via;
+            for (std::size_t i=0; i<queue.size() && !lead[root]; ++i) {
+                const auto row=queue[i];
+                for (const auto& c : calls[row].routes) {
+                    Id unit=c.officer;
+                    if (!via.emplace(unit,row).second) continue;
+                    const auto held=owner.find(unit);
+                    if (held!=owner.end()) {
+                        queue.push_back(held->second);
+                        continue;
+                    }
+                    while (unit) {
+                        const auto target=via.at(unit);
+                        owner[unit]=target;
+                        std::swap(unit,lead[target]);
+                    }
+                    break;
+                }
+            }
+        }
+        if (owner.size() > (std::numeric_limits<Id>::max)()-serial_) return std::nullopt;
+        std::vector<Assignment> result;
+        for (std::size_t i=0; i<lead.size(); ++i) {
+            if (!lead[i]) continue;
+            result.push_back({calls[i].incident,lead[i],++serial_});
+            active_.emplace(lead[i],result.back());
+        }
+        return result;
     }
 
     bool Current(Assignment t) const {
