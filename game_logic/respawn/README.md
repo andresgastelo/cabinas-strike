@@ -84,3 +84,16 @@ release their ticket for replanning, and stale callbacks leave replacements
 alone. On success use the returned capsule without yielding, then call
 Finish(ticket, placed) with the actual placement result. Recheck alone
 does not consume a life or guarantee exactly one placement across callers.
+
+For synchronous server placement prefer TryPlace(ticket, exclusionCm, probe,
+commit) instead of separate Recheck and Finish calls. On the game thread,
+supply nonthrowing callbacks. Probe returns fresh SpawnCandidate data.
+Commit receives DeadPlayer and the held SpawnVolume, verifies that exact
+dead life is still eligible, places and possesses the pawn and updates
+authoritative life state. Return true only on full success. Roll back
+partial work before returning false. Neither callback may yield.
+
+Current reports false during both callbacks to prevent nested consumption.
+The book keeps the slot occupied until TryPlace finishes. Failure permits
+a new reservation. A duplicate callback returns false without changing
+the outer attempt, so never undo another attempt based on false alone.
