@@ -26,6 +26,13 @@ inline bool SpawnConflict(const SpawnVolume& a, const SpawnVolume& b) {
 // Use instead of a bare reservation book for overlapping candidate pools.
 class SpatialReservations {
     SpawnReservations book_;
+    std::set<std::uint64_t> placing_;
+
+    bool Close(const SpawnTicket& ticket, bool committed) {
+        if (!book_.Finish(ticket,committed)) return false;
+        active_.erase(ticket.slot);
+        return true;
+    }
     std::map<std::uint64_t,SpawnVolume> active_;
 
     // Enumerate maximal disjoint sets only for small pools. Any smaller safe
@@ -91,7 +98,7 @@ class SpatialReservations {
         apply(best);
     }
 public:
-    bool Current(const SpawnTicket& ticket) const { return book_.Current(ticket); }
+    bool Current(const SpawnTicket& ticket) const { return book_.Current(ticket) && !placing_.count(ticket.serial); }
 
     // Synchronous game-thread probe. Keep the reservation until placement
     // finishes, or release immediately if the world changed underneath it.
@@ -109,9 +116,24 @@ public:
     }
 
     bool Finish(const SpawnTicket& ticket, bool committed) {
-        if (!book_.Finish(ticket,committed)) return false;
-        active_.erase(ticket.slot);
-        return true;
+        return Current(ticket) && Close(ticket,committed);
+    }
+
+    // Single game thread. Hold the slot across both callbacks, including
+    // synchronous events fired while constructing or possessing a pawn.
+    template<class Probe, class Commit>
+    bool TryPlace(SpawnTicket ticket, double exclusionCm, Probe probe, Commit commit) {
+        if (!Current(ticket)) return false;
+        const SpawnVolume held=active_.at(ticket.slot);
+        placing_.insert(ticket.serial);
+        struct Guard {
+            std::set<std::uint64_t>& busy;
+            std::uint64_t serial;
+            ~Guard() { busy.erase(serial); }
+        } guard{placing_,ticket.serial};
+        const bool placed=SafeRespawnPoint(probe(held),exclusionCm) &&
+                          commit(ticket.player,held);
+        return Close(ticket,placed) && placed;
     }
 
     std::optional<std::vector<SpawnTicket>> Reserve(
