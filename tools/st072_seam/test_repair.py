@@ -1,0 +1,45 @@
+import tempfile
+import unittest
+from pathlib import Path
+from repair import compare_repair
+from test_seam import capture
+
+flat = [0]*5
+step = [0,0,4,4,4]
+gap = [0,0,"MISS",4,4]
+
+
+class Repair(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent)
+        self.addCleanup(tmp.cleanup)
+        self.paths = [Path(tmp.name)/str(i) for i in range(4)]
+
+    def run_pair(self, *rows):
+        for i, values in enumerate(rows):
+            self.paths[i].write_text(capture(values, i%2).getvalue())
+        return compare_repair(self.paths, 2, 3, 1)
+
+    def test_moved(self):
+        moved = [0,0,0,4,4]
+        r = self.run_pair(step, step, moved, moved)
+        self.assertEqual((r["cleared"],r["introduced"],r["persistent"]), (2,2,0))
+
+    def test_partial_visibility(self):
+        r = self.run_pair(step, step, gap, step)
+        self.assertEqual((r["persistent"],r["obscured"],r["cleared"]), (1,1,0))
+        r = self.run_pair(gap, step, step, step)
+        self.assertEqual((r["newly_observable"],r["introduced"]), (1,0))
+
+    def test_missing_hides_disagreement(self):
+        r = self.run_pair(flat, [2]*5, flat, [2,2,"MISS",2,2])
+        self.assertEqual((r["obscured"],r["persistent"]), (1,4))
+
+    def test_clean_and_invalid(self):
+        self.assertEqual(self.run_pair(step,step,flat,flat)["remaining"], 0)
+        with self.assertRaises(ValueError):
+            compare_repair(self.paths[:2]*2, 2, 3, 1)
+        for p in self.paths[2:]:
+            p.write_text(p.read_text().replace("world","other"))
+        with self.assertRaises(ValueError):
+            compare_repair(self.paths, 2, 3, 1)

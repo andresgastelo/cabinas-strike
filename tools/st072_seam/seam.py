@@ -38,6 +38,10 @@ def compare(forward, reverse, half, step, drift, *, details=None):
     second, b = read(reverse, half, True)
     if first != second:
         raise ValueError
+    return classify(a, b, half, step, drift, details)
+
+
+def classify(a, b, half, step, drift, details):
     counts = dict(missing_stations=0, disagreeing_stations=0, step_intervals=0)
 
     def flag(kind, start, end, passes):
