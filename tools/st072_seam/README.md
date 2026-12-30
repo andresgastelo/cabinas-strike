@@ -9,7 +9,14 @@ independently trace down at identical fixed XY marks using the same vertical
 range, floor channel and streaming conditions. Exclude moving props and pawns.
 Do not reverse a single recording to manufacture the second approach.
 
-Use two UTF-8 CSVs with header index,ground_z_cm and one row per mark.
+Use two private UTF-8 CSVs. Each starts with a metadata row in this order.
+
+    transect_v1,center_x,center_y,stride_x,stride_y,top_z,bottom_z,world_path,channel
+
+All six coordinates use centimeters. Both passes must match exactly.
+Recapture older files without metadata. Never infer missing fields.
+Keep world paths private and verify the build and streaming state manually.
+The second row is the header index,ground_z_cm and one row per mark.
 For half=10 the first file runs from -10 through 10 and the second from
 10 through -10. Keep the same index at each location. Write MISS for no hit.
 Example values below illustrate usage only. Choose step limits appropriate
@@ -42,5 +49,5 @@ then repeat with a fresh filename and True. Keep stride unchanged. Each
 call makes a static editor sweep in index order. It does not move the
 player or reproduce runtime streaming. Existing files cannot be replaced.
 Check a known flat surface and a known void first. Confirm 21 rows per
-sweep plus the header. Compare using seam.py and verify in gameplay.
+sweep plus the metadata and header rows. Compare using seam.py and verify in gameplay.
 Run python -B -m unittest in this directory for the synthetic checks.

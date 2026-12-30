@@ -7,7 +7,7 @@ def capture(values, reverse=False):
     rows = list(enumerate(values, -2))
     if reverse:
         rows.reverse()
-    return StringIO("index,ground_z_cm\n" + "".join(f"{i},{z}\n" for i,z in rows))
+    return StringIO("transect_v1,0,0,1,0,100,-100,world,floor\nindex,ground_z_cm\n" + "".join(f"{i},{z}\n" for i,z in rows))
 
 
 class Seam(unittest.TestCase):

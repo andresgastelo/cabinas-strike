@@ -38,8 +38,9 @@ def ground(ue, world, channel, start, end):
     return impact.z if blocking else None
 
 
-def write(rows, stream):
+def write(rows, stream, center, stride, top, bottom, world_name, channel_name):
     writer = csv.writer(stream)
+    writer.writerow(("transect_v1", *center, *stride, top, bottom, world_name, channel_name))
     writer.writerow(("index", "ground_z_cm"))
     writer.writerows(rows)
 
@@ -57,5 +58,5 @@ def export(output, center, stride, half, top, bottom, reverse, channel):
     rows = sample(center, stride, half, top, bottom, reverse,
                   lambda start, end: ground(unreal, world, channel, start, end))
     with (parent / target.name).open("x", encoding="utf8", newline="") as stream:
-        write(rows, stream)
+        write(rows, stream, center, stride, top, bottom, world.get_path_name(), str(channel))
     return len(rows)
