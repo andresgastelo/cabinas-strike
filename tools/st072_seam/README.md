@@ -51,3 +51,14 @@ player or reproduce runtime streaming. Existing files cannot be replaced.
 Check a known flat surface and a known void first. Confirm 21 rows per
 sweep plus the metadata and header rows. Compare using seam.py and verify in gameplay.
 Run python -B -m unittest in this directory for the synthetic checks.
+
+## Locating a failed crossing locally
+
+Add --local-details to the seam.py command only for private review on V.
+Each finding gives signed station indices in the original forward frame.
+Equal start and end mark one station. Adjacent indices bound a step.
+For example, a reverse step from -2 to -1 means inspect that interval
+while walking from -1 toward -2. A disagreement implicates the pair
+without assigning fault. Count a shared step once. If one trace misses,
+the other can still reveal a step. Return to the same camera and spacing
+after a correction. Share only default aggregate output.

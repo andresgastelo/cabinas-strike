@@ -31,21 +31,36 @@ def read(stream, half, reverse):
     return (coords, meta[7:]), (samples[::-1] if reverse else samples)
 
 
-def compare(forward, reverse, half, step, drift):
+def compare(forward, reverse, half, step, drift, *, details=None):
     if not 1 <= half <= 10000 or not all(math.isfinite(x) and x >= 0 for x in (step, drift)):
         raise ValueError
     first, a = read(forward, half, False)
     second, b = read(reverse, half, True)
     if first != second:
         raise ValueError
-    return {
-        "missing_stations": sum(x is None or y is None for x, y in zip(a, b)),
-        "disagreeing_stations": sum(x is not None and y is not None and abs(x-y) > drift
-                                   for x, y in zip(a, b)),
-        "step_intervals": sum(any(p is not None and q is not None and abs(p-q) > step
-                                  for p, q in ((x, y), (u, v)))
-                              for x, y, u, v in zip(a, a[1:], b, b[1:])),
-    }
+    counts = dict(missing_stations=0, disagreeing_stations=0, step_intervals=0)
+
+    def flag(kind, start, end, passes):
+        counts[kind] += 1
+        if details is not None:
+            details.append(dict(kind=kind, start=start, end=end, passes=passes))
+
+    for i, (x, y) in enumerate(zip(a, b)):
+        index = i - half
+        if x is None or y is None:
+            missing = [name for name, z in (("forward", x), ("reverse", y)) if z is None]
+            flag("missing_stations", index, index, missing)
+        elif abs(x-y) > drift:
+            flag("disagreeing_stations", index, index, ["forward", "reverse"])
+        if i:
+            affected = []
+            for name, series in (("forward", a), ("reverse", b)):
+                left, right = series[i-1], series[i]
+                if left is not None and right is not None and abs(right-left) > step:
+                    affected.append(name)
+            if affected:
+                flag("step_intervals", index-1, index, affected)
+    return counts
 
 
 if __name__ == "__main__":
@@ -55,14 +70,17 @@ if __name__ == "__main__":
     parser.add_argument("--half", type=int, required=True)
     parser.add_argument("--step-cm", type=float, required=True)
     parser.add_argument("--drift-cm", type=float, required=True)
+    parser.add_argument("--local-details", action="store_true",
+                        help="Include private station indices and affected passes")
     args = parser.parse_args()
+    details = [] if args.local_details else None
     try:
         if args.forward.samefile(args.reverse):
             raise ValueError
         with args.forward.open(encoding="utf-8-sig", newline="") as f, args.reverse.open(
                 encoding="utf-8-sig", newline="") as r:
-            report = compare(f, r, args.half, args.step_cm, args.drift_cm)
+            report = compare(f, r, args.half, args.step_cm, args.drift_cm, details=details)
     except (OSError, ValueError, csv.Error):
         parser.error("Invalid thresholds, mismatched transects or incomplete captures")
-    print(json.dumps(report))
+    print(json.dumps(report if details is None else dict(report, findings=details)))
     raise SystemExit(int(any(report.values())))
