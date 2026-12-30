@@ -73,3 +73,17 @@ never arrives, keep the doorway reserved and escalate to the actor owner.
 After V clearance suppress a completion event in an isolated UE session.
 Check one stop request, no overlapping rider, and a safe retry after
 confirmation. Repeat with a late physical exit and verify no reseating.
+
+## Missing stop confirmation
+
+Call TakeOverdueStop(now, grace) after Poll each server tick. Use a positive
+grace interval in the same monotonic simulation ticks. The interval starts
+when Poll actually requests a stop. A missing confirmation returns the
+original ticket once for actor-owner reconciliation. Retain that ticket.
+Inspect authoritative movement, rider and doorway state before using
+ConfirmStopped. Keep the hold if state is unknown. Never send a second
+flee action or clear the door on elapsed time alone.
+
+After V clearance, suppress one stop callback in an isolated UE session.
+Require one escalation, no door overlap and safe recovery when the actor
+owner verifies the rider is seated and movement has stopped.
