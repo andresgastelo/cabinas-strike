@@ -124,3 +124,22 @@ locations without promising equal odds across constrained matchings.
 On V after clearance, repeat a solo respawn with four disjoint safe
 locations on San Miguel. Check that selection varies. Then exclude three
 points by death distance and verify only the remaining ID is chosen.
+
+### Fixed offline respawn suite
+
+Use a reviewed copy of this directory and an existing scratch directory
+outside the checkout. On EL-ROBLE use only a cleared disposable V workspace
+and V scratch after hardware verification. Review the runner and test
+sources before use. This adds no scheduled jobs or network downloads.
+
+    python -I run_respawns.py V:/scratch
+
+Windows defaults to cl in a configured developer shell. Linux defaults to
+g++ and supports --ubsan with a local scratch path. Require exit zero and
+SUMMARY passed=10 failed=0 total=10. Keep diagnostics private. The runner
+stages seven portable headers and ten test sources from PR #61 with fixed
+SHA-256 checks before compiling. Changes require review and updated pins.
+Extra files, the benchmark and the Unreal adapter are excluded.
+
+In a disposable review copy, python -B test_runner.py checks CRLF handling,
+extra files and rejection of missing or changed inputs before compiler launch.
