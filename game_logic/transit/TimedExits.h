@@ -31,6 +31,19 @@ public:
         last_ = now;
         if (!active_ || stopping_ || now < deadline_) return std::nullopt;
         stopping_ = true;
+        requested_ = now;
+        reported_ = false;
+        return active_;
+    }
+
+    // Call after Poll. Measure from the actual request, even on a late tick.
+    // Escalation never grants permission to reuse the doorway.
+    std::optional<Ticket> TakeOverdueStop(Tick now, Tick grace) {
+        if (now < last_ || !grace) return std::nullopt;
+        last_ = now;
+        if (!stopping_ || reported_ || now - requested_ < grace)
+            return std::nullopt;
+        reported_ = true;
         return active_;
     }
 
@@ -62,6 +75,8 @@ private:
     AnimatedExits queue_;
     std::optional<Ticket> active_;
     Tick last_ = 0, deadline_ = 0;
+    Tick requested_ = 0;
     bool stopping_ = false;
+    bool reported_ = false;
 };
 }
