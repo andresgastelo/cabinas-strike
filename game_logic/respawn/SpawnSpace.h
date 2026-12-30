@@ -93,6 +93,21 @@ class SpatialReservations {
 public:
     bool Current(const SpawnTicket& ticket) const { return book_.Current(ticket); }
 
+    // Synchronous game-thread probe. Keep the reservation until placement
+    // finishes, or release immediately if the world changed underneath it.
+    template<class Probe>
+    std::optional<SpawnVolume> Recheck(SpawnTicket ticket, double exclusionCm, Probe probe) {
+        if (!Current(ticket)) return std::nullopt;
+        const SpawnVolume held=active_.at(ticket.slot);
+        const auto fresh=probe(held);
+        if (!Current(ticket)) return std::nullopt;
+        if (!SafeRespawnPoint(fresh,exclusionCm)) {
+            Finish(ticket,false);
+            return std::nullopt;
+        }
+        return held;
+    }
+
     bool Finish(const SpawnTicket& ticket, bool committed) {
         if (!book_.Finish(ticket,committed)) return false;
         active_.erase(ticket.slot);
