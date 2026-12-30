@@ -111,3 +111,16 @@ ticket by session and life, never by its position in the input list.
 On V after clearance, contest one safe point with waits of 5 and 12
 seconds in both input orders. Expect the 12-second player first. Block
 that player's point alone and verify the other player can still spawn.
+
+### Randomizing a map-ordered pool
+
+Use ReserveRandomPool in SpawnPool.h for a server snapshot in stable map
+order. Supply each player's points in that same order and a persistent
+server RNG. The helper shuffles entire columns together once per batch,
+then applies longest-wait priority. Skip the manual shuffle in this path.
+Ticket slots remain map IDs. This randomizes preference among supplied
+locations without promising equal odds across constrained matchings.
+
+On V after clearance, repeat a solo respawn with four disjoint safe
+locations on San Miguel. Check that selection varies. Then exclude three
+points by death distance and verify only the remaining ID is chosen.
