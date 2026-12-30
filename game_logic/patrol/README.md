@@ -12,3 +12,26 @@ Run from this directory with assertions enabled.
     ./patrol-test
 
 UE integration is pending. After recovery approval, test two streaming cells on V: with 50 NPCs each. Expect seven officers overall. Unload and refill one cell and verify retained roles stay unchanged and canceled reservations are replaced once.
+
+## Dispatch and backup
+
+Keep one PatrolDispatch per authoritative world outside streaming cells.
+Supply only open incidents with unique world-lifetime IDs. Use stable
+officer IDs and fresh route times appropriate to foot, moto or cruiser.
+Exclude unavailable actors and mark failed paths unreachable. Dispatch
+uses existing officers without changing the city quota. Equal times
+favor the lower ID for reproducibility.
+
+Request one responder at a time with the desired total including backup.
+An empty result issues no orders. Check Current before dispatching delayed
+orders. Release the exact assignment after a failed route or confirmed
+departure. Once the incident ends, stop its orders and Resolve it. The
+incident owner must discard late requests for closed incidents.
+
+    g++ -std=c++17 -Wall -Wextra -Werror -pedantic PatrolDispatchTest.cpp -o dispatch-test
+    ./dispatch-test
+
+After V clearance, test two simultaneous incidents on a disposable San
+Miguel map with a blocked street. Verify distinct reachable officers,
+one additional responder when requested, and no change in city patrol
+count. Close one incident and verify the other response continues.
