@@ -24,3 +24,23 @@ Each interval counts once. Missing samples are never bridged. Exit 0 means
 no sampled flags. Inspect both approaches visually and walk the join in UE.
 Narrow gaps, texture seams and collision between marks can escape detection.
 The checker cannot verify capture provenance. Share aggregate counts only.
+
+## Editor capture
+
+After V clearance, review capture_seam.py and import it from a disposable
+V copy with Python bytecode disabled. In the editor world identify the
+verified floor-only TraceTypeQuery channel for simple collision. Check
+that the intended cells are loaded. Use world centimeters throughout.
+Center is the XY join and stride is the XY displacement per mark. Top
+and bottom are absolute Z limits. Example with locally measured variables:
+
+    from capture_seam import export
+    export(r"V:\Review\out.csv", center, stride, 10, top, bottom, False, channel)
+
+Approach independently from the opposite side, verify streaming again,
+then repeat with a fresh filename and True. Keep stride unchanged. Each
+call makes a static editor sweep in index order. It does not move the
+player or reproduce runtime streaming. Existing files cannot be replaced.
+Check a known flat surface and a known void first. Confirm 21 rows per
+sweep plus the header. Compare using seam.py and verify in gameplay.
+Run python -B -m unittest in this directory for the synthetic checks.
