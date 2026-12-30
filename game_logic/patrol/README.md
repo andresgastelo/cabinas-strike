@@ -35,3 +35,16 @@ After V clearance, test two simultaneous incidents on a disposable San
 Miguel map with a blocked street. Verify distinct reachable officers,
 one additional responder when requested, and no change in city patrol
 count. Close one incident and verify the other response continues.
+
+### Incident lifetime
+
+Call Open once when the server confirms a new incident. Keep the returned
+ID with that incident and pass it to every Request and Resolve callback.
+Never open an incident from a route completion or delayed backup request.
+Resolve even when no officer was assigned. Unknown and closed IDs cannot
+reserve officers. Keep the same dispatcher across streaming cells and
+discard callbacks through a weak world owner on teardown.
+
+After V clearance, delay a backup path result until after incident closure
+and officer reassignment. Expect no extra dispatch and no cancellation
+of the new assignment when the old closure event is replayed.
