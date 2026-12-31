@@ -7,6 +7,7 @@ namespace Cabinas {
 
 // Server-owned retired inventory slot. Keep outside pawn and corpse lifetimes.
 class PendingLoot {
+    EntityId capturedMatch_ = 0;
     WeaponRequest event_{};
     WeaponSlot retired_{};
     std::unique_ptr<WeaponTransfer> item_;
@@ -18,13 +19,16 @@ public:
     bool Pending() const { return bool(item_); }
 
     // Call synchronously on confirmed death, before reusing the live slot.
-    bool Capture(WeaponRequest death, EntityId deadLife, WeaponSlot& slot,
+    bool Capture(WeaponCommand event, WeaponContext active, WeaponSlot& slot,
                  std::unique_ptr<WeaponTransfer>& held) {
-        if (item_ || !held || !deadLife || death.life!=deadLife ||
+        if (!active.match || event.match != active.match) return false;
+        const auto& death = event.request;
+        if (item_ || !held || !active.life || death.life!=active.life ||
             !slot.player || death.player!=slot.player || held->Owner()!=slot.player ||
             !slot.weapon || death.weapon!=slot.weapon || held->Id()!=slot.weapon ||
             death.revision!=held->Revision() ||
             death.revision==(std::numeric_limits<EntityId>::max)()) return false;
+        capturedMatch_=active.match;
         event_=death;
         retired_=slot;
         item_=std::move(held);
@@ -33,8 +37,13 @@ public:
     }
 
     // Destination is a reserved, unpublished ground actor's inventory.
-    Transfer Place(WeaponRequest death, bool ready,
+    Transfer Place(WeaponCommand event, EntityId activeMatch, bool ready,
                    std::unique_ptr<WeaponTransfer>& destination) {
+        // The dead player may have respawned. Compare the original life
+        // to the retired slot, but resolve the active match at retry time.
+        if (!activeMatch || event.match != activeMatch || capturedMatch_ != activeMatch)
+            return Transfer::Stale;
+        const auto& death = event.request;
         if (!item_ || death.player!=event_.player || death.life!=event_.life ||
             death.weapon!=event_.weapon || death.revision!=event_.revision)
             return Transfer::Stale;

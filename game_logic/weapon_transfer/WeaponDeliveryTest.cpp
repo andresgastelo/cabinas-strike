@@ -28,10 +28,10 @@ int main() {
     record(2);
     PendingLoot pending;
     const WeaponRequest death{1,1,7,2};
-    assert(pending.Capture(death,1,a,item));
-    assert(pending.Place(death,false,item) == Transfer::Blocked);
+    assert(pending.Capture({12,death},{12,1},a,item));
+    assert(pending.Place({12,death},12,false,item) == Transfer::Blocked);
     assert(!item && !a.weapon);
-    assert(pending.Place(death,true,item) == Transfer::Applied);
+    assert(pending.Place({12,death},12,true,item) == Transfer::Applied);
     record(3);
     assert(item->TryPickup(b,context,{12,{2,1,7,3}},clear) == Transfer::Applied);
     record(4);

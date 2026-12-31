@@ -79,3 +79,9 @@ server session and WeaponCommand from the original input. Retain the original
 match through reload completion. Never rebuild it on delivery. Keep internal
 death events and pending loot scoped to their server match and discard
 callbacks from a retired session before resolving any actors.
+
+For pending loot, wrap the server death record in WeaponCommand with its
+original match ID. Capture takes the active match and dead life. Place takes
+the same immutable event and the server match ID resolved at retry time.
+Never expose these methods to client RPCs. A stale retry leaves the retired
+item intact for its owning session to dispose of at teardown.
