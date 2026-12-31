@@ -1,5 +1,8 @@
 #include "WeaponReplica.h"
 #include <cassert>
+#ifdef NDEBUG
+#error Enable assertions
+#endif
 
 using namespace Cabinas;
 
