@@ -82,3 +82,19 @@ does not select a target or issue a shot. Test values of 500, 300 and
 150 ms are illustrative. Tune after V clearance in an isolated UE match.
 Compare acquisition times under identical movement, break sight just
 before eligibility and verify the full delay restarts on reacquisition.
+
+## Stable bot focus
+
+Use BotFocus once per bot life instead of driving BotReaction separately.
+Submit complete server snapshots in centimeters, including empty frames.
+Supply one contact per session. Duplicate non-self sessions invalidate
+the sample. Use a common session ID space for bots and humans. Resolve
+visibility and eligibility on the server before calling Update.
+
+Initial selection favors the nearest valid opponent with session ID as
+the tie breaker. Retain a visible opponent until another is closer by
+more than the configured margin. Only a ready result for the current
+session and life may proceed to fresh gameplay checks. No firing is
+triggered here. Tune the margin in UE after V clearance. Have two players
+cross at similar distances and then hide the selected player. Expect
+stable focus within the margin and a full reaction delay on switching.
