@@ -106,18 +106,38 @@ public:
             }
         }
         if (owner.size() > (std::numeric_limits<Id>::max)()-serial_) return std::nullopt;
-        // Freeze the covered calls and optimize only their tentative leads.
-        // Each officer contributes at most once because masks descend.
-        if (owner.size() >= 2 && owner.size() <= 8) {
-            std::vector<std::size_t> rows;
-            std::map<Id,std::vector<std::pair<unsigned,double>>> routes;
-            for (std::size_t i=0; i<lead.size(); ++i) {
-                if (!lead[i]) continue;
-                const unsigned bit=static_cast<unsigned>(rows.size());
-                rows.push_back(i);
+        // Split covered calls by shared reachable officers, including spares.
+        // Consume each adjacency list once so a popular unit cannot cause
+        // repeated scans of every call.
+        std::map<Id,std::vector<std::size_t>> adjacent;
+        for (std::size_t i=0; i<lead.size(); ++i)
+            if (lead[i])
                 for (const auto& c : calls[i].routes)
-                    routes[c.officer].emplace_back(bit,c.travelSeconds);
+                    adjacent[c.officer].push_back(i);
+        std::vector<bool> visited(lead.size());
+        for (std::size_t root=0; root<lead.size(); ++root) {
+            if (!lead[root] || visited[root]) continue;
+            std::vector<std::size_t> rows{root};
+            visited[root]=true;
+            for (std::size_t i=0; i<rows.size(); ++i) {
+                for (const auto& c : calls[rows[i]].routes) {
+                    auto it=adjacent.find(c.officer);
+                    if (it==adjacent.end()) continue;
+                    for (auto row : it->second) {
+                        if (visited[row]) continue;
+                        visited[row]=true;
+                        rows.push_back(row);
+                    }
+                    adjacent.erase(it);
+                }
             }
+            if (rows.size()<2 || rows.size()>8) continue;
+            std::sort(rows.begin(),rows.end());
+            std::map<Id,std::vector<std::pair<unsigned,double>>> routes;
+            for (unsigned bit=0; bit<rows.size(); ++bit)
+                for (const auto& c : calls[rows[bit]].routes)
+                    routes[c.officer].emplace_back(bit,c.travelSeconds);
+            // Descending masks prevent assigning one officer twice.
             struct Plan {
                 double seconds=std::numeric_limits<double>::infinity();
                 std::array<Id,8> units{};

@@ -55,9 +55,10 @@ Before requesting backup, submit one Cover batch per server snapshot
 in priority order. Include one row per open incident with current route
 estimates. Closed or duplicate calls and duplicate officer IDs in a row
 invalidate the batch. Existing assignments stay fixed. Cover maximizes
-newly covered calls, favoring earlier rows in contention. For up to eight new leads the planner minimizes summed route seconds for
-the chosen calls. Larger batches retain the coverage matching to bound
-the cost of optimization. Existing assignments stay fixed. If all sums
+newly covered calls, favoring earlier rows in contention. Calls sharing reachable officers form groups, including indirect links
+through spare officers. Each group of up to eight new leads minimizes
+summed route seconds independently. Larger groups retain the coverage
+matching without disabling optimization elsewhere. Existing assignments stay fixed. If all sums
 overflow, retain the original matching. This objective does not minimize
 the slowest arrival.
 Dispatch only returned current tickets and refresh unmatched calls later.
@@ -72,3 +73,8 @@ For a controlled two-call trial give A times of 1 and 2 seconds and B
 times of 2 and 90 seconds in officer order. Expect officer 2 on A and
 officer 1 on B for four estimated seconds total. Record actual arrival
 times separately and verify both incidents retain coverage.
+
+Repeat the two-call timing trial with seven unrelated incidents whose
+officers cannot reach either original call. All nine calls should receive
+distinct leads and the original pair should retain its four-second sum.
+Profile the full batch in UE before enabling this on a live server.
