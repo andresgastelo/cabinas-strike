@@ -78,3 +78,18 @@ Repeat the two-call timing trial with seven unrelated incidents whose
 officers cannot reach either original call. All nine calls should receive
 distinct leads and the original pair should retain its four-second sum.
 Profile the full batch in UE before enabling this on a live server.
+
+## Simultaneous backup requests
+
+Run Cover first. Submit only incidents authorized for backup to Reinforce
+with the current route snapshot. Its default round adds one officer to
+calls with exactly one responder. Pass 2 for a separately requested third
+responder. Process rounds in ascending order. Each round maximizes the
+number of eligible incidents receiving one additional officer. Existing
+assignments stay fixed. After departures recalculate demand before retrying.
+This does not reserve units for future incidents.
+
+After V clearance, keep two leads active and request backup together.
+Give A two reachable spare units and B only the faster of those two.
+Expect both incidents to receive backup and both original leads to stay.
+Replay the first round with another spare and verify no extra order.

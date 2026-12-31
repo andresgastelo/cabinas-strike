@@ -60,8 +60,23 @@ public:
 
     // One lead per uncovered call. Earlier calls win contention for scarce units.
     std::optional<std::vector<Assignment>> Cover(std::vector<Call> calls) {
-        std::set<Id> covered, unique;
-        for (const auto& entry : active_) covered.insert(entry.second.incident);
+        return AllocateRound(std::move(calls), 0);
+    }
+
+    // Only incidents with exactly prior responders can receive this round.
+    // Replaying the same round cannot add a second backup to a covered call.
+    std::optional<std::vector<Assignment>> Reinforce(std::vector<Call> calls,
+                                                     unsigned prior = 1) {
+        if (!prior) return std::nullopt;
+        return AllocateRound(std::move(calls), prior);
+    }
+
+private:
+    std::optional<std::vector<Assignment>> AllocateRound(std::vector<Call> calls,
+                                                        unsigned prior) {
+        std::map<Id,std::size_t> assigned;
+        std::set<Id> unique;
+        for (const auto& entry : active_) ++assigned[entry.second.incident];
         for (auto& call : calls) {
             if (!open_.count(call.incident) || !unique.insert(call.incident).second)
                 return std::nullopt;
@@ -83,7 +98,7 @@ public:
         std::map<Id,std::size_t> owner;
         std::vector<Id> lead(calls.size());
         for (std::size_t root=0; root<calls.size(); ++root) {
-            if (covered.count(calls[root].incident)) continue;
+            if (assigned[calls[root].incident] != prior) continue;
             std::vector<std::size_t> queue{root};
             std::map<Id,std::size_t> via;
             for (std::size_t i=0; i<queue.size() && !lead[root]; ++i) {
@@ -173,6 +188,7 @@ public:
         return result;
     }
 
+public:
     bool Current(Assignment t) const {
         const auto it = active_.find(t.officer);
         return it != active_.end() && it->second.incident == t.incident &&
