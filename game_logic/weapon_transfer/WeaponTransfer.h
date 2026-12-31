@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <limits>
+#include <optional>
 
 namespace Cabinas {
 using EntityId = std::uint64_t;
@@ -17,6 +18,10 @@ struct WeaponRequest {
     std::uint64_t revision;
 };
 
+struct WeaponAmmo {
+    std::uint32_t capacity, loaded, reserve;
+};
+
 struct PickupChecks {
     bool alive;
     bool inReach;
@@ -31,6 +36,7 @@ enum class Transfer {
 // The caller resolves all IDs, inventory slots and physical checks server-side.
 class WeaponTransfer {
     const EntityId id_;
+    std::optional<WeaponAmmo> ammo_;
     EntityId owner_ = 0;
     std::uint64_t revision_ = 0;
 
@@ -67,6 +73,39 @@ public:
     EntityId Id() const { return id_; }
     EntityId Owner() const { return owner_; }
     std::uint64_t Revision() const { return revision_; }
+
+    // Initialize once at creation, before publishing the first pickup.
+    bool InitializeAmmo(WeaponAmmo initial) {
+        if (!id_ || revision_ || ammo_ || !initial.capacity ||
+            initial.loaded > initial.capacity) return false;
+        ammo_=initial;
+        return true;
+    }
+
+    std::optional<WeaponAmmo> Ammo() const { return ammo_; }
+
+    // Only after the server approves a shot or completes a reload.
+    enum class AmmoEvent { Shot, Reload };
+    Transfer CommitAmmo(const WeaponSlot& slot, EntityId currentLife,
+                        WeaponRequest request, bool alive, AmmoEvent event) {
+        const auto status=Match(slot,currentLife,request);
+        if (status!=Transfer::Applied) return status;
+        if (owner_!=slot.player || slot.weapon!=id_) return Transfer::NotOwner;
+        if (!alive || !ammo_) return Transfer::Blocked;
+        auto& a=*ammo_;
+        if (event==AmmoEvent::Shot) {
+            if (!a.loaded) return Transfer::Blocked;
+            --a.loaded;
+        } else if (event==AmmoEvent::Reload) {
+            const auto room=a.capacity-a.loaded;
+            const auto count=room<a.reserve ? room : a.reserve;
+            if (!count) return Transfer::Blocked;
+            a.reserve-=count;
+            a.loaded+=count;
+        } else return Transfer::Blocked;
+        ++revision_;
+        return Transfer::Applied;
+    }
 
     Transfer Pickup(WeaponSlot& slot, std::uint64_t expected, PickupChecks checks) {
         const auto status = Check(slot, expected);
