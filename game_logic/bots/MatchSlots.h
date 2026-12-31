@@ -37,6 +37,14 @@ public:
         return true;
     }
 
+    // Only the server's deadline callback for this exact pending join.
+    // A late timer must never disconnect a player who already got in.
+    bool ExpirePending(Join ticket) {
+        auto it = humans_.find(ticket.player);
+        if (it == humans_.end() || it->second.connected) return false;
+        return Leave(ticket);
+    }
+
     // Confirmed join cancellation or disconnect only. Keep seats through deaths.
     bool Leave(Join ticket) {
         auto it = humans_.find(ticket.player);
