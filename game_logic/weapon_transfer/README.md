@@ -31,3 +31,22 @@ DeathLoot remains server-only.
 After V clearance, delay a pickup across a respawn while leaving the same
 weapon untouched. Require no transfer. Repeat with a different weapon at
 the same revision. Then verify a fresh pickup and G drop on both clients.
+
+## Blocked death drops across respawns
+
+On the authoritative match thread allocate a PendingLoot per unresolved
+weapon death before pawn cleanup. Capture once from the confirmed event,
+using the server dead life and original slot. On failure retain the live
+inventory for reconciliation. On success the retired slot owns the same
+object until placement. Keep ammo and actor metadata keyed by instance.
+Never destroy a pending record during streaming, disconnect or corpse
+cleanup. Route retries by the original event, never by current inventory.
+
+Reserve a legal fallback and prepare an empty ground actor before Place.
+Publish only on Applied. Otherwise release that placement reservation
+and keep unresolved loot for a later validated attempt. This path creates
+no supply timer. Never expose Capture or Place to client input.
+
+After V clearance in a disposable UE LAN match, block the death point,
+respawn with another weapon and then clear a fallback. Verify the old
+weapon appears once with original ammunition and the new slot stays intact.
