@@ -7,3 +7,16 @@ Keep one WeaponSupply per active source on the match thread. Use monotonic match
 For pickup resolve the requested instance and revision, the authoritative inventory slot and its owning pointer on the server. A successful Take moves ownership and arms the cooldown. Source weapons start at revision zero, so check both ID and revision. On G drop or death use the held object's existing transfer methods and move its pointer to a separate world pickup on success. Preserve its ammo and identity. Do not schedule replacements for those drops.
 
 Run WeaponSupplyTest.cpp beside the two headers with assertions enabled. Cloud uses g++ -std=c++17 -Wall -Wextra -Werror -pedantic WeaponSupplyTest.cpp followed by the executable. Use a fresh V scratch directory and cl /std:c++17 /EHsc WeaponSupplyTest.cpp for MSVC review. UE acceptance requires a contested pickup, failed placement during cooldown expiry, a second pickup with the original gun still circulating and a delayed packet for its old ID. Check both clients see exactly one owner or world actor per weapon.
+
+## Life checks at a replenishing source
+
+Use TryTake for LAN input. Bind the original player and observed life
+at request time. Independently resolve the current life and inventory
+from the same server session on delivery. Never rewrite the observed
+life after respawn. Keep IDs unique for the match. Supply pickup owns
+the pointer move and timer, so do not also call a separate pickup method.
+
+After V clearance, delay a request until the player respawns without
+changing the source weapon. Confirm the original item remains visible.
+Collect it with a fresh request and verify that only this successful
+pickup determines the replacement deadline on the server.
