@@ -66,3 +66,13 @@ the same revision, so capture a fresh revision for later drops or death.
 After V clearance test a partially loaded weapon across a blocked death
 drop and a second player's pickup in UE. Verify both clients agree on
 counts before and after a partial reload, with no refill on transfer.
+
+## Match restarts and delayed replication
+
+Allocate a nonzero server match ID that stays unique while old packets can
+arrive. Capture it together with the weapon state before queuing an update.
+Never label a delayed packet with the receiving client's current match ID.
+Bind WeaponReplica(match, weapon) from trusted match startup state. Replace
+it on confirmed match transition only, never on receipt of a weapon packet.
+Revisions can start again at zero in a new match. This guard covers snapshots
+only. The transport must separately isolate player requests between matches.
