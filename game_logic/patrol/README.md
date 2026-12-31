@@ -111,3 +111,24 @@ stop movement if an incident closes during dispatch.
 After V clearance, block a route between allocation and dispatch in UE.
 Require no order to the blocked officer, one accepted replacement order
 and no repeat movement command on replay.
+
+## Fixed offline patrol suite
+
+After V clearance review a disposable copy of the runner and its eleven
+pinned inputs. From a configured MSVC shell with an existing separate
+V scratch directory run
+
+    python -B test_patrol_runner.py
+    python -I run_patrol.py V:/scratch
+
+Require nine passes and exit zero. Keep diagnostics private. On Linux
+use a local scratch path and optionally --ubsan. The runner normalizes
+CRLF and rejects missing or modified inputs before building. It does
+not download files, schedule jobs or change the game project.
+
+PatrolFlowTest runs 256 two-incident trials. Block one assigned route
+before orders are issued, replace the unavailable lead, replay its stale
+order, request both backups and close the calls independently. Reproduce
+in UE with seven officers among 100 NPCs. Expect four distinct movement
+orders, none to the blocked unit, and the second incident still active
+when the first closes.
