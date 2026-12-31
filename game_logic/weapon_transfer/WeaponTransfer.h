@@ -11,6 +11,12 @@ struct WeaponSlot {
     EntityId weapon;
 };
 
+// Capture at request time. Never substitute the current life on delayed delivery.
+struct WeaponRequest {
+    EntityId player, life, weapon;
+    std::uint64_t revision;
+};
+
 struct PickupChecks {
     bool alive;
     bool inReach;
@@ -33,6 +39,15 @@ class WeaponTransfer {
         if (expected != revision_ ||
             revision_ == (std::numeric_limits<std::uint64_t>::max)()) return Transfer::Stale;
         return Transfer::Applied;
+    }
+
+    Transfer Match(const WeaponSlot& slot, EntityId currentLife,
+                   const WeaponRequest& request) const {
+        if (!currentLife || !slot.player || request.player != slot.player)
+            return Transfer::InvalidActor;
+        if (request.life != currentLife || request.weapon != id_)
+            return Transfer::Stale;
+        return Check(slot,request.revision);
     }
 
     Transfer Release(WeaponSlot& slot, bool placementReady) {
@@ -69,6 +84,20 @@ public:
         if (status != Transfer::Applied) return status;
         if (!alive) return Transfer::Blocked;
         return Release(slot, placementReady);
+    }
+
+    // Network-facing adapter entry points. Resolve slot and life on the server.
+    Transfer TryPickup(WeaponSlot& slot, EntityId currentLife,
+                       WeaponRequest request, PickupChecks checks) {
+        const auto status = Match(slot,currentLife,request);
+        return status == Transfer::Applied ? Pickup(slot,request.revision,checks) : status;
+    }
+
+    Transfer TryDrop(WeaponSlot& slot, EntityId currentLife, WeaponRequest request,
+                     bool alive, bool placementReady) {
+        const auto status = Match(slot,currentLife,request);
+        return status == Transfer::Applied
+            ? Drop(slot,request.revision,alive,placementReady) : status;
     }
 
     // Only the authoritative death handler may initiate this operation.
