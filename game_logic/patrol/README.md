@@ -93,3 +93,21 @@ After V clearance, keep two leads active and request backup together.
 Give A two reachable spare units and B only the faster of those two.
 Expect both incidents to receive backup and both original leads to stay.
 Replay the first round with another spare and verify no extra order.
+
+## Issuing AI orders
+
+Call Issue(ticket, probe, send) on the server game thread for each new
+assignment. Both callbacks are synchronous and must not throw. Probe
+returns a fresh Candidate for this officer and incident. Check the actor,
+current role and route, excluding the ticket's own reservation from busy
+checks. Send returns true only when AI accepts the order. A rejected
+order or invalid route releases that reservation for replanning.
+
+Duplicate or stale callbacks return false without cancelling live work.
+Never release solely because Issue returned false. Release accepted
+tickets on confirmed departure or route failure. The engine owner must
+stop movement if an incident closes during dispatch.
+
+After V clearance, block a route between allocation and dispatch in UE.
+Require no order to the blocked officer, one accepted replacement order
+and no repeat movement command on replay.

@@ -195,8 +195,24 @@ public:
                it->second.serial == t.serial;
     }
 
+    // Synchronous server callbacks. Claim the order before calling out to AI.
+    // Recheck identity after either callback in case it closed or replaced it.
+    template<class Probe, class Send>
+    bool Issue(Assignment t, Probe probe, Send send) {
+        if (!Current(t) || !issued_.insert(t.serial).second) return false;
+        const Candidate fresh=probe(t);
+        if (!Current(t)) return false;
+        if (fresh.officer!=t.officer || !fresh.available || !fresh.reachable ||
+            !std::isfinite(fresh.travelSeconds) || fresh.travelSeconds<0 || !send(t)) {
+            Release(t);
+            return false;
+        }
+        return Current(t);
+    }
+
     bool Release(Assignment t) {
         if (!Current(t)) return false;
+        issued_.erase(t.serial);
         active_.erase(t.officer);
         return true;
     }
@@ -204,7 +220,10 @@ public:
     void Resolve(Id incident) {
         if (!open_.erase(incident)) return;
         for (auto it = active_.begin(); it != active_.end();) {
-            if (it->second.incident == incident) it = active_.erase(it);
+            if (it->second.incident == incident) {
+                issued_.erase(it->second.serial);
+                it = active_.erase(it);
+            }
             else ++it;
         }
     }
@@ -214,7 +233,7 @@ public:
     PatrolDispatch& operator=(const PatrolDispatch&) = delete;
 private:
     std::map<Id,Assignment> active_;
-    std::set<Id> open_;
+    std::set<Id> open_, issued_;
     Id lastIncident_ = 0;
     Id serial_ = 0;
 };
