@@ -63,6 +63,8 @@ public:
         return true;
     }
 
+    bool SpawnFailed(Id bot) { return bots_.SpawnFailed(bot); }
+    void RetryTick() { bots_.RetryTick(); }
     BotOrder Next() { return bots_.Next(); }
     bool Activate(Id bot) { return bots_.Activate(bot); }
     bool Gone(Id bot) { return bots_.Gone(bot); }
