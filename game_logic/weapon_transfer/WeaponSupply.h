@@ -33,6 +33,19 @@ public:
         return true;
     }
 
+    // Network requests carry the observed life. Resolve currentLife and
+    // the inventory from the authenticated connection at execution time.
+    Transfer TryTake(EntityId player, EntityId observedLife, EntityId currentLife,
+                     EntityId expected, std::uint64_t revision, double now,
+                     WeaponSlot& slot, PickupChecks checks,
+                     std::unique_ptr<WeaponTransfer>& held) {
+        if (!player || player != slot.player || !currentLife)
+            return Transfer::InvalidActor;
+        if (observedLife != currentLife) return Transfer::Stale;
+        return Take(expected,revision,now,slot,checks,held);
+    }
+
+    // Internal use only after authoritative life validation.
     Transfer Take(EntityId expected, std::uint64_t revision, double now,
                   WeaponSlot& slot, PickupChecks checks,
                   std::unique_ptr<WeaponTransfer>& held) {
