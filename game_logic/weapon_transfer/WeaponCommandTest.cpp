@@ -1,6 +1,9 @@
 #include "WeaponTransfer.h"
 #include <initializer_list>
 #include <cassert>
+#ifdef NDEBUG
+#error Enable assertions
+#endif
 
 using namespace Cabinas;
 
