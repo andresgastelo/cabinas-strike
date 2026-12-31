@@ -1,6 +1,6 @@
 # FFA bot roster
 
-Portable C++17 match policy for the ten-bot limit in docs/MASTER_RULES.md. Requested bots are a desired count, subject to room for humans. Easy, Normal and Hard are proposed settings for future spawns. This module carries the setting, without implementing AI behavior.
+Portable C++17 match policy for the ten-bot limit in docs/MASTER_RULES.md. Requested bots are a desired count, subject to room for humans. Easy, Normal and Hard are proposed settings for future spawns. BotReaction uses the spawn setting to select a reaction delay.
 
 ## Server adapter
 
@@ -66,3 +66,19 @@ Cancellation, retirement and human admission remain available throughout.
 On V after clearance, simulate repeated failed bot creation and verify
 no same-tick retry loop. Join a human during cooldown, then restore spawn
 availability. Verify capacity, bot recovery and reset after activation.
+
+## Bot reaction timing
+
+After activation construct BotReaction from the spawn order difficulty,
+designer-supplied Easy, Normal and Hard delays in milliseconds and the
+maximum allowed perception sample gap. Recreate it on each bot respawn.
+Use a monotonic server simulation clock. Pass the current target session
+and life plus fresh server visibility and eligibility on every sample,
+including false immediately on loss of sight. Feed only current observations.
+
+A true result allows the AI to consider acting on that sample. Recheck
+line of sight, weapon readiness and game rules before acting. The gate
+does not select a target or issue a shot. Test values of 500, 300 and
+150 ms are illustrative. Tune after V clearance in an isolated UE match.
+Compare acquisition times under identical movement, break sight just
+before eligibility and verify the full delay restarts on reacquisition.
