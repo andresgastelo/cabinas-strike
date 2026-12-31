@@ -6,7 +6,7 @@ Portable C++17 match policy for the ten-bot limit in docs/MASTER_RULES.md. Reque
 
 Keep one roster per match on the game thread. Bind callbacks to that match with a weak reference. Never route stale events to a new roster. Supply validated nonnegative settings and count connected players plus reserved joins exactly once. Retain the reservation across player deaths.
 
-1. Call Configure on changes and drain Next until None. Schedule each returned order once. Send cancellations before retiring active controllers. Admit a waiting human only after Occupied plus reserved humans fits capacity. Handle excess humans in the session layer.
+1. Call Configure on changes and drain Next until None. Schedule each returned order once. Send cancellations before retiring active controllers. Use MatchSlots below to determine which pending humans fit. Handle excess humans in the session layer.
 2. Create bots inactive. Before enabling movement, input or replication, call Activate with the ticket. If it returns false, discard that provisional actor only. A callback for a bot already active must never destroy its controller. The policy conservatively rejects pending activations during oversubscription. Confirm cleanup before releasing a reservation.
 3. Call Gone only after confirmed spawn failure, cancellation or controller departure. A pawn death does not free a slot. Reconcile again on the next tick, backing off repeated failures. Never acknowledge a timeout without checking the controller and outstanding spawn operation.
 
@@ -23,15 +23,18 @@ construction. ConfigureBots sets the desired bot count and future difficulty.
 Reserve once per accepted human connection, including the host. Keep its
 ticket through admission and respawns. Drain Next after changes, with the
 same activation and confirmed cleanup rules above. Admit returns true once
-per ticket when all reserved humans fit alongside remaining bots. Retry
-pending joins after cleanup. The policy waits for the entire reserved group.
+per ticket when a seat is free after counting bots, connected humans and
+older pending reservations. Retry pending joins after each confirmed
+departure or timeout. Only the oldest pending reservations that fit can
+enter, regardless of callback order.
 Call Leave for confirmed cancellations or disconnects using the original
 ticket. Bind callbacks to the match lifetime. Network timeouts and identity
 validation stay with the server.
 
 After V clearance, fill a two-slot LAN session with one playing and one
 pending bot. Reserve two humans and delay cancellation acknowledgement.
-Verify no early admission, then admit both after confirmed cleanup. Rejoin
+After the first confirmed departure admit only the older reservation.
+After the second departure admit the other player. Rejoin
 and replay the previous disconnect. The replacement must retain its seat.
 
 ## Pending LAN join timeout
