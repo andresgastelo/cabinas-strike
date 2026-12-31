@@ -15,7 +15,7 @@ int main() {
     assert(gun.Pickup(a,0,{true,true,true}) == Transfer::Applied);
     auto held = WeaponSnapshot::Capture(11,gun);
     assert(first.Accept(held));
-    assert(gun.CommitAmmo(a,1,{1,1,7,1},true,WeaponTransfer::AmmoEvent::Shot)
+    assert(gun.CommitAmmo(a,{12,1},{12,{1,1,7,1}},true,WeaponTransfer::AmmoEvent::Shot)
            == Transfer::Applied);
     auto shot = WeaponSnapshot::Capture(11,gun);
     assert(gun.Drop(a,2,true,true) == Transfer::Applied);
@@ -34,7 +34,7 @@ int main() {
         auto state = client->State().value();
         assert(state.owner == 2 && state.revision == 4 && state.ammo->loaded == 2);
     }
-    assert(gun.CommitAmmo(b,1,{2,1,7,4},true,WeaponTransfer::AmmoEvent::Reload)
+    assert(gun.CommitAmmo(b,{12,1},{12,{2,1,7,4}},true,WeaponTransfer::AmmoEvent::Reload)
            == Transfer::Applied);
     assert(first.Accept(WeaponSnapshot::Capture(11,gun)));
     assert(first.State()->ammo->loaded == 5 && first.State()->ammo->reserve == 5);

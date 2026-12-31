@@ -14,10 +14,10 @@ int main() {
     assert(!item->InitializeAmmo({5,5,4}));
     assert(item->Pickup(a,0,{true,true,true})==Transfer::Applied);
     WeaponRequest shot{7,1,11,1};
-    assert(item->CommitAmmo(a,2,shot,true,Event::Shot)==Transfer::Stale);
-    assert(item->CommitAmmo(a,1,shot,false,Event::Shot)==Transfer::Blocked);
-    assert(item->CommitAmmo(a,1,shot,true,Event::Shot)==Transfer::Applied);
-    assert(item->CommitAmmo(a,1,shot,true,Event::Shot)==Transfer::Stale);
+    assert(item->CommitAmmo(a,{12,2},{12,shot},true,Event::Shot)==Transfer::Stale);
+    assert(item->CommitAmmo(a,{12,1},{12,shot},false,Event::Shot)==Transfer::Blocked);
+    assert(item->CommitAmmo(a,{12,1},{12,shot},true,Event::Shot)==Transfer::Applied);
+    assert(item->CommitAmmo(a,{12,1},{12,shot},true,Event::Shot)==Transfer::Stale);
     PendingLoot pending;
     WeaponRequest death{7,1,11,2};
     assert(pending.Capture(death,1,a,item));
@@ -27,7 +27,7 @@ int main() {
     assert(item->Pickup(b,3,{true,true,true})==Transfer::Applied);
     assert(!item->InitializeAmmo({5,5,4}));
     auto update=[&](Event event){
-        return item->CommitAmmo(b,1,{8,1,11,item->Revision()},true,event);
+        return item->CommitAmmo(b,{12,1},{12,{8,1,11,item->Revision()}},true,event);
     };
     assert(update(Event::Shot)==Transfer::Applied);
     assert(update(Event::Shot)==Transfer::Blocked);
@@ -37,5 +37,5 @@ int main() {
     assert(item->Drop(b,6,true,true)==Transfer::Applied);
     assert(item->Pickup(a,7,{true,true,true})==Transfer::Applied);
     assert(item->Ammo()->loaded==4 && item->Ammo()->reserve==0);
-    assert(item->CommitAmmo(b,1,{8,1,11,8},true,Event::Shot)==Transfer::NotOwner);
+    assert(item->CommitAmmo(b,{12,1},{12,{8,1,11,8}},true,Event::Shot)==Transfer::NotOwner);
 }

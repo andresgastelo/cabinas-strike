@@ -18,6 +18,17 @@ struct WeaponRequest {
     std::uint64_t revision;
 };
 
+// Resolve context from the authoritative session at delivery. Preserve the
+// command's original match even for delayed server-side reload callbacks.
+struct WeaponContext {
+    EntityId match, life;
+};
+
+struct WeaponCommand {
+    EntityId match;
+    WeaponRequest request;
+};
+
 struct WeaponAmmo {
     std::uint32_t capacity, loaded, reserve;
 };
@@ -47,13 +58,15 @@ class WeaponTransfer {
         return Transfer::Applied;
     }
 
-    Transfer Match(const WeaponSlot& slot, EntityId currentLife,
-                   const WeaponRequest& request) const {
-        if (!currentLife || !slot.player || request.player != slot.player)
+    Transfer Match(const WeaponSlot& slot, WeaponContext current,
+                   const WeaponCommand& command) const {
+        if (!current.match || command.match != current.match) return Transfer::Stale;
+        const auto& request = command.request;
+        if (!current.life || !slot.player || request.player != slot.player)
             return Transfer::InvalidActor;
-        if (request.life != currentLife || request.weapon != id_)
+        if (request.life != current.life || request.weapon != id_)
             return Transfer::Stale;
-        return Check(slot,request.revision);
+        return Check(slot,command.request.revision);
     }
 
     Transfer Release(WeaponSlot& slot, bool placementReady) {
@@ -86,9 +99,9 @@ public:
 
     // Only after the server approves a shot or completes a reload.
     enum class AmmoEvent { Shot, Reload };
-    Transfer CommitAmmo(const WeaponSlot& slot, EntityId currentLife,
-                        WeaponRequest request, bool alive, AmmoEvent event) {
-        const auto status=Match(slot,currentLife,request);
+    Transfer CommitAmmo(const WeaponSlot& slot, WeaponContext current,
+                        WeaponCommand command, bool alive, AmmoEvent event) {
+        const auto status=Match(slot,current,command);
         if (status!=Transfer::Applied) return status;
         if (owner_!=slot.player || slot.weapon!=id_) return Transfer::NotOwner;
         if (!alive || !ammo_) return Transfer::Blocked;
@@ -127,17 +140,17 @@ public:
     }
 
     // Network-facing adapter entry points. Resolve slot and life on the server.
-    Transfer TryPickup(WeaponSlot& slot, EntityId currentLife,
-                       WeaponRequest request, PickupChecks checks) {
-        const auto status = Match(slot,currentLife,request);
-        return status == Transfer::Applied ? Pickup(slot,request.revision,checks) : status;
+    Transfer TryPickup(WeaponSlot& slot, WeaponContext current,
+                       WeaponCommand command, PickupChecks checks) {
+        const auto status = Match(slot,current,command);
+        return status == Transfer::Applied ? Pickup(slot,command.request.revision,checks) : status;
     }
 
-    Transfer TryDrop(WeaponSlot& slot, EntityId currentLife, WeaponRequest request,
+    Transfer TryDrop(WeaponSlot& slot, WeaponContext current, WeaponCommand command,
                      bool alive, bool placementReady) {
-        const auto status = Match(slot,currentLife,request);
+        const auto status = Match(slot,current,command);
         return status == Transfer::Applied
-            ? Drop(slot,request.revision,alive,placementReady) : status;
+            ? Drop(slot,command.request.revision,alive,placementReady) : status;
     }
 
     // Only the authoritative death handler may initiate this operation.
