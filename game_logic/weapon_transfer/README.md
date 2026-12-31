@@ -74,5 +74,8 @@ arrive. Capture it together with the weapon state before queuing an update.
 Never label a delayed packet with the receiving client's current match ID.
 Bind WeaponReplica(match, weapon) from trusted match startup state. Replace
 it on confirmed match transition only, never on receipt of a weapon packet.
-Revisions can start again at zero in a new match. This guard covers snapshots
-only. The transport must separately isolate player requests between matches.
+Revisions can start again at zero in a new match. For TryPickup, TryDrop and CommitAmmo pass WeaponContext from the active
+server session and WeaponCommand from the original input. Retain the original
+match through reload completion. Never rebuild it on delivery. Keep internal
+death events and pending loot scoped to their server match and discard
+callbacks from a retired session before resolving any actors.
