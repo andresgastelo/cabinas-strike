@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include <algorithm>
 #include <utility>
 #include <cmath>
@@ -105,6 +106,44 @@ public:
             }
         }
         if (owner.size() > (std::numeric_limits<Id>::max)()-serial_) return std::nullopt;
+        // Freeze the covered calls and optimize only their tentative leads.
+        // Each officer contributes at most once because masks descend.
+        if (owner.size() >= 2 && owner.size() <= 8) {
+            std::vector<std::size_t> rows;
+            std::map<Id,std::vector<std::pair<unsigned,double>>> routes;
+            for (std::size_t i=0; i<lead.size(); ++i) {
+                if (!lead[i]) continue;
+                const unsigned bit=static_cast<unsigned>(rows.size());
+                rows.push_back(i);
+                for (const auto& c : calls[i].routes)
+                    routes[c.officer].emplace_back(bit,c.travelSeconds);
+            }
+            struct Plan {
+                double seconds=std::numeric_limits<double>::infinity();
+                std::array<Id,8> units{};
+            };
+            const unsigned full=(1u<<rows.size())-1;
+            std::vector<Plan> dp(full+1);
+            dp[0].seconds=0;
+            for (const auto& unit : routes) {
+                for (unsigned mask=full; mask-- > 0;) {
+                    if (!std::isfinite(dp[mask].seconds)) continue;
+                    for (const auto& route : unit.second) {
+                        const unsigned bit=1u<<route.first;
+                        if (mask & bit) continue;
+                        auto& next=dp[mask|bit];
+                        const double cost=dp[mask].seconds+route.second;
+                        if (cost >= next.seconds) continue;
+                        next=dp[mask];
+                        next.seconds=cost;
+                        next.units[route.first]=unit.first;
+                    }
+                }
+            }
+            if (std::isfinite(dp[full].seconds))
+                for (std::size_t i=0; i<rows.size(); ++i)
+                    lead[rows[i]]=dp[full].units[i];
+        }
         std::vector<Assignment> result;
         for (std::size_t i=0; i<lead.size(); ++i) {
             if (!lead[i]) continue;
