@@ -134,3 +134,23 @@ check consumes the decision and restarts reaction timing.
 After V clearance in UE, delay a ready callback while the player moves
 behind cover. Require no action, a full delay on reacquisition and at most
 one accepted callback on replay. Repeat with a target respawn.
+
+## Fixed offline LAN and bot suite
+
+After V clearance review a disposable copy of the runner and its fifteen
+pinned inputs. Use a configured MSVC developer shell and existing separate
+V scratch directory.
+
+    python -B test_bots_runner.py
+    python -I run_bots.py V:/scratch
+
+Require ten passes and exit zero. Linux supports g++ and optional --ubsan.
+No scheduler changes or downloads. Keep diagnostics private. The runner
+normalizes CRLF and rejects missing or modified inputs before compilation.
+
+BotMatchFlowTest keeps a host connected and cycles the second seat between
+a bot, a human and a replacement bot 300 times across three difficulties.
+It uses disjoint synthetic IDs. In UE map human and bot sessions into one
+unique namespace. Verify the old controller cannot affect the replacement,
+the host stays connected and the replacement observes the full configured
+delay. Portable results do not establish network or engine behavior.
