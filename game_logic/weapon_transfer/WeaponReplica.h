@@ -5,23 +5,24 @@ namespace Cabinas {
 
 // Publish only complete, committed server states. Retired slots stay private.
 struct WeaponSnapshot {
-    EntityId weapon, owner, revision;
+    EntityId match, weapon, owner, revision;
     std::optional<WeaponAmmo> ammo;
 
-    static WeaponSnapshot Capture(const WeaponTransfer& item) {
-        return {item.Id(), item.Owner(), item.Revision(), item.Ammo()};
+    static WeaponSnapshot Capture(EntityId match, const WeaponTransfer& item) {
+        return {match, item.Id(), item.Owner(), item.Revision(), item.Ammo()};
     }
 };
 
 // One per match and weapon instance. Keep across actor relevancy changes.
 class WeaponReplica {
-    const EntityId id_;
+    const EntityId match_, id_;
     std::optional<WeaponSnapshot> state_;
 public:
-    explicit WeaponReplica(EntityId id) : id_(id) {}
+    WeaponReplica(EntityId match, EntityId id) : match_(match), id_(id) {}
     std::optional<WeaponSnapshot> State() const { return state_; }
 
     bool Accept(const WeaponSnapshot& next) {
+        if (!match_ || next.match != match_) return false;
         if (!id_ || next.weapon != id_ || (!next.revision && next.owner)) return false;
         if (next.ammo && (!next.ammo->capacity || next.ammo->loaded > next.ammo->capacity))
             return false;
