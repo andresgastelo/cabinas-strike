@@ -15,3 +15,21 @@ Keep one roster per match on the game thread. Bind callbacks to that match with 
 Use a fresh scratch directory on V for workstation testing. Run cl /std:c++17 /EHsc BotRosterTest.cpp and BotRosterTest.exe with assertions enabled. Cloud tests also use g++ -std=c++17 -Wall -Wextra -Werror -pedantic BotRosterTest.cpp followed by the binary.
 
 After UE recovery, test a full LAN lobby, a join during pending spawn, a disconnect during retirement, ten simultaneous bot deaths and a failed spawn. Verify both clients agree on roster size, no extra AI controllers appear on respawn and human admission waits for cleanup.
+
+## Human joins while bots leave
+
+Use MatchSlots as the sole roster owner from match start. Fix capacity at
+construction. ConfigureBots sets the desired bot count and future difficulty.
+Reserve once per accepted human connection, including the host. Keep its
+ticket through admission and respawns. Drain Next after changes, with the
+same activation and confirmed cleanup rules above. Admit returns true once
+per ticket when all reserved humans fit alongside remaining bots. Retry
+pending joins after cleanup. The policy waits for the entire reserved group.
+Call Leave for confirmed cancellations or disconnects using the original
+ticket. Bind callbacks to the match lifetime. Network timeouts and identity
+validation stay with the server.
+
+After V clearance, fill a two-slot LAN session with one playing and one
+pending bot. Reserve two humans and delay cancellation acknowledgement.
+Verify no early admission, then admit both after confirmed cleanup. Rejoin
+and replay the previous disconnect. The replacement must retain its seat.
