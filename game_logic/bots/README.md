@@ -33,3 +33,19 @@ After V clearance, fill a two-slot LAN session with one playing and one
 pending bot. Reserve two humans and delay cancellation acknowledgement.
 Verify no early admission, then admit both after confirmed cleanup. Rejoin
 and replay the previous disconnect. The replacement must retain its seat.
+
+## Pending LAN join timeout
+
+The session layer owns the deadline. When reserving a slot, capture the
+exact Join ticket in a one-shot server timer bound to a weak match owner.
+On expiry call ExpirePending on the game thread. Only on true should the
+adapter reject that pending connection and drain Next. Gate every late
+connection completion through Admit before enabling gameplay. Never use
+Leave for a timer because a player may already have joined. Whichever
+event succeeds first wins. Timers from old reservations cannot remove a
+reconnecting player. An in-flight bot retirement still requires Gone.
+
+After V clearance, stall a LAN join during bot retirement. Verify the
+server rejects the late join and refills only after confirmed departure.
+Repeat with admission first and confirm that timer delivery leaves the
+connected player in the match.
