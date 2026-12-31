@@ -8,7 +8,7 @@ Keep one roster per match on the game thread. Bind callbacks to that match with 
 
 1. Call Configure on changes and drain Next until None. Schedule each returned order once. Send cancellations before retiring active controllers. Use MatchSlots below to determine which pending humans fit. Handle excess humans in the session layer.
 2. Create bots inactive. Before enabling movement, input or replication, call Activate with the ticket. If it returns false, discard that provisional actor only. A callback for a bot already active must never destroy its controller. The policy conservatively rejects pending activations during oversubscription. Confirm cleanup before releasing a reservation.
-3. Call Gone only after confirmed spawn failure, cancellation or controller departure. A pawn death does not free a slot. Reconcile again on the next tick, backing off repeated failures. Never acknowledge a timeout without checking the controller and outstanding spawn operation.
+3. Call Gone only after confirmed cancellation or controller departure. A pawn death does not free a slot. Reconcile again on the next tick, backing off repeated failures. Never acknowledge a timeout without checking the controller and outstanding spawn operation.
 
 ## Validation
 
@@ -52,3 +52,17 @@ After V clearance, stall a LAN join during bot retirement. Verify the
 server rejects the late join and refills only after confirmed departure.
 Repeat with admission first and confirm that timer delivery leaves the
 connected player in the match.
+
+## Failed bot creation
+
+Once provisional cleanup is confirmed, use SpawnFailed for a failed
+pending spawn. Use Gone for cancelled tickets and departed controllers.
+Drive RetryTick from a fixed server interval independent of Next calls.
+After each tick drain Next. The proposed roster-wide delay starts at one
+interval and doubles to 64. Failures during the same cooldown share it.
+Activation outside cooldown resets the delay. Confirm the interval in UE.
+Cancellation, retirement and human admission remain available throughout.
+
+On V after clearance, simulate repeated failed bot creation and verify
+no same-tick retry loop. Join a human during cooldown, then restore spawn
+availability. Verify capacity, bot recovery and reset after activation.
