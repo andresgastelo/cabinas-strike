@@ -31,8 +31,17 @@ public:
     bool Admit(Join ticket) {
         auto it = humans_.find(ticket.player);
         if (it == humans_.end() || it->second.serial != ticket.serial ||
-            it->second.connected || bots_.Occupied() > capacity_ - humans_.size())
+            it->second.connected)
             return false;
+        // Existing players and older pending joins each own a seat.
+        // A later reservation cannot delay an earlier one.
+        unsigned claimed = bots_.Occupied();
+        if (claimed >= capacity_) return false;
+        for (const auto& entry : humans_) {
+            const auto& human = entry.second;
+            if ((human.connected || human.serial < ticket.serial) && ++claimed >= capacity_)
+                return false;
+        }
         it->second.connected = true;
         return true;
     }
