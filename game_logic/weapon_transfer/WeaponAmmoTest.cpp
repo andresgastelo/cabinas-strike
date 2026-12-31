@@ -20,9 +20,9 @@ int main() {
     assert(item->CommitAmmo(a,{12,1},{12,shot},true,Event::Shot)==Transfer::Stale);
     PendingLoot pending;
     WeaponRequest death{7,1,11,2};
-    assert(pending.Capture(death,1,a,item));
-    assert(pending.Place(death,false,item)==Transfer::Blocked);
-    assert(pending.Place(death,true,item)==Transfer::Applied);
+    assert(pending.Capture({12,death},{12,1},a,item));
+    assert(pending.Place({12,death},12,false,item)==Transfer::Blocked);
+    assert(pending.Place({12,death},12,true,item)==Transfer::Applied);
     assert(item->Ammo()->loaded==1 && item->Ammo()->reserve==4);
     assert(item->Pickup(b,3,{true,true,true})==Transfer::Applied);
     assert(!item->InitializeAmmo({5,5,4}));
