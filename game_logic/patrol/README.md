@@ -55,11 +55,20 @@ Before requesting backup, submit one Cover batch per server snapshot
 in priority order. Include one row per open incident with current route
 estimates. Closed or duplicate calls and duplicate officer IDs in a row
 invalidate the batch. Existing assignments stay fixed. Cover maximizes
-newly covered calls, favoring earlier rows in contention. Route time
-orders choices without guaranteeing minimum total travel time.
+newly covered calls, favoring earlier rows in contention. For up to eight new leads the planner minimizes summed route seconds for
+the chosen calls. Larger batches retain the coverage matching to bound
+the cost of optimization. Existing assignments stay fixed. If all sums
+overflow, retain the original matching. This objective does not minimize
+the slowest arrival.
 Dispatch only returned current tickets and refresh unmatched calls later.
 
 After V clearance, place two incidents on opposite sides of a blocked
 street in a disposable San Miguel session. Officer 1 reaches either and
 is fastest to A. Officer 2 reaches only A. Submit A first and expect
 officer 2 at A and officer 1 at B. Repeat without duplicating orders.
+
+After V clearance, profile an eight-call batch with realistic UE paths.
+For a controlled two-call trial give A times of 1 and 2 seconds and B
+times of 2 and 90 seconds in officer order. Expect officer 2 on A and
+officer 1 on B for four estimated seconds total. Record actual arrival
+times separately and verify both incidents retain coverage.
