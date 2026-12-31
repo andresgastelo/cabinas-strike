@@ -38,7 +38,7 @@ On the authoritative match thread allocate a PendingLoot per unresolved
 weapon death before pawn cleanup. Capture once from the confirmed event,
 using the server dead life and original slot. On failure retain the live
 inventory for reconciliation. On success the retired slot owns the same
-object until placement. Keep ammo and actor metadata keyed by instance.
+object until placement. Keep actor metadata keyed by instance.
 Never destroy a pending record during streaming, disconnect or corpse
 cleanup. Route retries by the original event, never by current inventory.
 
@@ -50,3 +50,19 @@ no supply timer. Never expose Capture or Place to client input.
 After V clearance in a disposable UE LAN match, block the death point,
 respawn with another weapon and then clear a fallback. Verify the old
 weapon appears once with original ammunition and the new slot stays intact.
+
+## Per-instance ammunition
+
+InitializeAmmo once with server-supplied capacity, loaded rounds and
+weapon-bound reserve before publishing a new weapon. Existing unconfigured
+instances still support ownership transfers but reject ammo events.
+Do not initialize again on pickup. This model assumes reserve travels
+with the weapon. Verify that assumption before integrating shared ammo pools.
+
+CommitAmmo runs only for a server-approved shot or completed reload. Check
+cadence and restrictions separately. Publish effects only on Applied.
+Replicate ammo, owner and revision together. Each successful change advances
+the same revision, so capture a fresh revision for later drops or death.
+After V clearance test a partially loaded weapon across a blocked death
+drop and a second player's pickup in UE. Verify both clients agree on
+counts before and after a partial reload, with no refill on transfer.
