@@ -118,3 +118,19 @@ After V clearance, delay an old-life callback across a bot respawn.
 Deliver it between two fresh samples. Require no action from the stale
 callback and uninterrupted timing on the new life. Then drop one frame
 and verify the full reaction interval restarts.
+
+## Delayed decisions
+
+Treat a ready choice as provisional. Keep the observer session, observer
+life, snapshot sequence and selected target session with the work item.
+On the server game thread immediately before use call Consume with these
+IDs, current server time, the target's current life and fresh visibility
+and eligibility. For a missing target pass its original session, zero life
+and false. Only a true result permits proceeding to the remaining gameplay
+checks. Use one shared BotPerception instance per bot life across callbacks.
+A newer observation supersedes pending work. A failed visibility or life
+check consumes the decision and restarts reaction timing.
+
+After V clearance in UE, delay a ready callback while the player moves
+behind cover. Require no action, a full delay on reacquisition and at most
+one accepted callback on replay. Repeat with a target respawn.
