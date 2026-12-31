@@ -98,3 +98,23 @@ session and life may proceed to fresh gameplay checks. No firing is
 triggered here. Tune the margin in UE after V clearance. Have two players
 cross at similar distances and then hide the selected player. Expect
 stable focus within the margin and a full reaction delay on switching.
+
+## Delayed perception callbacks
+
+For asynchronous perception use BotPerception as the owner of BotFocus.
+Create it for each bot session and life. Number complete snapshots from
+one in capture order per bot life, including empty frames. Stamp capture
+and delivery in the same monotonic server simulation milliseconds. Bind
+callbacks through a weak match owner. Set the maximum accepted age from
+measured server latency. A zero limit accepts only same-time delivery.
+
+Receive ignores replay and foreign bot lives. Missing sequence numbers
+reset focus because the skipped frame could have lost sight. Reaction
+time uses capture timestamps. A rejected result grants no action. Always
+check the returned opponent session and life against current server state
+and confirm visibility again before acting.
+
+After V clearance, delay an old-life callback across a bot respawn.
+Deliver it between two fresh samples. Require no action from the stale
+callback and uninterrupted timing on the new life. Then drop one frame
+and verify the full reaction interval restarts.
