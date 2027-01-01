@@ -39,3 +39,30 @@ class Seam(unittest.TestCase):
             compare(capture(range(5)), capture(range(5)), 2, 3, 1)
         with self.assertRaises(ValueError):
             compare(capture(range(5)), capture(range(5), True), 2, 3, -1)
+
+    def test_slope_below_step_limit(self):
+        ramp = [0,2,4,6,8]
+        self.assertNotIn("steep_intervals", self.check(ramp, ramp))
+        result = compare(capture(ramp), capture(ramp, True), 2, 3, 1, max_slope=45)
+        self.assertEqual(result["step_intervals"], 0)
+        self.assertEqual(result["steep_intervals"], 4)
+
+    def test_diagonal_and_missing(self):
+        def diagonal(values, reverse):
+            data = capture(values, reverse).getvalue()
+            return StringIO(data.replace("0,0,1,0,", "0,0,3,-4,"))
+
+        details = []
+        result = compare(diagonal([0,5,0,0,0], False),
+                         diagonal([0,5,"MISS",0,-6], True),
+                         2, 10, 10, max_slope=45, details=details)
+        self.assertEqual(result["steep_intervals"], 1)
+        self.assertEqual(result["missing_stations"], 1)
+        self.assertIn(dict(kind="steep_intervals", start=1, end=2,
+                           passes=["reverse"]), details)
+
+    def test_invalid_slope(self):
+        for limit in (-1, 90, float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                compare(capture(range(5)), capture(range(5), True),
+                        2, 3, 1, max_slope=limit)
