@@ -6,12 +6,12 @@ import math
 from itertools import combinations
 from pathlib import Path
 
-from seam import classify, read
+from seam import classify, read, slope_points
 
 
-def findings(pair, half, step, drift):
+def findings(pair, half, step, drift, points, max_slope):
     details = []
-    classify(*pair, half, step, drift, details)
+    classify(*pair, half, step, drift, details, points, max_slope)
     return {(d["kind"], d["start"], d["end"], (direction,)) for d in details
             for direction in (d["passes"] if d["kind"] != "disagreeing_stations" else ["both"])}
 
@@ -25,7 +25,7 @@ def obscured(key, pair, half):
                for i in range(start, end+1))
 
 
-def compare_repair(paths, half, step, drift, *, shift=None, local_details=False):
+def compare_repair(paths, half, step, drift, *, shift=None, local_details=False, max_slope=None):
     if local_details and shift is None:
         raise ValueError("Local shift details require a displacement threshold")
     if shift is not None and (not math.isfinite(shift) or shift < 0):
@@ -44,8 +44,9 @@ def compare_repair(paths, half, step, drift, *, shift=None, local_details=False)
             raise ValueError
         samples.append(heights)
     before, after = samples[:2], samples[2:]
-    old = findings(before, half, step, drift)
-    new = findings(after, half, step, drift)
+    points = slope_points(reference[0], half, max_slope)
+    old = findings(before, half, step, drift, points, max_slope)
+    new = findings(after, half, step, drift, points, max_slope)
     hidden = sum(obscured(key, after, half) for key in old - new)
     revealed = sum(obscured(key, before, half) for key in new - old)
     report = dict(persistent=len(old & new), cleared=len(old-new)-hidden,
@@ -80,6 +81,8 @@ if __name__ == "__main__":
     parser.add_argument("--half", type=int, required=True)
     parser.add_argument("--step-cm", type=float, required=True)
     parser.add_argument("--drift-cm", type=float, required=True)
+    parser.add_argument("--max-slope-deg", type=float,
+                        help="Apply the same sampled incline limit before and after repair")
     parser.add_argument("--max-shift-cm", type=float,
                         help="Flag vertical changes between paired before/after hits")
     parser.add_argument("--local-details", action="store_true",
@@ -89,7 +92,8 @@ if __name__ == "__main__":
         parser.error("--local-details requires --max-shift-cm")
     try:
         report = compare_repair(args.captures, args.half, args.step_cm, args.drift_cm,
-                                shift=args.max_shift_cm, local_details=args.local_details)
+                                shift=args.max_shift_cm, local_details=args.local_details,
+                                max_slope=args.max_slope_deg)
     except (OSError, ValueError, csv.Error):
         parser.error("Expected four distinct matched captures and valid thresholds")
     print(json.dumps(report))
