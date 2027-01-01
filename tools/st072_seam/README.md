@@ -108,3 +108,10 @@ the missing baseline against an independent reference before signing off.
 Known defects or excessive shifts take precedence (1). Invalid input returns
 2. Only a complete clean comparison returns 0 with this option enabled.
 Without a shift budget the original defect-only behavior is unchanged.
+
+Keep capture_seam.py beside seam.py for offline review. Both use the same
+station calculation before tracing or accepting CSV heights. If adjacent
+XY positions coincide at Python float precision or a position overflows,
+discard the transect and check the origin, units and stride. This preflight
+does not establish UE collision precision. Importing the helper offline
+does not load Unreal.

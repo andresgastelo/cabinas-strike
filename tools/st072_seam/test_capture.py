@@ -61,3 +61,28 @@ class Capture(unittest.TestCase):
         legacy = io.StringIO("index,ground_z_cm\n-1,0\n0,0\n1,0\n")
         with self.assertRaises(ValueError):
             compare(legacy, legacy, 1, 1, 1)
+
+    def test_preflight_before_first_trace(self):
+        for reverse in (False, True):
+            for x, dx in [(10**20, 1), (0, 1e308), (2**53, 1)]:
+                trace = Mock(return_value=0)
+                with self.assertRaises(ValueError):
+                    sample((x,0), (dx,0), 2, 10, -10, reverse, trace)
+                trace.assert_not_called()
+
+    def test_flat_csv_cannot_hide_invalid_stations(self):
+        for x, dx in [(1e20, 1), (1e308, 1e308)]:
+            streams = []
+            for reverse in (False, True):
+                stream = io.StringIO()
+                rows = [(i, 0) for i in range(-2, 3)]
+                write(rows[::-1] if reverse else rows, stream, (x,0), (dx,0),
+                      10, -10, "world", "floor")
+                stream.seek(0)
+                streams.append(stream)
+            with self.assertRaises(ValueError):
+                compare(*streams, 2, 3, 1)
+
+    def test_distinct_y_still_valid(self):
+        rows = sample((1e20,0), (1,2), 2, 10, -10, True, lambda *_: 0)
+        self.assertEqual(rows, [(i,0) for i in range(2,-3,-1)])
