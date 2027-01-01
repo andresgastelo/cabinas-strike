@@ -10,7 +10,27 @@ from capture_seam import stations
 from seam import read
 
 
-def support(paths, half, offset, spread, drift, *, max_cross_slope=None):
+def steep_diagonal(lines, grids, index, limit):
+    """Test both diagonals of each center-to-edge cell in each approach."""
+    for side in (1, 2):
+        for i, j in ((index, index + 1), (index + 1, index)):
+            run = math.dist(grids[0][i][1], grids[side][j][1])
+            if not math.isfinite(run) or run <= 0:
+                raise ValueError
+            for direction in (0, 1):
+                a = lines[direction][i]
+                b = lines[2 * side + direction][j]
+                if a is None or b is None:
+                    continue
+                if math.degrees(math.atan2(abs(a - b), run)) > limit:
+                    return True
+    return False
+
+
+def support(paths, half, offset, spread, drift, *, max_cross_slope=None,
+            max_diagonal_slope=None):
+    if max_diagonal_slope is not None and not 0 <= max_diagonal_slope < 90:
+        raise ValueError
     if max_cross_slope is not None and not 0 <= max_cross_slope < 90:
         raise ValueError
     if len(paths) != 6 or any(a.samefile(b) for a, b in combinations(paths, 2)):
@@ -18,6 +38,7 @@ def support(paths, half, offset, spread, drift, *, max_cross_slope=None):
     if offset <= 0 or not all(math.isfinite(v) and v >= 0 for v in (offset, spread, drift)):
         raise ValueError
     lines = []
+    grids = []
     runs = []
     for i, path in enumerate(paths):
         with path.open(encoding="utf-8-sig", newline="") as stream:
@@ -39,6 +60,7 @@ def support(paths, half, offset, spread, drift, *, max_cross_slope=None):
             if math.dist(actual, expected) > offset * 1e-8:
                 raise ValueError
             marks = stations(origin, (dx, dy), half)
+            grids.append(marks)
             if i == 0:
                 center = marks
             else:
@@ -75,6 +97,10 @@ def support(paths, half, offset, spread, drift, *, max_cross_slope=None):
             if hits and max(hits) - min(hits) > spread:
                 counts["uneven_stations"] += 1
                 break
+    if max_diagonal_slope is not None:
+        counts["steep_diagonal_intervals"] = sum(
+            steep_diagonal(lines, grids, i, max_diagonal_slope)
+            for i in range(2 * half))
     return counts
 
 
@@ -86,10 +112,13 @@ if __name__ == "__main__":
         parser.add_argument(f"--{name}-cm", type=float, required=True)
     parser.add_argument("--max-cross-slope-deg", type=float,
                         help="Maximum absolute center-to-edge incline in degrees")
+    parser.add_argument("--max-diagonal-slope-deg", type=float,
+                        help="Maximum sampled incline across adjacent center and edge marks")
     args = parser.parse_args()
     try:
         result = support(args.captures, args.half, args.offset_cm, args.spread_cm, args.drift_cm,
-                         max_cross_slope=args.max_cross_slope_deg)
+                         max_cross_slope=args.max_cross_slope_deg,
+                         max_diagonal_slope=args.max_diagonal_slope_deg)
     except (ValueError, OSError, csv.Error):
         parser.error("Expected six aligned captures and valid limits")
     print(json.dumps(result))

@@ -159,3 +159,10 @@ Equality passes. A missing center prevents that approach from measuring
 either slope and still flags missing support. All runs now check the
 offset tolerance at every mark. Sampled angles cannot establish the
 collision normal between marks.
+
+For oblique ramps, add `--max-diagonal-slope-deg` in [0, 90) to support.py.
+Both diagonals between adjacent center and edge marks are checked on each
+side, independently for forward and reverse captures. The report counts
+each affected station interval once in steep_diagonal_intervals. Missing
+endpoints skip that diagonal and still flag missing support. This samples
+additional directions without predicting the steepest possible direction.
