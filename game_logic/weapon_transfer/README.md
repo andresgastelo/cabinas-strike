@@ -101,3 +101,13 @@ the input and pass it to TryPickup immediately before the physical checks.
 Keep that original version through retries. The server compares it with
 the current slot even if the slot is empty again. A stale result requires
 fresh input. Internal Pickup still assumes server-side validation.
+
+### Receiving slot updates
+
+Bind SlotReplica to one player, match and life at trusted spawn. Keep it
+through relevancy changes. Deliver complete authoritative SlotSnapshot
+values together. Version gaps are valid. Never infer an empty slot before
+the first update. ObservePickup captures the original command and slot
+version together. Send both unchanged to TryPickup, which still requires
+server-side checks. Route only one logical slot to this replica. Recreate
+it on confirmed life or match changes.
