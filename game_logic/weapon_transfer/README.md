@@ -121,3 +121,11 @@ counter on an empty result, including older snapshots lacking the field.
 Do not cache the prior count across a mismatch. This assumes stable unique
 weapon IDs and monotonic revisions for the entire match. It cannot predict
 shots whose updates have not arrived.
+
+When a weapon snapshot carries a pickup revision, the receiver checks
+that the owner is consistent with any already observed possession.
+Changing possession requires separate release and pickup revisions.
+Intermediate packets may be skipped. Empty slots must clear the pickup
+revision. Rejected updates leave the prior version available for a
+corrected packet. Legacy snapshots with no acquisition identifier cannot
+establish continuity and still suppress the ammo display.
