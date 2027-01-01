@@ -18,6 +18,19 @@ struct WeaponSnapshot {
 class WeaponReplica {
     const EntityId match_, id_;
     std::optional<WeaponSnapshot> state_;
+    struct Possession {
+        EntityId owner, revision, pickup;
+    };
+    std::optional<Possession> lastKnown_;
+
+    static bool Consistent(Possession prior, const WeaponSnapshot& next) {
+        if (next.pickupRevision <= prior.revision)
+            return next.owner == prior.owner &&
+                   (!prior.pickup || next.pickupRevision == prior.pickup);
+        // Switching from a held item requires a release and a pickup.
+        return !prior.owner || next.pickupRevision - prior.revision >= 2;
+    }
+
 public:
     WeaponReplica(EntityId match, EntityId id) : match_(match), id_(id) {}
     std::optional<WeaponSnapshot> State() const { return state_; }
@@ -32,19 +45,17 @@ public:
         if (state_) {
             if (next.revision <= state_->revision ||
                 next.ammo.has_value() != state_->ammo.has_value()) return false;
-            // A pickup already covered by our history must still be the
-            // same possession. A new one requires a release if held.
             if (next.pickupRevision) {
-                if (next.pickupRevision <= state_->revision) {
-                    if (next.owner != state_->owner ||
-                        (state_->pickupRevision && next.pickupRevision != state_->pickupRevision))
-                        return false;
-                } else if (state_->owner && next.pickupRevision - state_->revision < 2) {
-                    return false;
-                }
+                const Possession recent{state_->owner, state_->revision, state_->pickupRevision};
+                if (!Consistent(recent, next) ||
+                    (lastKnown_ && !Consistent(*lastKnown_, next))) return false;
             }
             if (next.ammo && next.ammo->capacity != state_->ammo->capacity) return false;
         }
+        // Legacy held snapshots omit the pickup ID. Preserve the last
+        // verified boundary without using it to display unverified ammo.
+        if (!next.owner || next.pickupRevision)
+            lastKnown_ = Possession{next.owner, next.revision, next.pickupRevision};
         state_ = next;
         return true;
     }
