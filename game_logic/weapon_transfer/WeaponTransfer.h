@@ -49,6 +49,7 @@ public:
     WeaponTransfer(const WeaponTransfer&) = delete;
     WeaponTransfer& operator=(const WeaponTransfer&) = delete;
 
+    EntityId Id() const { return id_; }
     EntityId Owner() const { return owner_; }
     std::uint64_t Revision() const { return revision_; }
 

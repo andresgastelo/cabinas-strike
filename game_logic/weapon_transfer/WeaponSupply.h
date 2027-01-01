@@ -32,20 +32,37 @@ public:
                std::isfinite(delay_) && delay_ > 0;
     }
 
-    // Commit only after reserving a valid ground placement. The server's
-    // global allocator issues strictly increasing nonzero match IDs.
-    bool Place(Restock scheduled, EntityId activeMatch, EntityId id,
-               double now, bool placementReady) {
-        if (activeMatch != match_ || scheduled.match != match_ ||
-            scheduled.source != source_ || scheduled.previousWeapon != lastId_)
-            return false;
-        if (!placementReady || !Ready(now) || id <= lastId_) return false;
-        item_ = std::make_unique<WeaponTransfer>(id);
+    // On rejection the adapter retains the prepared instance for retry.
+    bool PlacePrepared(Restock scheduled, EntityId activeMatch,
+                       std::unique_ptr<WeaponTransfer>& prepared,
+                       double now, bool placementReady) {
+        if (!prepared || prepared->Owner() || prepared->Revision()) return false;
+        const auto id = prepared->Id();
+        if (!CanPlace(scheduled, activeMatch, id, now, placementReady)) return false;
+        item_ = std::move(prepared);
         lastId_ = id;
         placedAt_ = now;
         return true;
     }
 
+    // Commit only after reserving a valid ground placement. The server's
+    // global allocator issues strictly increasing nonzero match IDs.
+    bool Place(Restock scheduled, EntityId activeMatch, EntityId id,
+               double now, bool placementReady) {
+        if (!CanPlace(scheduled, activeMatch, id, now, placementReady)) return false;
+        auto fresh = std::make_unique<WeaponTransfer>(id);
+        return PlacePrepared(scheduled, activeMatch, fresh, now, placementReady);
+    }
+
+private:
+    bool CanPlace(Restock scheduled, EntityId activeMatch, EntityId id,
+                  double now, bool placementReady) const {
+        return activeMatch == match_ && scheduled.match == match_ &&
+               scheduled.source == source_ && scheduled.previousWeapon == lastId_ &&
+               placementReady && Ready(now) && id > lastId_;
+    }
+
+public:
     // Capture match and life with the input. Resolve activeMatch, currentLife and
     // the inventory from the authenticated connection at execution time.
     Transfer TryTake(EntityId observedMatch, EntityId activeMatch,
