@@ -41,3 +41,16 @@ current time and fresh placement result. Never regenerate a ticket in a
 delayed callback. A blocked placement may retry the same ticket. Release
 unused reservations on rejection. Resolve source lifetime before calling.
 RestockTest.cpp covers late callbacks across pads, matches and cycles.
+
+## Prepared inventory
+
+Use PlacePrepared when the adapter needs to initialize the weapon before
+publishing it. Pass a fresh server-allocated instance with revision zero.
+The caller retains ownership on failure. Success moves that same instance
+through the pad to the player. Never reuse dropped or held items as stock.
+
+PreparedSupplyTest.cpp runs on this branch. For the optional cross-branch
+test, copy integration/SupplyLoot.cpp, WeaponSupply.h from this review and
+WeaponTransfer.h and PendingLoot.h from PR #99 into a separate scratch
+directory. Compile SupplyLoot.cpp with C++17 and assertions enabled.
+The standalone supply branch does not implement ammo or pending loot.
