@@ -1,6 +1,9 @@
 #include "WeaponSupply.h"
 #include "PendingLoot.h"
 #include <cassert>
+#ifdef NDEBUG
+#error Enable assertions
+#endif
 using namespace Cabinas;
 int main(){
     WeaponSupply pad(12,5,10);
