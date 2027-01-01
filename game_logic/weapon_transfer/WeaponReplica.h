@@ -32,6 +32,17 @@ public:
         if (state_) {
             if (next.revision <= state_->revision ||
                 next.ammo.has_value() != state_->ammo.has_value()) return false;
+            // A pickup already covered by our history must still be the
+            // same possession. A new one requires a release if held.
+            if (next.pickupRevision) {
+                if (next.pickupRevision <= state_->revision) {
+                    if (next.owner != state_->owner ||
+                        (state_->pickupRevision && next.pickupRevision != state_->pickupRevision))
+                        return false;
+                } else if (state_->owner && next.pickupRevision - state_->revision < 2) {
+                    return false;
+                }
+            }
             if (next.ammo && next.ammo->capacity != state_->ammo->capacity) return false;
         }
         state_ = next;

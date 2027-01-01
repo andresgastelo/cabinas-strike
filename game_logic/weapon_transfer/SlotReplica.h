@@ -26,6 +26,7 @@ public:
         if (!player_ || !context_.match || !context_.life ||
             next.context.match != context_.match || next.context.life != context_.life ||
             next.slot.player != player_) return false;
+        if (!next.slot.weapon && next.slot.pickupRevision) return false;
         if (state_ && next.slot.version <= state_->version) return false;
         state_ = next.slot;
         return true;

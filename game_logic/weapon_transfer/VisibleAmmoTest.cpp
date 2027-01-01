@@ -48,8 +48,34 @@ int main() {
     WeaponReplica weapon(12,7);
     assert(inventory.Accept(first) && weapon.Accept(shot));
     assert(inventory.VisibleAmmo(weapon).value().loaded==2);
+    // A newer packet cannot reuse an old acquisition after release.
+    WeaponReplica ordered(12,7);
+    assert(ordered.Accept(full));
+    auto mixed = shot;
+    mixed.owner = 2;
+    assert(!ordered.Accept(mixed));
+    mixed = shot;
+    mixed.pickupRevision = 2; // no intervening release
+    assert(!ordered.Accept(mixed));
+    assert(ordered.Accept(shot));
+    assert(ordered.Accept({12,7,0,3,shot.ammo,0}));
+    mixed = again;
+    mixed.pickupRevision = 1;
+    assert(!ordered.Accept(mixed));
+    assert(ordered.Accept(again)); // corrected packet at same revision
+    mixed = again;
+    mixed.revision = 5;
+    mixed.pickupRevision = 1;
+    assert(!ordered.Accept(mixed));
+    assert(ordered.State()->revision == 4);
+    assert(inventory.Accept(second));
+    assert(inventory.VisibleAmmo(ordered).value().loaded == 2);
+
+    SlotReplica pendingView(life,1);
+    assert(pendingView.Accept(second));
+    assert(!pendingView.Accept({life,{1,0,4,4}}));
     PendingLoot pending;
     assert(pending.Capture({12,{1,1,7,4}},life,slot,gun));
-    assert(!slot.pickupRevision && inventory.Accept({life,slot}));
-    assert(!inventory.VisibleAmmo(weapon));
+    assert(!slot.pickupRevision && pendingView.Accept({life,slot}));
+    assert(!pendingView.VisibleAmmo(ordered));
 }
