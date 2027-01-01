@@ -1,0 +1,45 @@
+#pragma once
+#include "WeaponTransfer.h"
+
+namespace Cabinas {
+
+struct SlotSnapshot {
+    WeaponContext context;
+    WeaponSlot slot;
+};
+
+struct PickupIntent {
+    WeaponCommand command;
+    std::uint64_t observedSlotVersion;
+};
+
+// One logical slot per player life. Bind on trusted spawn, never from a packet.
+class SlotReplica {
+    const WeaponContext context_;
+    const EntityId player_;
+    std::optional<WeaponSlot> state_;
+public:
+    SlotReplica(WeaponContext context, EntityId player)
+        : context_(context), player_(player) {}
+
+    bool Accept(const SlotSnapshot& next) {
+        if (!player_ || !context_.match || !context_.life ||
+            next.context.match != context_.match || next.context.life != context_.life ||
+            next.slot.player != player_) return false;
+        if (state_ && next.slot.version <= state_->version) return false;
+        state_ = next.slot;
+        return true;
+    }
+
+    std::optional<WeaponSlot> State() const { return state_; }
+
+    // Copy at input time. Never refresh the version on retransmission.
+    std::optional<PickupIntent> ObservePickup(EntityId weapon, std::uint64_t revision) const {
+        if (!weapon || !state_ || state_->weapon ||
+            state_->version >= (std::numeric_limits<std::uint64_t>::max)()-1)
+            return std::nullopt;
+        return PickupIntent{{context_.match,{player_,context_.life,weapon,revision}},
+                            state_->version};
+    }
+};
+}
