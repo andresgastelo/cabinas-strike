@@ -91,3 +91,9 @@ counts once in shifted_stations and causes exit 1. Equality passes.
 Missing hits have no measurable shift and retain normal missing-hit
 checks. The remaining count still covers only after-capture defects.
 Omit the option when no displacement budget has been agreed.
+
+For a private walk-through checklist, add `--local-details` alongside
+`--max-shift-cm` in repair.py. Each shift_details entry uses the original
+station index in forward order. Positive delta_cm means the floor rose,
+negative means it fell. Only approaches with two hits exceeding the change
+budget appear. Keep station details local on V and share aggregate counts only.
