@@ -75,3 +75,33 @@ class Support(unittest.TestCase):
                       (4e20,3e20), 20,-20,"world","floor")
         with self.assertRaises(ValueError):
             support(self.paths,1,5,7,1,max_cross_slope=45)
+
+    def test_diagonal_ramp_below_axis_limits(self):
+        # Each axis rises 4 over 5. The steep diagonal rises 8 over sqrt(50).
+        for i in range(6):
+            base = (0,4,-4)[i//2]
+            self.save(i, [base-4, base, base+4])
+        self.assertFalse(any(support(self.paths,1,5,8,0,max_cross_slope=45).values()))
+        report = support(self.paths,1,5,8,0,max_cross_slope=45,max_diagonal_slope=45)
+        self.assertEqual(report["steep_diagonal_intervals"], 2)
+        self.assertEqual(report["steep_cross_stations"], 0)
+
+    def test_reverse_edge_to_center_only(self):
+        self.save(5, [-8,0,0])
+        report = support(self.paths,1,5,8,8,max_diagonal_slope=45)
+        self.assertEqual(report["steep_diagonal_intervals"], 1)
+        self.save(1, [0,"MISS",0])
+        report = support(self.paths,1,5,8,8,max_diagonal_slope=45)
+        self.assertEqual(report["steep_diagonal_intervals"], 0)
+        self.assertEqual(report["missing_stations"], 1)
+
+    def test_diagonal_cli(self):
+        import subprocess
+        import sys
+        self.save(2, [0,0,8])
+        for limit, code in [(45,1), (60,0), (90,2), ("nan",2)]:
+            args = [sys.executable, "-B", str(Path(__file__).with_name("support.py")),
+                    *self.paths, "--half", "1", "--offset-cm", "5", "--spread-cm", "8",
+                    "--drift-cm", "8", "--max-diagonal-slope-deg", str(limit)]
+            result = subprocess.run(args, capture_output=True)
+            self.assertEqual(result.returncode, code, result.stderr)
