@@ -7,7 +7,7 @@ from itertools import combinations
 from pathlib import Path
 
 from capture_seam import stations
-from seam import read
+from seam import classify, read
 
 
 def steep_diagonal(lines, grids, index, limit):
@@ -28,7 +28,11 @@ def steep_diagonal(lines, grids, index, limit):
 
 
 def support(paths, half, offset, spread, drift, *, max_cross_slope=None,
-            max_diagonal_slope=None):
+            max_diagonal_slope=None, step=None, max_slope=None):
+    if step is not None and (not math.isfinite(step) or step < 0):
+        raise ValueError
+    if max_slope is not None and (step is None or not 0 <= max_slope < 90):
+        raise ValueError
     if max_diagonal_slope is not None and not 0 <= max_diagonal_slope < 90:
         raise ValueError
     if max_cross_slope is not None and not 0 <= max_cross_slope < 90:
@@ -101,6 +105,15 @@ def support(paths, half, offset, spread, drift, *, max_cross_slope=None,
         counts["steep_diagonal_intervals"] = sum(
             steep_diagonal(lines, grids, i, max_diagonal_slope)
             for i in range(2 * half))
+    if step is not None:
+        # Keep each line separate so coincident edge failures remain visible.
+        for i, name in enumerate(("center", "positive", "negative")):
+            forward, reverse = lines[2*i:2*i+2]
+            result = classify(forward, reverse, half, step, drift, None,
+                              grids[i] if max_slope is not None else None, max_slope)
+            counts[name + "_step_intervals"] = result["step_intervals"]
+            if max_slope is not None:
+                counts[name + "_steep_intervals"] = result["steep_intervals"]
     return counts
 
 
@@ -114,11 +127,18 @@ if __name__ == "__main__":
                         help="Maximum absolute center-to-edge incline in degrees")
     parser.add_argument("--max-diagonal-slope-deg", type=float,
                         help="Maximum sampled incline across adjacent center and edge marks")
+    parser.add_argument("--step-cm", type=float,
+                        help="Also check longitudinal steps on all three lines")
+    parser.add_argument("--max-slope-deg", type=float,
+                        help="Longitudinal incline limit, requires --step-cm")
     args = parser.parse_args()
+    if args.max_slope_deg is not None and args.step_cm is None:
+        parser.error("--max-slope-deg requires --step-cm")
     try:
         result = support(args.captures, args.half, args.offset_cm, args.spread_cm, args.drift_cm,
                          max_cross_slope=args.max_cross_slope_deg,
-                         max_diagonal_slope=args.max_diagonal_slope_deg)
+                         max_diagonal_slope=args.max_diagonal_slope_deg,
+                         step=args.step_cm, max_slope=args.max_slope_deg)
     except (ValueError, OSError, csv.Error):
         parser.error("Expected six aligned captures and valid limits")
     print(json.dumps(result))

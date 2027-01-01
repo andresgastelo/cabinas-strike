@@ -148,7 +148,7 @@ the maximum height range across each approach and --drift-cm for the
 allowed disagreement between approaches. Choose these from the reviewed
 player footprint and movement settings. Counts can overlap. Exit 1 flags
 missing, unstable or uneven support and 2 means invalid evidence.
-Run seam.py separately for longitudinal checks. Three lines cannot prove
+See combined path review below. Three lines cannot prove
 full capsule clearance or rule out holes between probes.
 
 Optionally supply `--max-cross-slope-deg` in [0, 90) to support.py.
@@ -166,3 +166,15 @@ side, independently for forward and reverse captures. The report counts
 each affected station interval once in steep_diagonal_intervals. Missing
 endpoints skip that diagonal and still flag missing support. This samples
 additional directions without predicting the steepest possible direction.
+
+### Combined path review
+
+Supply --step-cm to support.py to run the longitudinal seam checks on
+all three capture pairs in the same pass. Add --max-slope-deg for the
+longitudinal incline limit. Combine with --max-cross-slope-deg and
+--max-diagonal-slope-deg to check all sampled directions. A step spanning
+the full path can be level across its width and still block movement.
+Center, positive normal and negative normal counts remain separate.
+An interval flagged in both approaches counts once per line. Any finding
+returns 1. Use seam.py on the affected pair for private station details.
+Omitting both longitudinal options preserves the support-only report.

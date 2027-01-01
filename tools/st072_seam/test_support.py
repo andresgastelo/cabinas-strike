@@ -105,3 +105,40 @@ class Support(unittest.TestCase):
                     "--drift-cm", "8", "--max-diagonal-slope-deg", str(limit)]
             result = subprocess.run(args, capture_output=True)
             self.assertEqual(result.returncode, code, result.stderr)
+
+    def test_uniform_step_invisible_across_path(self):
+        for i in range(6):
+            self.save(i, [0,6,6])
+        self.assertFalse(any(support(self.paths,1,5,0,0).values()))
+        report = support(self.paths,1,5,0,0,step=5,max_slope=45,
+                         max_cross_slope=45,max_diagonal_slope=45)
+        for name in ("center", "positive", "negative"):
+            self.assertEqual(report[name+"_step_intervals"], 1)
+            self.assertEqual(report[name+"_steep_intervals"], 1)
+        self.assertEqual(report["steep_cross_stations"], 0)
+        self.assertEqual(report["steep_diagonal_intervals"], 0)
+
+    def test_reverse_edge_only_and_gap(self):
+        self.save(5, [0,6,6])
+        self.save(3, [0,"MISS",6])
+        report = support(self.paths,1,5,6,6,step=6,max_slope=45)
+        self.assertEqual(report["negative_step_intervals"], 0)
+        self.assertEqual(report["negative_steep_intervals"], 1)
+        self.assertEqual(report["positive_steep_intervals"], 0)
+        self.assertEqual(report["center_steep_intervals"], 0)
+        self.assertEqual(report["missing_stations"], 1)
+
+    def test_combined_cli(self):
+        import subprocess
+        import sys
+        for i in range(6):
+            self.save(i, [0,6,6])
+        args = [sys.executable, "-B", str(Path(__file__).with_name("support.py")),
+                *self.paths, "--half", "1", "--offset-cm", "5", "--spread-cm", "0",
+                "--drift-cm", "0", "--max-cross-slope-deg", "45",
+                "--max-diagonal-slope-deg", "45"]
+        for flags, code in [([],0), (["--step-cm","5"],1),
+                            (["--step-cm","6","--max-slope-deg","45"],1),
+                            (["--max-slope-deg","45"],2), (["--step-cm","nan"],2)]:
+            run = subprocess.run(args + flags, capture_output=True)
+            self.assertEqual(run.returncode, code, run.stderr)
