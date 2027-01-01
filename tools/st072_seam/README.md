@@ -135,3 +135,18 @@ over a ledge or cross-slope between samples. Pass the same
 Repair totals count each affected approach separately. An interval hidden
 by a new miss is obscured, and one exposed by a restored hit is newly
 observable. Omit the option to keep the original totals.
+
+### Cross-track floor support
+
+Run support.py with six independent CSVs in this order. Supply the center
+forward and reverse pair, then the positive normal pair, then the negative
+normal pair. Shift the center by plus or minus the chosen offset times
+(-dy, dx) divided by stride length. Keep stride unchanged. Origin error
+must be within 1e-8 times the offset. Use --half for the half count,
+--offset-cm for the positive probe distance from center, --spread-cm for
+the maximum height range across each approach and --drift-cm for the
+allowed disagreement between approaches. Choose these from the reviewed
+player footprint and movement settings. Counts can overlap. Exit 1 flags
+missing, unstable or uneven support and 2 means invalid evidence.
+Run seam.py separately for longitudinal checks. Three lines cannot prove
+full capsule clearance or rule out holes between probes.
