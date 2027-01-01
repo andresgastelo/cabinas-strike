@@ -71,6 +71,35 @@ int main() {
     assert(inventory.Accept(second));
     assert(inventory.VisibleAmmo(ordered).value().loaded == 2);
 
+    // A legacy packet hides ammo but cannot erase the last known pickup.
+    WeaponReplica legacy(12,7);
+    assert(legacy.Accept(again));
+    auto unknown = again;
+    unknown.revision = 5;
+    unknown.pickupRevision = 0;
+    assert(legacy.Accept(unknown));
+    assert(!inventory.VisibleAmmo(legacy));
+    auto stale = unknown;
+    stale.revision = 6;
+    stale.pickupRevision = 1;
+    assert(!legacy.Accept(stale));
+    assert(legacy.State()->revision == 5);
+    auto corrected = stale;
+    corrected.pickupRevision = 4;
+    assert(legacy.Accept(corrected));
+    assert(inventory.VisibleAmmo(legacy).value().loaded == 2);
+
+    WeaponReplica released(12,7);
+    assert(released.Accept({12,7,0,3,shot.ammo,0}));
+    assert(released.Accept(unknown));
+    assert(!released.Accept(stale));
+    assert(released.Accept(corrected));
+    // A later, distinct acquisition remains possible across missing packets.
+    auto later = corrected;
+    later.revision = later.pickupRevision = 8;
+    later.owner = 2;
+    assert(released.Accept(later));
+
     SlotReplica pendingView(life,1);
     assert(pendingView.Accept(second));
     assert(!pendingView.Accept({life,{1,0,4,4}}));

@@ -129,3 +129,8 @@ Intermediate packets may be skipped. Empty slots must clear the pickup
 revision. Rejected updates leave the prior version available for a
 corrected packet. Legacy snapshots with no acquisition identifier cannot
 establish continuity and still suppress the ammo display.
+
+A held update without a pickup ID still hides ammo. The receiver retains
+the last identified pickup or ground revision separately, so subsequent
+packets cannot revive a possession that predates that boundary. This
+cannot reconstruct transfers that were never observed.
