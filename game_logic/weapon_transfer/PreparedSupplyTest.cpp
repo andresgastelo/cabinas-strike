@@ -19,7 +19,7 @@ int main() {
     assert(pad.PlacePrepared(ticket,12,item,0,true));
     assert(!item && pad.Available() == 11);
     WeaponSlot slot{7,0};
-    assert(pad.TryTake(12,12,7,1,1,11,0,1,slot,{true,true,true},item)
+    assert(pad.TryTake(12,12,7,1,1,{0,0},11,0,1,slot,{true,true,true},item)
            == Transfer::Applied);
     assert(item.get() == original);
     auto next = pad.Ticket();

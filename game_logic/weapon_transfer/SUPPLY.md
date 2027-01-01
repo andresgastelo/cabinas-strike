@@ -54,3 +54,13 @@ test, copy integration/SupplyLoot.cpp, WeaponSupply.h from this review and
 WeaponTransfer.h and PendingLoot.h from PR #99 into a separate scratch
 directory. Compile SupplyLoot.cpp with C++17 and assertions enabled.
 The standalone supply branch does not implement ammo or pending loot.
+
+## Delayed input after a slot change
+
+Pass SlotVersions{observed,current} after the life arguments to TryTake.
+Capture observed from the replicated inventory slot at input time. Resolve
+current independently from the authenticated server slot on delivery.
+The inventory adapter owns this counter. Increment it on every successful
+slot change across all sources, manual drops and world pickups. Zero is
+valid initially. Never reuse a version within a life. A weapon revision
+alone cannot detect an empty slot that was filled and emptied again.
