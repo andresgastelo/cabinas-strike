@@ -63,18 +63,24 @@ private:
     }
 
 public:
+    struct SlotVersions {
+        std::uint64_t observed;
+        std::uint64_t current;
+    };
+
     // Capture match and life with the input. Resolve activeMatch, currentLife and
     // the inventory from the authenticated connection at execution time.
     Transfer TryTake(EntityId observedMatch, EntityId activeMatch,
                      EntityId player, EntityId observedLife, EntityId currentLife,
-                     EntityId expected, std::uint64_t revision, double now,
+                     SlotVersions versions, EntityId expected, std::uint64_t revision, double now,
                      WeaponSlot& slot, PickupChecks checks,
                      std::unique_ptr<WeaponTransfer>& held) {
         if (!activeMatch || activeMatch != match_ || observedMatch != activeMatch)
             return Transfer::Stale;
         if (!player || player != slot.player || !currentLife)
             return Transfer::InvalidActor;
-        if (observedLife != currentLife) return Transfer::Stale;
+        if (observedLife != currentLife || versions.observed != versions.current)
+            return Transfer::Stale;
         return Take(expected,revision,now,slot,checks,held);
     }
 

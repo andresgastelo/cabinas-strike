@@ -8,7 +8,7 @@ int main(){
     assert(item->InitializeAmmo({5,3,8}));
     assert(pad.PlacePrepared(pad.Ticket(),12,item,0,true));
     WeaponSlot slot{7,0};
-    assert(pad.TryTake(12,12,7,1,1,11,0,1,slot,{true,true,true},item)==Transfer::Applied);
+    assert(pad.TryTake(12,12,7,1,1,{0,0},11,0,1,slot,{true,true,true},item)==Transfer::Applied);
     assert(item->CommitAmmo(slot,{12,1},{12,{7,1,11,1}},true,WeaponTransfer::AmmoEvent::Shot)==Transfer::Applied);
     PendingLoot loot;
     WeaponCommand death{12,{7,1,11,2}};
