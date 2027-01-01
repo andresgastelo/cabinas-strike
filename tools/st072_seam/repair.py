@@ -25,7 +25,9 @@ def obscured(key, pair, half):
                for i in range(start, end+1))
 
 
-def compare_repair(paths, half, step, drift):
+def compare_repair(paths, half, step, drift, *, shift=None):
+    if shift is not None and (not math.isfinite(shift) or shift < 0):
+        raise ValueError
     if len(paths) != 4 or any(a.samefile(b) for a, b in combinations(paths, 2)):
         raise ValueError
     if not 1 <= half <= 10000 or not all(math.isfinite(x) and x >= 0 for x in (step, drift)):
@@ -44,9 +46,16 @@ def compare_repair(paths, half, step, drift):
     new = findings(after, half, step, drift)
     hidden = sum(obscured(key, after, half) for key in old - new)
     revealed = sum(obscured(key, before, half) for key in new - old)
-    return dict(persistent=len(old & new), cleared=len(old-new)-hidden,
+    report = dict(persistent=len(old & new), cleared=len(old-new)-hidden,
                 obscured=hidden, introduced=len(new-old)-revealed,
                 newly_observable=revealed, remaining=len(new))
+    if shift is not None:
+        # Count a station once if either matched approach exceeds the budget.
+        report["shifted_stations"] = sum(
+            any(a is not None and b is not None and abs(a-b) > shift
+                for a, b in ((f0, f1), (r0, r1)))
+            for f0, r0, f1, r1 in zip(*samples))
+    return report
 
 
 if __name__ == "__main__":
@@ -55,10 +64,13 @@ if __name__ == "__main__":
     parser.add_argument("--half", type=int, required=True)
     parser.add_argument("--step-cm", type=float, required=True)
     parser.add_argument("--drift-cm", type=float, required=True)
+    parser.add_argument("--max-shift-cm", type=float,
+                        help="Flag vertical changes between paired before/after hits")
     args = parser.parse_args()
     try:
-        report = compare_repair(args.captures, args.half, args.step_cm, args.drift_cm)
+        report = compare_repair(args.captures, args.half, args.step_cm, args.drift_cm,
+                                shift=args.max_shift_cm)
     except (OSError, ValueError, csv.Error):
         parser.error("Expected four distinct matched captures and valid thresholds")
     print(json.dumps(report))
-    raise SystemExit(int(report["remaining"] > 0))
+    raise SystemExit(int(report["remaining"] > 0 or report.get("shifted_stations", 0) > 0))
