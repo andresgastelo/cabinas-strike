@@ -5,6 +5,8 @@ import json
 import math
 from pathlib import Path
 
+from capture_seam import stations
+
 
 def read(stream, half, reverse):
     rows = csv.reader(stream, strict=True)
@@ -12,9 +14,10 @@ def read(stream, half, reverse):
     if len(meta) != 9 or meta[0] != "transect_v1" or not all(s.strip() for s in meta[7:]):
         raise ValueError
     coords = tuple(map(float, meta[1:7]))
-    x, y, dx, dy, top, bottom = coords
-    if not all(map(math.isfinite, coords)) or top <= bottom or not (dx or dy):
+    top, bottom = coords[4:]
+    if not all(map(math.isfinite, coords)) or top <= bottom:
         raise ValueError
+    stations(coords[:2], coords[2:4], half)
     if next(rows, None) != ["index", "ground_z_cm"]:
         raise ValueError
     samples = []

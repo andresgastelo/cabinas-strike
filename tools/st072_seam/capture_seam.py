@@ -4,21 +4,30 @@ import math
 from pathlib import Path
 
 
-def sample(center, stride, half, top, bottom, reverse, trace):
-    x, y = center
-    dx, dy = stride
-    if (type(half) is not int or not 1 <= half <= 10000 or type(reverse) is not bool
-            or not all(map(math.isfinite, (x, y, dx, dy, top, bottom)))
-            or top <= bottom or (dx == 0 and dy == 0)):
-        raise ValueError("Invalid transect")
-    rows = []
-    previous = None
-    for offset in range(-half, half + 1):
-        i = -offset if reverse else offset
+def stations(center, stride, half):
+    """Validate the entire grid at CSV reader precision before any trace."""
+    if type(half) is not int or not 1 <= half <= 10000:
+        raise ValueError("Invalid station count")
+    x, y = map(float, center)
+    dx, dy = map(float, stride)
+    points = []
+    for i in range(-half, half + 1):
         point = (x + i * dx, y + i * dy)
-        if not all(map(math.isfinite, point)) or point == previous:
+        if not all(map(math.isfinite, point)) or (points and point == points[-1][1]):
             raise ValueError("Invalid station spacing")
-        previous = point
+        points.append((i, point))
+    return points
+
+
+def sample(center, stride, half, top, bottom, reverse, trace):
+    if (type(reverse) is not bool or not math.isfinite(top)
+            or not math.isfinite(bottom) or float(top) <= float(bottom)):
+        raise ValueError("Invalid transect")
+    points = stations(center, stride, half)
+    if reverse:
+        points.reverse()
+    rows = []
+    for i, point in points:
         z = trace((*point, top), (*point, bottom))
         if z is not None and (not math.isfinite(z) or not bottom <= z <= top):
             raise ValueError("Hit outside trace")
