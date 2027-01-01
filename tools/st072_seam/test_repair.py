@@ -114,3 +114,35 @@ class Repair(unittest.TestCase):
         check([0,0,"MISS",0,0], flat, 3, *budget)
         check(gap, flat, 1, *budget)
         check(flat, gap, 1, *budget)
+
+    def test_slope_moves_between_approaches(self):
+        ramp = [0, 2, 2, 2, 2]
+        self.run_pair(ramp, flat, flat, ramp)
+        legacy = compare_repair(self.paths, 2, 3, 3)
+        self.assertEqual(legacy["remaining"], 0)
+        report = compare_repair(self.paths, 2, 3, 3, max_slope=45)
+        self.assertEqual(report["introduced"], 1)
+        self.assertEqual(report["cleared"], 1)
+        self.assertEqual(report["persistent"], 0)
+        self.assertEqual(report["remaining"], 1)
+
+    def test_slope_visibility(self):
+        ramp = [0, 2, 2, 2, 2]
+        missing = ["MISS", 2, 2, 2, 2]
+        self.run_pair(ramp, missing, missing, ramp)
+        result = compare_repair(self.paths, 2, 3, 1, max_slope=45)
+        self.assertEqual(result["obscured"], 1)
+        self.assertEqual(result["newly_observable"], 1)
+        self.assertEqual(result["cleared"], 1)  # restored reverse hit only
+
+    def test_slope_cli(self):
+        import subprocess
+        import sys
+        ramp = [0, 2, 2, 2, 2]
+        self.run_pair(flat, flat, ramp, ramp)
+        for limit, expected in [(45, 1), (70, 0), (90, 2)]:
+            args = [sys.executable, "-B", str(Path(__file__).with_name("repair.py")),
+                    *self.paths, "--half", "2", "--step-cm", "3", "--drift-cm", "1",
+                    "--max-slope-deg", str(limit)]
+            run = subprocess.run(args, capture_output=True)
+            self.assertEqual(run.returncode, expected, run.stderr)

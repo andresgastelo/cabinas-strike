@@ -41,13 +41,16 @@ def compare(forward, reverse, half, step, drift, *, details=None, max_slope=None
     second, b = read(reverse, half, True)
     if first != second:
         raise ValueError
-    points = None
-    if max_slope is not None:
-        if not 0 <= max_slope < 90:
-            raise ValueError
-        coords = first[0]
-        points = stations(coords[:2], coords[2:4], half)
+    points = slope_points(first[0], half, max_slope)
     return classify(a, b, half, step, drift, details, points, max_slope)
+
+
+def slope_points(coords, half, max_slope):
+    if max_slope is None:
+        return None
+    if not 0 <= max_slope < 90:
+        raise ValueError
+    return stations(coords[:2], coords[2:4], half)
 
 
 def classify(a, b, half, step, drift, details, points=None, max_slope=None):

@@ -130,5 +130,8 @@ using absolute rise and horizontal XY distance. Equality passes. Missing
 hits interrupt the calculation. Step and slope findings can overlap.
 Use `--local-details` on V to locate the approach. This measures average
 incline along the sample line. Only a UE walk test can confirm traversal
-over a ledge or cross-slope between samples. The repair summary still
-uses the original step, drift and missing-hit checks.
+over a ledge or cross-slope between samples. Pass the same
+`--max-slope-deg` to repair.py to include steep intervals in both captures.
+Repair totals count each affected approach separately. An interval hidden
+by a new miss is obscured, and one exposed by a restored hit is newly
+observable. Omit the option to keep the original totals.
