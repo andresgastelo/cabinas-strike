@@ -150,3 +150,12 @@ player footprint and movement settings. Counts can overlap. Exit 1 flags
 missing, unstable or uneven support and 2 means invalid evidence.
 Run seam.py separately for longitudinal checks. Three lines cannot prove
 full capsule clearance or rule out holes between probes.
+
+Optionally supply `--max-cross-slope-deg` in [0, 90) to support.py.
+Each approach compares the center with each edge using the horizontal
+distance between the requested marks at that station. Either side can
+flag steep_cross_stations once per station, even within the spread limit.
+Equality passes. A missing center prevents that approach from measuring
+either slope and still flags missing support. All runs now check the
+offset tolerance at every mark. Sampled angles cannot establish the
+collision normal between marks.
