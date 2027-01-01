@@ -178,3 +178,12 @@ Center, positive normal and negative normal counts remain separate.
 An interval flagged in both approaches counts once per line. Any finding
 returns 1. Use seam.py on the affected pair for private station details.
 Omitting both longitudinal options preserves the support-only report.
+
+### Fixed offline path regression
+
+From the review directory run `python -B -m unittest test_path_matrix`.
+The test creates six temporary synthetic CSVs beside the test in a private
+scratch copy. Use V only on EL-ROBLE. It checks 72 cases across three
+lines, two directions, three positions and four hit outcomes. Each case
+compares the combined report with all three single-line reviews and
+independent expected counts. The synthetic limits are test fixtures only.
