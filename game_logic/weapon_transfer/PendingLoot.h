@@ -23,7 +23,7 @@ public:
                  std::unique_ptr<WeaponTransfer>& held) {
         if (!active.match || event.match != active.match) return false;
         const auto& death = event.request;
-        if (item_ || !held || !active.life || death.life!=active.life ||
+        if (!slot.CanAdvance() || item_ || !held || !active.life || death.life!=active.life ||
             !slot.player || death.player!=slot.player || held->Owner()!=slot.player ||
             !slot.weapon || death.weapon!=slot.weapon || held->Id()!=slot.weapon ||
             death.revision!=held->Revision() ||
@@ -33,6 +33,7 @@ public:
         retired_=slot;
         item_=std::move(held);
         slot.weapon=0;
+        ++slot.version;
         return true;
     }
 

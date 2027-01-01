@@ -10,6 +10,11 @@ using EntityId = std::uint64_t;
 struct WeaponSlot {
     EntityId player;
     EntityId weapon;
+    std::uint64_t version = 0;
+
+    bool CanAdvance() const {
+        return version != (std::numeric_limits<std::uint64_t>::max)();
+    }
 };
 
 // Capture at request time. Never substitute the current life on delayed delivery.
@@ -72,7 +77,9 @@ class WeaponTransfer {
     Transfer Release(WeaponSlot& slot, bool placementReady) {
         if (owner_ != slot.player || slot.weapon != id_) return Transfer::NotOwner;
         if (!placementReady) return Transfer::Blocked;
+        if (!slot.CanAdvance()) return Transfer::Stale;
         slot.weapon = 0;
+        ++slot.version;
         owner_ = 0;
         ++revision_;
         return Transfer::Applied;
@@ -126,7 +133,11 @@ public:
         if (owner_) return Transfer::Unavailable;
         if (slot.weapon) return Transfer::SlotOccupied;
         if (!checks.alive || !checks.inReach || !checks.unobstructed) return Transfer::Blocked;
+        // Reserve one more increment for the eventual release.
+        if (slot.version >= (std::numeric_limits<std::uint64_t>::max)() - 1)
+            return Transfer::Stale;
         owner_ = slot.player;
+        ++slot.version;
         slot.weapon = id_;
         ++revision_;
         return Transfer::Applied;
