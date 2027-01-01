@@ -22,7 +22,7 @@ int main() {
         history[index] = WeaponSnapshot::Capture(12,*item);
     };
     record(0);
-    assert(item->TryPickup(a,context,{12,{1,1,7,0}},clear) == Transfer::Applied);
+    assert(item->TryPickup(a,context,{12,{1,1,7,0}},0,clear) == Transfer::Applied);
     record(1);
     assert(item->CommitAmmo(a,context,{12,{1,1,7,1}},true,Event::Shot) == Transfer::Applied);
     record(2);
@@ -33,7 +33,7 @@ int main() {
     assert(!item && !a.weapon);
     assert(pending.Place({12,death},12,true,item) == Transfer::Applied);
     record(3);
-    assert(item->TryPickup(b,context,{12,{2,1,7,3}},clear) == Transfer::Applied);
+    assert(item->TryPickup(b,context,{12,{2,1,7,3}},0,clear) == Transfer::Applied);
     record(4);
     assert(item->CommitAmmo(b,context,{12,{2,1,7,4}},true,Event::Reload) == Transfer::Applied);
     record(5);
