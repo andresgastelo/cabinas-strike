@@ -85,3 +85,13 @@ original match ID. Capture takes the active match and dead life. Place takes
 the same immutable event and the server match ID resolved at retry time.
 Never expose these methods to client RPCs. A stale retry leaves the retired
 item intact for its owning session to dispose of at teardown.
+
+### Occupancy version
+
+Replicate WeaponSlot.version with the slot contents. When reviewing with
+the supply adapter from PR #115, pass the observed version from input and
+the live server slot.version at delivery. Pickup and release advance the
+counter automatically. Pending death capture clears the live slot once.
+Retries operate on the retired copy. Ammo changes leave occupancy alone.
+Do not increment again in the adapter or rebuild a slot within a life.
+An exhausted counter rejects pickups until a new life establishes a new slot.
