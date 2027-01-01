@@ -9,17 +9,18 @@ namespace Cabinas {
 // object to inventory. Dropped guns must never be reattached to a supply.
 class WeaponSupply {
     std::unique_ptr<WeaponTransfer> item_;
+    const EntityId match_;
     EntityId lastId_ = 0;
     double readyAt_ = 0;
     double placedAt_ = 0;
     double delay_;
 
 public:
-    explicit WeaponSupply(double delaySeconds) : delay_(delaySeconds) {}
+    WeaponSupply(EntityId match, double delaySeconds) : match_(match), delay_(delaySeconds) {}
     EntityId Available() const { return item_ ? lastId_ : 0; }
 
     bool Ready(double now) const {
-        return !item_ && std::isfinite(now) && now >= readyAt_ &&
+        return match_ && !item_ && std::isfinite(now) && now >= readyAt_ &&
                std::isfinite(delay_) && delay_ > 0;
     }
 
@@ -33,12 +34,15 @@ public:
         return true;
     }
 
-    // Network requests carry the observed life. Resolve currentLife and
+    // Capture match and life with the input. Resolve activeMatch, currentLife and
     // the inventory from the authenticated connection at execution time.
-    Transfer TryTake(EntityId player, EntityId observedLife, EntityId currentLife,
+    Transfer TryTake(EntityId observedMatch, EntityId activeMatch,
+                     EntityId player, EntityId observedLife, EntityId currentLife,
                      EntityId expected, std::uint64_t revision, double now,
                      WeaponSlot& slot, PickupChecks checks,
                      std::unique_ptr<WeaponTransfer>& held) {
+        if (!activeMatch || activeMatch != match_ || observedMatch != activeMatch)
+            return Transfer::Stale;
         if (!player || player != slot.player || !currentLife)
             return Transfer::InvalidActor;
         if (observedLife != currentLife) return Transfer::Stale;

@@ -9,10 +9,10 @@ constexpr PickupChecks ok{true,true,true};
 
 int main() {
     const double bad = std::numeric_limits<double>::quiet_NaN();
-    assert(!WeaponSupply(bad).Ready(0));
-    assert(!WeaponSupply(-1).Ready(0));
-    assert(!WeaponSupply(0).Ready(0));
-    WeaponSupply pad(12.5);
+    assert(!WeaponSupply(12,bad).Ready(0));
+    assert(!WeaponSupply(12,-1).Ready(0));
+    assert(!WeaponSupply(12,0).Ready(0));
+    WeaponSupply pad(12,12.5);
     WeaponSlot a{1,0}, b{2,0};
     std::unique_ptr<WeaponTransfer> one, two;
     assert(!pad.Place(0,0,true));
@@ -42,7 +42,7 @@ int main() {
     assert(one->DeathLoot(b,3,true)==Transfer::Applied);
     assert(!pad.Ready(29.49) && pad.Ready(29.5));
 
-    WeaponSupply repeated(1);
+    WeaponSupply repeated(12,1);
     for (EntityId id=1;id<=10000;++id) {
         std::unique_ptr<WeaponTransfer> gun;
         assert(repeated.Place(id,id,true));

@@ -20,3 +20,13 @@ After V clearance, delay a request until the player respawns without
 changing the source weapon. Confirm the original item remains visible.
 Collect it with a fresh request and verify that only this successful
 pickup determines the replacement deadline on the server.
+
+## Restart isolation
+
+Construct WeaponSupply(match, delaySeconds) with a nonzero server match
+ID unique while old packets or callbacks can arrive. The first two
+TryTake arguments are the match captured at input and the active match
+resolved by the server on delivery. Both must match the source. Retire
+placement timers with their match. Take remains internal and bypasses
+session checks. Run SupplyLifeTest.cpp alongside WeaponSupplyTest.cpp
+to verify stale requests leave the item and cooldown unchanged.
