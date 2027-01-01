@@ -86,3 +86,37 @@ class Capture(unittest.TestCase):
     def test_distinct_y_still_valid(self):
         rows = sample((1e20,0), (1,2), 2, 10, -10, True, lambda *_: 0)
         self.assertEqual(rows, [(i,0) for i in range(2,-3,-1)])
+
+    def test_converted_grid_rejected_before_tracing(self):
+        from ctypes import c_float
+        from types import SimpleNamespace
+
+        def narrow(x, y, z):
+            return SimpleNamespace(x=c_float(x).value, y=c_float(y).value,
+                                   z=c_float(z).value)
+
+        for x, top, bottom in [(2**24, 10, 0), (0, 2**24+1, 2**24), (0, 1e40, 0)]:
+            for reverse in (False, True):
+                trace = Mock(return_value=None)
+                with self.assertRaises(ValueError):
+                    sample((x,0), (1,0), 2, top, bottom, reverse, trace, vector=narrow)
+                trace.assert_not_called()
+
+    def test_ground_uses_preflighted_vectors(self):
+        from types import SimpleNamespace
+        ue = Mock()
+        ue.SystemLibrary.line_trace_single.return_value = None
+        endpoints = []
+
+        def vector(x, y, z):
+            endpoints.append(SimpleNamespace(x=x, y=y, z=z))
+            return endpoints[-1]
+
+        rows = sample((0,0), (1,0), 1, 10, -10, True,
+                      lambda a, b: ground(ue, "world", "floor", a, b), vector=vector)
+        self.assertEqual(rows, [(1,"MISS"), (0,"MISS"), (-1,"MISS")])
+        calls = ue.SystemLibrary.line_trace_single.call_args_list
+        self.assertEqual(len(calls), 3)
+        for i, call in enumerate(calls):
+            self.assertIs(call.args[1], endpoints[2*i])
+            self.assertIs(call.args[2], endpoints[2*i+1])

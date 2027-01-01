@@ -19,16 +19,29 @@ def stations(center, stride, half):
     return points
 
 
-def sample(center, stride, half, top, bottom, reverse, trace):
+def sample(center, stride, half, top, bottom, reverse, trace, *, vector=None):
     if (type(reverse) is not bool or not math.isfinite(top)
             or not math.isfinite(bottom) or float(top) <= float(bottom)):
         raise ValueError("Invalid transect")
     points = stations(center, stride, half)
     if reverse:
         points.reverse()
-    rows = []
+    # Validate the actual converted endpoints before issuing any trace.
+    rays = []
+    seen = set()
     for i, point in points:
-        z = trace((*point, top), (*point, bottom))
+        start, end = (*point, top), (*point, bottom)
+        if vector is not None:
+            start, end = vector(*start), vector(*end)
+            xy = (start.x, start.y)
+            if (not all(map(math.isfinite, (*xy, end.x, end.y, start.z, end.z)))
+                    or xy != (end.x, end.y) or start.z <= end.z or xy in seen):
+                raise ValueError("Invalid converted trace geometry")
+            seen.add(xy)
+        rays.append((i, start, end))
+    rows = []
+    for i, start, end in rays:
+        z = trace(start, end)
         if z is not None and (not math.isfinite(z) or not bottom <= z <= top):
             raise ValueError("Hit outside trace")
         rows.append((i, "MISS" if z is None else z))
@@ -37,7 +50,7 @@ def sample(center, stride, half, top, bottom, reverse, trace):
 
 def ground(ue, world, channel, start, end):
     hit = ue.SystemLibrary.line_trace_single(
-        world, ue.Vector(*start), ue.Vector(*end), channel, False, [],
+        world, start, end, channel, False, [],
         ue.DrawDebugTrace.NONE, False)
     if hit is None:
         return None
@@ -65,7 +78,8 @@ def export(output, center, stride, half, top, bottom, reverse, channel):
     if not world:
         raise ValueError("No editor world")
     rows = sample(center, stride, half, top, bottom, reverse,
-                  lambda start, end: ground(unreal, world, channel, start, end))
+                  lambda start, end: ground(unreal, world, channel, start, end),
+                  vector=unreal.Vector)
     with (parent / target.name).open("x", encoding="utf8", newline="") as stream:
         write(rows, stream, center, stride, top, bottom, world.get_path_name(), str(channel))
     return len(rows)
