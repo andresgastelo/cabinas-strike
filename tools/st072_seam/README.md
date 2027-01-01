@@ -121,3 +121,14 @@ It rejects duplicate horizontal marks, nonfinite endpoints and rays that
 are no longer vertical and downward after conversion. The ground helper
 takes converted vectors directly. CSV metadata still describes the requested
 grid. This check cannot detect additional rounding inside collision queries.
+
+### Sampled incline
+
+Use seam.py with optional `--max-slope-deg` and an agreed limit in
+[0, 90). The steep_intervals count flags either approach once per interval
+using absolute rise and horizontal XY distance. Equality passes. Missing
+hits interrupt the calculation. Step and slope findings can overlap.
+Use `--local-details` on V to locate the approach. This measures average
+incline along the sample line. Only a UE walk test can confirm traversal
+over a ledge or cross-slope between samples. The repair summary still
+uses the original step, drift and missing-hit checks.

@@ -34,18 +34,27 @@ def read(stream, half, reverse):
     return (coords, meta[7:]), (samples[::-1] if reverse else samples)
 
 
-def compare(forward, reverse, half, step, drift, *, details=None):
+def compare(forward, reverse, half, step, drift, *, details=None, max_slope=None):
     if not 1 <= half <= 10000 or not all(math.isfinite(x) and x >= 0 for x in (step, drift)):
         raise ValueError
     first, a = read(forward, half, False)
     second, b = read(reverse, half, True)
     if first != second:
         raise ValueError
-    return classify(a, b, half, step, drift, details)
+    points = None
+    if max_slope is not None:
+        if not 0 <= max_slope < 90:
+            raise ValueError
+        coords = first[0]
+        points = stations(coords[:2], coords[2:4], half)
+    return classify(a, b, half, step, drift, details, points, max_slope)
 
 
-def classify(a, b, half, step, drift, details):
+def classify(a, b, half, step, drift, details, points=None, max_slope=None):
     counts = dict(missing_stations=0, disagreeing_stations=0, step_intervals=0)
+
+    if points is not None:
+        counts["steep_intervals"] = 0
 
     def flag(kind, start, end, passes):
         counts[kind] += 1
@@ -61,10 +70,22 @@ def classify(a, b, half, step, drift, details):
             flag("disagreeing_stations", index, index, ["forward", "reverse"])
         if i:
             affected = []
+            steep = []
+            if points is not None:
+                run = math.dist(points[i-1][1], points[i][1])
+                if not math.isfinite(run) or run <= 0:
+                    raise ValueError
             for name, series in (("forward", a), ("reverse", b)):
                 left, right = series[i-1], series[i]
-                if left is not None and right is not None and abs(right-left) > step:
+                if left is None or right is None:
+                    continue
+                rise = abs(right-left)
+                if rise > step:
                     affected.append(name)
+                if points is not None and math.degrees(math.atan2(rise, run)) > max_slope:
+                    steep.append(name)
+            if steep:
+                flag("steep_intervals", index-1, index, steep)
             if affected:
                 flag("step_intervals", index-1, index, affected)
     return counts
@@ -77,6 +98,8 @@ if __name__ == "__main__":
     parser.add_argument("--half", type=int, required=True)
     parser.add_argument("--step-cm", type=float, required=True)
     parser.add_argument("--drift-cm", type=float, required=True)
+    parser.add_argument("--max-slope-deg", type=float,
+                        help="Maximum sampled incline in degrees, from 0 to below 90")
     parser.add_argument("--local-details", action="store_true",
                         help="Include private station indices and affected passes")
     args = parser.parse_args()
@@ -86,7 +109,8 @@ if __name__ == "__main__":
             raise ValueError
         with args.forward.open(encoding="utf-8-sig", newline="") as f, args.reverse.open(
                 encoding="utf-8-sig", newline="") as r:
-            report = compare(f, r, args.half, args.step_cm, args.drift_cm, details=details)
+            report = compare(f, r, args.half, args.step_cm, args.drift_cm, details=details,
+                             max_slope=args.max_slope_deg)
     except (OSError, ValueError, csv.Error):
         parser.error("Invalid thresholds, mismatched transects or incomplete captures")
     print(json.dumps(report if details is None else dict(report, findings=details)))
