@@ -61,3 +61,22 @@ class Repair(unittest.TestCase):
         result = compare_repair(self.paths, 2, 3, 1, shift=1)
         self.assertEqual(result["shifted_stations"], 1)
         self.assertGreater(result["remaining"], 0)
+
+    def test_private_changes_by_approach(self):
+        self.run_pair(flat, flat, [3,0,1,0,"MISS"], [-4,0,0,0,-2])
+        summary = compare_repair(self.paths, 2, 3, 1, shift=1)
+        self.assertNotIn("shift_details", summary)
+        detailed = compare_repair(self.paths, 2, 3, 1, shift=1, local_details=True)
+        self.assertEqual(detailed.pop("shift_details"), [
+            {"index": -2, "delta_cm": {"forward": 3, "reverse": -4}},
+            {"index": 2, "delta_cm": {"reverse": -2}},
+        ])
+        self.assertEqual(summary["shifted_stations"], 2)
+        self.assertEqual(detailed, summary)
+
+    def test_details_require_budget(self):
+        self.run_pair(flat, flat, flat, flat)
+        with self.assertRaises(ValueError):
+            compare_repair(self.paths, 2, 3, 1, local_details=True)
+        report = compare_repair(self.paths, 2, 3, 1, shift=0, local_details=True)
+        self.assertEqual(report["shift_details"], [])
