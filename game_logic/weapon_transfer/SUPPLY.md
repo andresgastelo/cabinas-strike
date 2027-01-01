@@ -23,10 +23,21 @@ pickup determines the replacement deadline on the server.
 
 ## Restart isolation
 
-Construct WeaponSupply(match, delaySeconds) with a nonzero server match
+Construct WeaponSupply(match, source, delaySeconds) with a nonzero server match
 ID unique while old packets or callbacks can arrive. The first two
 TryTake arguments are the match captured at input and the active match
 resolved by the server on delivery. Both must match the source. Retire
 placement timers with their match. Take remains internal and bypasses
 session checks. Run SupplyLifeTest.cpp alongside WeaponSupplyTest.cpp
 to verify stale requests leave the item and cooldown unchanged.
+
+## Delayed restock callbacks
+
+Construct each source with match ID, source ID and cooldown. Assign a unique
+nonzero source ID per match, including when rebuilding a pad. Capture Ticket()
+by value at initial scheduling and after each successful pickup. Pass that
+original ticket to Place with the server's active match, fresh weapon ID,
+current time and fresh placement result. Never regenerate a ticket in a
+delayed callback. A blocked placement may retry the same ticket. Release
+unused reservations on rejection. Resolve source lifetime before calling.
+RestockTest.cpp covers late callbacks across pads, matches and cycles.

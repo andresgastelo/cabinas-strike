@@ -6,15 +6,15 @@
 
 using namespace Cabinas;
 int main() {
-    WeaponSupply source(12,10);
+    WeaponSupply source(12,5,10);
     WeaponSlot slot{7,0};
     constexpr PickupChecks clear{true,true,true};
     std::unique_ptr<WeaponTransfer> held;
-    WeaponSupply unbound(0,10);
-    assert(!unbound.Ready(0) && !unbound.Place(1,0,true));
+    WeaponSupply unbound(0,5,10);
+    assert(!unbound.Ready(0) && !unbound.Place(unbound.Ticket(),12,1,0,true));
     for (EntityId id=1;id<=500;++id) {
         const double placed=20.0*id;
-        assert(source.Place(id,placed,true));
+        assert(source.Place(source.Ticket(),12,id,placed,true));
         auto request=[&](EntityId player, EntityId life, EntityId current) {
             return source.TryTake(12,12,player,life,current,id,0,placed+1,slot,clear,held);
         };

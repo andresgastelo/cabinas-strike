@@ -9,24 +9,36 @@ namespace Cabinas {
 // object to inventory. Dropped guns must never be reattached to a supply.
 class WeaponSupply {
     std::unique_ptr<WeaponTransfer> item_;
-    const EntityId match_;
+    const EntityId match_, source_;
     EntityId lastId_ = 0;
     double readyAt_ = 0;
     double placedAt_ = 0;
     double delay_;
 
 public:
-    WeaponSupply(EntityId match, double delaySeconds) : match_(match), delay_(delaySeconds) {}
+    struct Restock {
+        EntityId match, source, previousWeapon;
+    };
+
+    WeaponSupply(EntityId match, EntityId source, double delaySeconds)
+        : match_(match), source_(source), delay_(delaySeconds) {}
+
+    // Capture once when scheduling the initial spawn or a post-pickup timer.
+    Restock Ticket() const { return {match_, source_, lastId_}; }
     EntityId Available() const { return item_ ? lastId_ : 0; }
 
     bool Ready(double now) const {
-        return match_ && !item_ && std::isfinite(now) && now >= readyAt_ &&
+        return match_ && source_ && !item_ && std::isfinite(now) && now >= readyAt_ &&
                std::isfinite(delay_) && delay_ > 0;
     }
 
     // Commit only after reserving a valid ground placement. The server's
     // global allocator issues strictly increasing nonzero match IDs.
-    bool Place(EntityId id, double now, bool placementReady) {
+    bool Place(Restock scheduled, EntityId activeMatch, EntityId id,
+               double now, bool placementReady) {
+        if (activeMatch != match_ || scheduled.match != match_ ||
+            scheduled.source != source_ || scheduled.previousWeapon != lastId_)
+            return false;
         if (!placementReady || !Ready(now) || id <= lastId_) return false;
         item_ = std::make_unique<WeaponTransfer>(id);
         lastId_ = id;
