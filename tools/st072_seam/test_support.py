@@ -44,3 +44,34 @@ class Support(unittest.TestCase):
                 support(self.paths,1,offset,3,1)
         with self.assertRaises(ValueError):
             support(self.paths[:2]*3,1,5,3,1)
+
+    def test_steep_edge_inside_spread_budget(self):
+        for i in (2,3,4,5):
+            self.save(i, [0,6,5])
+        self.assertFalse(any(support(self.paths,1,5,7,1).values()))
+        report = support(self.paths,1,5,7,1,max_cross_slope=45)
+        self.assertEqual(report["steep_cross_stations"], 1)
+        self.assertEqual(report["uneven_stations"], 0)
+
+    def test_reverse_drop_and_unmeasured_center(self):
+        for i in (0,1):
+            self.save(i, ["MISS",0,0])
+        self.save(5, [-8,0,-6])
+        report = support(self.paths,1,5,10,10,max_cross_slope=45)
+        self.assertEqual(report["steep_cross_stations"], 1)
+        self.assertEqual(report["missing_stations"], 1)
+
+    def test_bad_cross_slope(self):
+        for limit in (-1, 90, float("nan")):
+            with self.assertRaises(ValueError):
+                support(self.paths,1,5,7,1,max_cross_slope=limit)
+
+    def test_offsets_collapse_away_from_origin(self):
+        for i, path in enumerate(self.paths):
+            origin = [(0,0), (-3,4), (3,-4)][i//2]
+            with path.open("w", newline="") as stream:
+                rows = list(enumerate([0]*3, -1))
+                write(rows[::-1] if i%2 else rows, stream, origin,
+                      (4e20,3e20), 20,-20,"world","floor")
+        with self.assertRaises(ValueError):
+            support(self.paths,1,5,7,1,max_cross_slope=45)

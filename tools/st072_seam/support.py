@@ -6,15 +6,19 @@ import math
 from itertools import combinations
 from pathlib import Path
 
+from capture_seam import stations
 from seam import read
 
 
-def support(paths, half, offset, spread, drift):
+def support(paths, half, offset, spread, drift, *, max_cross_slope=None):
+    if max_cross_slope is not None and not 0 <= max_cross_slope < 90:
+        raise ValueError
     if len(paths) != 6 or any(a.samefile(b) for a, b in combinations(paths, 2)):
         raise ValueError
     if offset <= 0 or not all(math.isfinite(v) and v >= 0 for v in (offset, spread, drift)):
         raise ValueError
     lines = []
+    runs = []
     for i, path in enumerate(paths):
         with path.open(encoding="utf-8-sig", newline="") as stream:
             (coords, labels), heights = read(stream, half, i % 2)
@@ -34,12 +38,33 @@ def support(paths, half, offset, spread, drift):
             expected = (nx * distance, ny * distance)
             if math.dist(actual, expected) > offset * 1e-8:
                 raise ValueError
+            marks = stations(origin, (dx, dy), half)
+            if i == 0:
+                center = marks
+            else:
+                distances = []
+                for (_, a), (_, b) in zip(center, marks):
+                    vector = (b[0] - a[0], b[1] - a[1])
+                    if math.dist(vector, expected) > offset * 1e-8:
+                        raise ValueError
+                    distances.append(math.hypot(*vector))
+                runs.append(distances)
         elif coords[:2] != origin:
             raise ValueError
         lines.append(heights)
 
     counts = dict(missing_stations=0, unstable_stations=0, uneven_stations=0)
-    for row in zip(*lines):
+    if max_cross_slope is not None:
+        counts["steep_cross_stations"] = 0
+    for index, row in enumerate(zip(*lines)):
+        if max_cross_slope is not None:
+            # Compare each edge with the center in the same approach.
+            angles = (math.degrees(math.atan2(abs(edge - middle), runs[side][index]))
+                      for middle, *edges in (row[::2], row[1::2])
+                      for side, edge in enumerate(edges)
+                      if middle is not None and edge is not None)
+            if any(angle > max_cross_slope for angle in angles):
+                counts["steep_cross_stations"] += 1
         if None in row:
             counts["missing_stations"] += 1
         if any(abs(a-b) > drift for a, b in zip(row[::2], row[1::2])
@@ -59,9 +84,12 @@ if __name__ == "__main__":
     parser.add_argument("--half", type=int, required=True)
     for name in ("offset", "spread", "drift"):
         parser.add_argument(f"--{name}-cm", type=float, required=True)
+    parser.add_argument("--max-cross-slope-deg", type=float,
+                        help="Maximum absolute center-to-edge incline in degrees")
     args = parser.parse_args()
     try:
-        result = support(args.captures, args.half, args.offset_cm, args.spread_cm, args.drift_cm)
+        result = support(args.captures, args.half, args.offset_cm, args.spread_cm, args.drift_cm,
+                         max_cross_slope=args.max_cross_slope_deg)
     except (ValueError, OSError, csv.Error):
         parser.error("Expected six aligned captures and valid limits")
     print(json.dumps(result))
