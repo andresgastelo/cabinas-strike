@@ -97,3 +97,14 @@ For a private walk-through checklist, add `--local-details` alongside
 station index in forward order. Positive delta_cm means the floor rose,
 negative means it fell. Only approaches with two hits exceeding the change
 budget appear. Keep station details local on V and share aggregate counts only.
+
+### Incomplete vertical comparisons
+
+With `--max-shift-cm`, unmeasured_approaches counts station and direction
+pairs missing a hit before or after repair. Two misses in the same pair
+count once. A restored floor can clear a gap while its displacement remains
+unknown. Exit 3 means incomplete evidence with no detected failure. Review
+the missing baseline against an independent reference before signing off.
+Known defects or excessive shifts take precedence (1). Invalid input returns
+2. Only a complete clean comparison returns 0 with this option enabled.
+Without a shift budget the original defect-only behavior is unchanged.
