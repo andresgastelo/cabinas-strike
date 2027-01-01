@@ -115,3 +115,9 @@ XY positions coincide at Python float precision or a position overflows,
 discard the transect and check the origin, units and stride. This preflight
 does not establish UE collision precision. Importing the helper offline
 does not load Unreal.
+
+Editor export now builds the complete set of Unreal vectors before tracing.
+It rejects duplicate horizontal marks, nonfinite endpoints and rays that
+are no longer vertical and downward after conversion. The ground helper
+takes converted vectors directly. CSV metadata still describes the requested
+grid. This check cannot detect additional rounding inside collision queries.
