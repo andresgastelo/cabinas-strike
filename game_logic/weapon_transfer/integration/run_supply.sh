@@ -8,9 +8,9 @@ trap 'rm -f "$work"/*.h "$work"/*.cpp "$work/test"; rmdir "$work"' EXIT
 for header in WeaponTransfer.h WeaponReplica.h PendingLoot.h SlotReplica.h; do
     cp "$inventory/$header" "$work/"
 done
-cp ../WeaponSupply.h SupplyPickup.h SupplyPickupTest.cpp SupplyLoot.cpp "$work/"
+cp ../WeaponSupply.h SupplyPickup.h SupplyPickupTest.cpp SupplyLoot.cpp SupplyRaceTest.cpp "$work/"
 cd "$work"
-for src in SupplyPickupTest.cpp SupplyLoot.cpp; do
+for src in SupplyPickupTest.cpp SupplyLoot.cpp SupplyRaceTest.cpp; do
     for mode in optimized ubsan; do
         case "$mode" in
             optimized) set -- -O2 ;;
