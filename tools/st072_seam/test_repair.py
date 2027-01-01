@@ -80,3 +80,37 @@ class Repair(unittest.TestCase):
             compare_repair(self.paths, 2, 3, 1, local_details=True)
         report = compare_repair(self.paths, 2, 3, 1, shift=0, local_details=True)
         self.assertEqual(report["shift_details"], [])
+
+    def test_missing_baseline_cannot_certify_displacement(self):
+        missing = ["MISS"]*5
+        summary = self.run_pair(missing, missing, flat, flat)
+        self.assertNotIn("unmeasured_approaches", summary)
+        result = compare_repair(self.paths, 2, 3, 1, shift=1)
+        self.assertEqual(result["remaining"], 0)
+        self.assertEqual(result["unmeasured_approaches"], 10)
+        self.assertEqual(result["shifted_stations"], 0)
+
+    def test_missing_both_times_counts_once_per_approach(self):
+        self.run_pair(gap, flat, gap, [0,0,2,0,0])
+        result = compare_repair(self.paths, 2, 3, 1, shift=1)
+        self.assertEqual(result["unmeasured_approaches"], 1)
+        self.assertEqual(result["shifted_stations"], 1)
+
+    def test_cli_coverage_and_failure_priority(self):
+        import subprocess
+        import sys
+
+        def check(before, after, expected, *flags):
+            self.run_pair(before, flat, after, flat)
+            command = [sys.executable, "-B", str(Path(__file__).with_name("repair.py")),
+                       *self.paths, "--half", "2", "--step-cm", "3", "--drift-cm", "3",
+                       *flags]
+            run = subprocess.run(command, capture_output=True)
+            self.assertEqual(run.returncode, expected, run.stderr)
+
+        budget = ("--max-shift-cm", "1")
+        check(gap, flat, 0)
+        check(flat, flat, 0, *budget)
+        check([0,0,"MISS",0,0], flat, 3, *budget)
+        check(gap, flat, 1, *budget)
+        check(flat, gap, 1, *budget)

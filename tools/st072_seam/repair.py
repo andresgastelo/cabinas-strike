@@ -53,12 +53,14 @@ def compare_repair(paths, half, step, drift, *, shift=None, local_details=False)
                 newly_observable=revealed, remaining=len(new))
     if shift is not None:
         report["shifted_stations"] = 0
+        report["unmeasured_approaches"] = 0
         if local_details:
             report["shift_details"] = []
         for index, (f0, r0, f1, r1) in enumerate(zip(*samples), start=-half):
             changes = {}
             for name, a, b in (("forward", f0, f1), ("reverse", r0, r1)):
                 if a is None or b is None:
+                    report["unmeasured_approaches"] += 1
                     continue
                 delta = b - a
                 if not math.isfinite(delta):
@@ -91,4 +93,8 @@ if __name__ == "__main__":
     except (OSError, ValueError, csv.Error):
         parser.error("Expected four distinct matched captures and valid thresholds")
     print(json.dumps(report))
-    raise SystemExit(int(report["remaining"] > 0 or report.get("shifted_stations", 0) > 0))
+    failed = report["remaining"] or report.get("shifted_stations")
+    if failed:
+        raise SystemExit(1)
+    if report.get("unmeasured_approaches"):
+        raise SystemExit(3)
