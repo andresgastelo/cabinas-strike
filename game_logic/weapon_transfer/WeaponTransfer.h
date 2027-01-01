@@ -152,9 +152,12 @@ public:
 
     // Network-facing adapter entry points. Resolve slot and life on the server.
     Transfer TryPickup(WeaponSlot& slot, WeaponContext current,
-                       WeaponCommand command, PickupChecks checks) {
+                       WeaponCommand command, std::uint64_t observedSlotVersion,
+                       PickupChecks checks) {
         const auto status = Match(slot,current,command);
-        return status == Transfer::Applied ? Pickup(slot,command.request.revision,checks) : status;
+        if (status != Transfer::Applied) return status;
+        if (observedSlotVersion != slot.version) return Transfer::Stale;
+        return Pickup(slot, command.request.revision, checks);
     }
 
     Transfer TryDrop(WeaponSlot& slot, WeaponContext current, WeaponCommand command,

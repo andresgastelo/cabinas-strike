@@ -95,3 +95,9 @@ counter automatically. Pending death capture clears the live slot once.
 Retries operate on the retired copy. Ammo changes leave occupancy alone.
 Do not increment again in the adapter or rebuild a slot within a life.
 An exhausted counter rejects pickups until a new life establishes a new slot.
+
+For ground pickups, capture the replicated destination slot version with
+the input and pass it to TryPickup immediately before the physical checks.
+Keep that original version through retries. The server compares it with
+the current slot even if the slot is empty again. A stale result requires
+fresh input. Internal Pickup still assumes server-side validation.

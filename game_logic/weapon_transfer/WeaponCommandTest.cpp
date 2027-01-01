@@ -15,10 +15,10 @@ int main() {
     const WeaponContext active{12,1};
     const PickupChecks clear{true,true,true};
     const WeaponRequest grab{2,1,7,0};
-    assert(gun.TryPickup(slot,{0,1},{0,grab},clear) == Transfer::Stale);
-    assert(gun.TryPickup(slot,active,{11,grab},clear) == Transfer::Stale);
+    assert(gun.TryPickup(slot,{0,1},{0,grab},0,clear) == Transfer::Stale);
+    assert(gun.TryPickup(slot,active,{11,grab},0,clear) == Transfer::Stale);
     assert(!slot.weapon && !gun.Owner() && !gun.Revision());
-    assert(gun.TryPickup(slot,active,{12,grab},clear) == Transfer::Applied);
+    assert(gun.TryPickup(slot,active,{12,grab},0,clear) == Transfer::Applied);
 
     // All fields except match collide after restart.
     const WeaponRequest held{2,1,7,1};
