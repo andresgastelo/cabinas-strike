@@ -1,5 +1,5 @@
 #pragma once
-#include "WeaponTransfer.h"
+#include "WeaponReplica.h"
 
 namespace Cabinas {
 
@@ -32,6 +32,16 @@ public:
     }
 
     std::optional<WeaponSlot> State() const { return state_; }
+
+    // Hide the counter until both streams describe the same acquisition.
+    std::optional<WeaponAmmo> VisibleAmmo(const WeaponReplica& replica) const {
+        const auto item = replica.State();
+        if (!state_ || !state_->weapon || !state_->pickupRevision || !item ||
+            item->match != context_.match || item->owner != player_ ||
+            item->weapon != state_->weapon || item->pickupRevision != state_->pickupRevision)
+            return std::nullopt;
+        return item->ammo;
+    }
 
     // Copy at input time. Never refresh the version on retransmission.
     std::optional<PickupIntent> ObservePickup(EntityId weapon, std::uint64_t revision) const {

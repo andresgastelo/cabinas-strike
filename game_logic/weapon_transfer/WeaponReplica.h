@@ -7,9 +7,10 @@ namespace Cabinas {
 struct WeaponSnapshot {
     EntityId match, weapon, owner, revision;
     std::optional<WeaponAmmo> ammo;
+    std::uint64_t pickupRevision = 0;
 
     static WeaponSnapshot Capture(EntityId match, const WeaponTransfer& item) {
-        return {match, item.Id(), item.Owner(), item.Revision(), item.Ammo()};
+        return {match, item.Id(), item.Owner(), item.Revision(), item.Ammo(), item.PickupRevision()};
     }
 };
 
@@ -24,6 +25,8 @@ public:
     bool Accept(const WeaponSnapshot& next) {
         if (!match_ || next.match != match_) return false;
         if (!id_ || next.weapon != id_ || (!next.revision && next.owner)) return false;
+        if (next.pickupRevision > next.revision || (!next.owner && next.pickupRevision))
+            return false;
         if (next.ammo && (!next.ammo->capacity || next.ammo->loaded > next.ammo->capacity))
             return false;
         if (state_) {

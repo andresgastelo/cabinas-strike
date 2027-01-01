@@ -1,0 +1,55 @@
+#include "SlotReplica.h"
+#include "PendingLoot.h"
+#include <cassert>
+#ifdef NDEBUG
+#error Enable assertions
+#endif
+
+using namespace Cabinas;
+int main() {
+    constexpr WeaponContext life{12,1};
+    constexpr PickupChecks clear{true,true,true};
+    auto gun = std::make_unique<WeaponTransfer>(7);
+    assert(gun->InitializeAmmo({5,3,2}));
+    WeaponSlot slot{1,0};
+    assert(gun->Pickup(slot,0,clear)==Transfer::Applied);
+    const SlotSnapshot first{life,slot};
+    const auto full = WeaponSnapshot::Capture(12,*gun);
+    assert(gun->CommitAmmo(slot,life,{12,{1,1,7,1}},true,
+                           WeaponTransfer::AmmoEvent::Shot)==Transfer::Applied);
+    const auto shot = WeaponSnapshot::Capture(12,*gun);
+    assert(gun->Drop(slot,2,true,true)==Transfer::Applied);
+    assert(!slot.pickupRevision && !gun->PickupRevision());
+    assert(gun->Pickup(slot,3,clear)==Transfer::Applied);
+    const SlotSnapshot second{life,slot};
+    const auto again = WeaponSnapshot::Capture(12,*gun);
+
+    for (bool slotFirst : {false,true}) {
+        SlotReplica inventory(life,1);
+        WeaponReplica weapon(12,7);
+        assert(inventory.Accept(first));
+        assert(!inventory.VisibleAmmo(weapon));
+        assert(weapon.Accept(full));
+        assert(inventory.VisibleAmmo(weapon).value().loaded==3);
+        // Skip the drop packet. Same player and instance, different pickup.
+        if (slotFirst) assert(inventory.Accept(second));
+        else assert(weapon.Accept(again));
+        assert(!inventory.VisibleAmmo(weapon));
+        if (slotFirst) assert(weapon.Accept(again));
+        else assert(inventory.Accept(second));
+        assert(!weapon.Accept(shot));
+        assert(!inventory.Accept(first));
+        assert(inventory.VisibleAmmo(weapon).value().loaded==2);
+        WeaponReplica foreign(13,7);
+        assert(foreign.Accept(WeaponSnapshot::Capture(13,*gun)));
+        assert(!inventory.VisibleAmmo(foreign));
+    }
+    SlotReplica inventory(life,1);
+    WeaponReplica weapon(12,7);
+    assert(inventory.Accept(first) && weapon.Accept(shot));
+    assert(inventory.VisibleAmmo(weapon).value().loaded==2);
+    PendingLoot pending;
+    assert(pending.Capture({12,{1,1,7,4}},life,slot,gun));
+    assert(!slot.pickupRevision && inventory.Accept({life,slot}));
+    assert(!inventory.VisibleAmmo(weapon));
+}

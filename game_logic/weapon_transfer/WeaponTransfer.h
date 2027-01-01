@@ -11,6 +11,7 @@ struct WeaponSlot {
     EntityId player;
     EntityId weapon;
     std::uint64_t version = 0;
+    std::uint64_t pickupRevision = 0;
 
     bool CanAdvance() const {
         return version != (std::numeric_limits<std::uint64_t>::max)();
@@ -54,6 +55,7 @@ class WeaponTransfer {
     const EntityId id_;
     std::optional<WeaponAmmo> ammo_;
     EntityId owner_ = 0;
+    std::uint64_t pickupRevision_ = 0;
     std::uint64_t revision_ = 0;
 
     Transfer Check(const WeaponSlot& slot, std::uint64_t expected) const {
@@ -79,6 +81,7 @@ class WeaponTransfer {
         if (!placementReady) return Transfer::Blocked;
         if (!slot.CanAdvance()) return Transfer::Stale;
         slot.weapon = 0;
+        slot.pickupRevision = pickupRevision_ = 0;
         ++slot.version;
         owner_ = 0;
         ++revision_;
@@ -91,6 +94,7 @@ public:
     WeaponTransfer& operator=(const WeaponTransfer&) = delete;
 
     EntityId Id() const { return id_; }
+    std::uint64_t PickupRevision() const { return pickupRevision_; }
     EntityId Owner() const { return owner_; }
     std::uint64_t Revision() const { return revision_; }
 
@@ -140,6 +144,7 @@ public:
         ++slot.version;
         slot.weapon = id_;
         ++revision_;
+        slot.pickupRevision = pickupRevision_ = revision_;
         return Transfer::Applied;
     }
 

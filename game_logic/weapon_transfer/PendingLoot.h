@@ -33,6 +33,7 @@ public:
         retired_=slot;
         item_=std::move(held);
         slot.weapon=0;
+        slot.pickupRevision=0;
         ++slot.version;
         return true;
     }

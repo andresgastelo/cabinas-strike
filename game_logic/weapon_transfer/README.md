@@ -111,3 +111,13 @@ the first update. ObservePickup captures the original command and slot
 version together. Send both unchanged to TryPickup, which still requires
 server-side checks. Route only one logical slot to this replica. Recreate
 it on confirmed life or match changes.
+
+### Ammo display during delayed transfers
+
+Replicate pickupRevision with both the slot and weapon. It records the
+weapon revision at acquisition and stays fixed through shots and reloads.
+Recompute SlotReplica::VisibleAmmo after either stream changes. Hide the
+counter on an empty result, including older snapshots lacking the field.
+Do not cache the prior count across a mismatch. This assumes stable unique
+weapon IDs and monotonic revisions for the entire match. It cannot predict
+shots whose updates have not arrived.
