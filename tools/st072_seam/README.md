@@ -83,3 +83,11 @@ Use seam.py --local-details on each pair to locate issues privately.
 Exit 2 means invalid inputs, 1 means findings remain and 0 means no flags
 remain in the second pair. A clean baseline and repeat do not prove a
 repair. Confirm visually in both directions at walking speed.
+
+For repairs with a known vertical tolerance, add `--max-shift-cm N` to
+repair.py. A uniformly raised or lowered surface can still look flat in
+both directions. Each station exceeding N on either matched approach
+counts once in shifted_stations and causes exit 1. Equality passes.
+Missing hits have no measurable shift and retain normal missing-hit
+checks. The remaining count still covers only after-capture defects.
+Omit the option when no displacement budget has been agreed.

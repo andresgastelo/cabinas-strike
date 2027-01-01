@@ -43,3 +43,21 @@ class Repair(unittest.TestCase):
             p.write_text(p.read_text().replace("world","other"))
         with self.assertRaises(ValueError):
             compare_repair(self.paths, 2, 3, 1)
+
+    def test_uniform_floor_shift(self):
+        raised = [6]*5
+        baseline = self.run_pair(flat, flat, raised, raised)
+        self.assertNotIn("shifted_stations", baseline)
+        self.assertEqual(baseline["remaining"], 0)
+        for limit, expected in [(5, 5), (6, 0)]:
+            result = compare_repair(self.paths, 2, 3, 1, shift=limit)
+            self.assertEqual(result["shifted_stations"], expected)
+        for limit in (-1, float("inf"), float("nan")):
+            with self.assertRaises(ValueError):
+                compare_repair(self.paths, 2, 3, 1, shift=limit)
+
+    def test_missing_hits_and_reverse_only_change(self):
+        self.run_pair(flat, flat, flat, ["MISS",0,0,-2,0])
+        result = compare_repair(self.paths, 2, 3, 1, shift=1)
+        self.assertEqual(result["shifted_stations"], 1)
+        self.assertGreater(result["remaining"], 0)
