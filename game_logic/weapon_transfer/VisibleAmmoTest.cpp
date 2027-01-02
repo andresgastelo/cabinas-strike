@@ -24,6 +24,27 @@ int main() {
     assert(gun->Pickup(slot,3,clear)==Transfer::Applied);
     const SlotSnapshot second{life,slot};
     const auto again = WeaponSnapshot::Capture(12,*gun);
+    // Switching weapons must not erase the first weapon's pickup history.
+    {
+        SlotReplica view(life,1);
+        WeaponReplica delayed(12,7);
+        assert(view.Accept(first) && delayed.Accept(full));
+        assert(view.Accept(releasedSlot));
+        assert(view.Accept({life,{1,8,3,1}}));
+        assert(view.Accept({life,{1,9,5,1}}));
+        assert(view.Accept({life,{1,0,6}}));
+        assert(!view.Accept({life,{1,7,7,1}}));
+        assert(!view.VisibleAmmo(delayed));
+        assert(view.State()->version == 6);
+        assert(view.Accept({life,{1,7,7,again.pickupRevision}}));
+        assert(!view.VisibleAmmo(delayed));
+        assert(delayed.Accept(again));
+        assert(view.VisibleAmmo(delayed)->loaded == 2);
+        assert(!view.Accept({life,{1,8,9,2}}));
+        assert(view.Accept({life,{1,8,9,3}}));
+        SlotReplica nextLife({12,2},1);
+        assert(nextLife.Accept({{12,2},{1,8,1,1}}));
+    }
     // A newer slot version must not resurrect the previous pickup's HUD.
     for (bool receivedDrop : {false,true}) {
         SlotReplica view(life,1);
