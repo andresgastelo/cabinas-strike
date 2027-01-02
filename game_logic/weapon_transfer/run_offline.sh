@@ -6,7 +6,7 @@ build=$(mktemp -d)
 trap 'rm -f "$build/test" "$build/diagnostic"; rmdir "$build"' EXIT
 for src in PendingLootTest.cpp WeaponTransferTest.cpp WeaponRequestTest.cpp \
            WeaponAmmoTest.cpp WeaponReplicaTest.cpp WeaponCommandTest.cpp \
-           WeaponDeliveryTest.cpp SlotReplicaTest.cpp VisibleAmmoTest.cpp
+           WeaponDeliveryTest.cpp SlotReplicaTest.cpp VisibleAmmoTest.cpp PendingDropsTest.cpp
 do
     if g++ -std=c++17 -DNDEBUG -fsyntax-only "$src" 2>"$build/diagnostic"; then
         echo "$src accepted disabled assertions" >&2
