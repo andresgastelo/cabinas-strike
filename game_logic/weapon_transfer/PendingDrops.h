@@ -21,7 +21,11 @@ public:
         const auto id = event.request.weapon;
         if (!match_ || active.match != match_ || event.match != match_ ||
             !id || drops_.count(id)) return CaptureResult::Rejected;
-        if (drops_.size() >= capacity_) return CaptureResult::Full;
+        // Only a valid death can require retention and a later retry.
+        if (drops_.size() >= capacity_) {
+            return PendingLoot::ValidDeath(event, active, slot, held.get())
+                ? CaptureResult::Full : CaptureResult::Rejected;
+        }
         auto entry = drops_.try_emplace(id).first;
         if (!entry->second.Capture(event, active, slot, held)) {
             drops_.erase(entry);

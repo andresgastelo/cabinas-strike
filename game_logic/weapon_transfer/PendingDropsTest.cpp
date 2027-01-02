@@ -29,6 +29,12 @@ int main() {
     assert(drops.Capture(first,{12,1},slot,held)==Result::Rejected);
     assert(drops.Capture(second,{12,2},slot,held)==Result::Stored);
     held = equip(3);
+    // Saturation must never turn stale or invalid events into retry requests.
+    assert(drops.Capture(third,{12,4},slot,held)==Result::Rejected);
+    assert(drops.Capture({12,{8,3,3,1}},{12,3},slot,held)==Result::Rejected);
+    assert(drops.Capture({12,{7,3,3,0}},{12,3},slot,held)==Result::Rejected);
+    assert(drops.Capture({12,{7,3,4,1}},{12,3},slot,held)==Result::Rejected);
+    assert(drops.Capture(third,{12,3},slot,ground)==Result::Rejected);
     assert(drops.Capture(third,{12,3},slot,held)==Result::Full);
     assert(drops.Size()==2 && held->Id()==3 && slot.weapon==3 && slot.version==5);
     assert(drops.Place(second,13,true,ground)==Transfer::Stale);
