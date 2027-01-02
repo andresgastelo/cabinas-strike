@@ -144,3 +144,7 @@ dead inventory and command before reusing the slot, then retry after a
 placement frees capacity. Never discard an older drop to make room.
 A blocked placement does not prevent another weapon from being placed.
 After successful placement publish the reserved actor exactly once.
+
+Full indicates a valid death awaiting space. Rejected covers stale or
+invalid events even when storage is saturated. Do not enqueue rejected
+callbacks for retry. Both outcomes leave the original inventory intact.

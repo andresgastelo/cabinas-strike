@@ -18,18 +18,24 @@ public:
 
     bool Pending() const { return bool(item_); }
 
-    // Call synchronously on confirmed death, before reusing the live slot.
-    bool Capture(WeaponCommand event, WeaponContext active, WeaponSlot& slot,
-                 std::unique_ptr<WeaponTransfer>& held) {
+    static bool ValidDeath(WeaponCommand event, WeaponContext active,
+                           const WeaponSlot& slot, const WeaponTransfer* held) {
         if (!active.match || event.match != active.match) return false;
         const auto& death = event.request;
-        if (!slot.CanAdvance() || item_ || !held || !active.life || death.life!=active.life ||
+        if (!slot.CanAdvance() || !held || !active.life || death.life!=active.life ||
             !slot.player || death.player!=slot.player || held->Owner()!=slot.player ||
             !slot.weapon || death.weapon!=slot.weapon || held->Id()!=slot.weapon ||
             death.revision!=held->Revision() ||
             death.revision==(std::numeric_limits<EntityId>::max)()) return false;
+        return true;
+    }
+
+    // Call synchronously on confirmed death, before reusing the live slot.
+    bool Capture(WeaponCommand event, WeaponContext active, WeaponSlot& slot,
+                 std::unique_ptr<WeaponTransfer>& held) {
+        if (item_ || !ValidDeath(event, active, slot, held.get())) return false;
         capturedMatch_=active.match;
-        event_=death;
+        event_=event.request;
         retired_=slot;
         item_=std::move(held);
         slot.weapon=0;
