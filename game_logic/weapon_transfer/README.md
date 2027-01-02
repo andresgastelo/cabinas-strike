@@ -148,3 +148,13 @@ After successful placement publish the reserved actor exactly once.
 Full indicates a valid death awaiting space. Rejected covers stale or
 invalid events even when storage is saturated. Do not enqueue rejected
 callbacks for retry. Both outcomes leave the original inventory intact.
+
+### Placement retry budget
+
+Call RetryBatch(activeMatch, budget) once per authoritative retry tick.
+The budget counts placement attempts. Each pending weapon appears at most
+once per batch. Selected entries rotate behind unselected entries and new
+captures join the tail. Selection does not release ownership. Resolve a
+fresh reservation and call Place for each returned command. Release unused
+reservations on failure, including stale callbacks. Keep these operations
+on the server game thread. No production tick interval or budget is assumed.
