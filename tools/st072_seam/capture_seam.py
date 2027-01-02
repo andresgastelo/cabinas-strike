@@ -41,8 +41,11 @@ def sample(center, stride, half, top, bottom, reverse, trace, *, vector=None):
         rays.append((i, start, end))
     rows = []
     for i, start, end in rays:
+        # Vector conversion can narrow the segment relative to CSV bounds.
+        low, high = (bottom, top) if vector is None else (end.z, start.z)
         z = trace(start, end)
-        if z is not None and (not math.isfinite(z) or not bottom <= z <= top):
+        if z is not None and (not math.isfinite(z) or not bottom <= z <= top
+                              or not low <= z <= high):
             raise ValueError("Hit outside trace")
         rows.append((i, "MISS" if z is None else z))
     return rows
