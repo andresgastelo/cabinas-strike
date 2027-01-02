@@ -178,9 +178,10 @@ helper on the server thread only, after any asynchronous work finishes.
 
 ### Server retry dispatch
 
-Keep one DropRetry per match queue and pass a monotonic server tick ID
-to Tick. Route scheduled retries through this same instance, including
-callbacks. Tick returns successful placements. Duplicate or older ticks
+Construct PendingDrops(match, capacity, retryBudget) and pass the queue
+to DropRetry. Omitting the budget disables automatic dispatch. Pass a
+monotonic server tick ID to Tick. All dispatchers for that queue share
+the budget and tick history, including during nested callbacks. Tick returns successful placements. Duplicate or older ticks
 and nested calls do no work. The configured budget bounds selected
 commands per tick. Direct TryPlaceDrop calls outside the dispatcher do
 not share its budget. Keep the dispatcher and queue alive until Tick exits.

@@ -9,6 +9,11 @@ namespace Cabinas {
 
 // Match-owned storage. Retry by original death command in any order.
 class PendingDrops {
+    friend class DropRetry;
+    // Scheduling state survives replacement of a server tick handler.
+    const std::size_t retryBudget_;
+    std::optional<std::uint64_t> lastRetryTick_;
+    bool retryRunning_ = false;
     const EntityId match_;
     const std::size_t capacity_;
     using Queue = std::list<WeaponCommand>;
@@ -21,8 +26,8 @@ class PendingDrops {
 public:
     enum class CaptureResult { Stored, Rejected, Full };
 
-    PendingDrops(EntityId match, std::size_t capacity)
-        : match_(match), capacity_(capacity) {}
+    PendingDrops(EntityId match, std::size_t capacity, std::size_t retryBudget = 0)
+        : retryBudget_(retryBudget), match_(match), capacity_(capacity) {}
     std::size_t Size() const { return drops_.size(); }
     bool ForMatch(EntityId match) const { return match && match == match_; }
 
