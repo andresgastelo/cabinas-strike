@@ -60,6 +60,12 @@ public:
         return CaptureResult::Stored;
     }
 
+    // Check before expensive placement queries. Place rechecks after callbacks.
+    bool IsPending(const WeaponCommand& event, EntityId activeMatch) const {
+        const auto entry = drops_.find(event.request.weapon);
+        return entry != drops_.end() && entry->second.loot.Matches(event, activeMatch);
+    }
+
     Transfer Place(WeaponCommand event, EntityId activeMatch, bool ready,
                    std::unique_ptr<WeaponTransfer>& destination) {
         const auto entry = drops_.find(event.request.weapon);

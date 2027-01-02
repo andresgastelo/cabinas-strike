@@ -44,17 +44,18 @@ public:
         return true;
     }
 
+    bool Matches(const WeaponCommand& event, EntityId activeMatch) const {
+        const auto& death = event.request;
+        return item_ && activeMatch && event.match == activeMatch &&
+               capturedMatch_ == activeMatch && death.player == event_.player &&
+               death.life == event_.life && death.weapon == event_.weapon &&
+               death.revision == event_.revision;
+    }
+
     // Destination is a reserved, unpublished ground actor's inventory.
     Transfer Place(WeaponCommand event, EntityId activeMatch, bool ready,
                    std::unique_ptr<WeaponTransfer>& destination) {
-        // The dead player may have respawned. Compare the original life
-        // to the retired slot, but resolve the active match at retry time.
-        if (!activeMatch || event.match != activeMatch || capturedMatch_ != activeMatch)
-            return Transfer::Stale;
-        const auto& death = event.request;
-        if (!item_ || death.player!=event_.player || death.life!=event_.life ||
-            death.weapon!=event_.weapon || death.revision!=event_.revision)
-            return Transfer::Stale;
+        if (!Matches(event, activeMatch)) return Transfer::Stale;
         if (destination) return Transfer::SlotOccupied;
         const auto result=item_->DeathLoot(retired_,event_.revision,ready);
         if (result==Transfer::Applied) destination=std::move(item_);
