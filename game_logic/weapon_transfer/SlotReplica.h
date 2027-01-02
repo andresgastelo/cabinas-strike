@@ -18,6 +18,9 @@ class SlotReplica {
     const WeaponContext context_;
     const EntityId player_;
     std::optional<WeaponSlot> state_;
+    // Keep one verified acquisition across empty and legacy updates.
+    EntityId lastWeapon_ = 0;
+    std::uint64_t lastPickup_ = 0;
 public:
     SlotReplica(WeaponContext context, EntityId player)
         : context_(context), player_(player) {}
@@ -33,6 +36,13 @@ public:
             const auto gap = next.slot.version - state_->version;
             const bool changed = bool(next.slot.weapon) != bool(state_->weapon);
             if (changed != bool(gap % 2)) return false;
+        }
+        if (next.slot.pickupRevision) {
+            const auto pickup = next.slot.pickupRevision;
+            if (next.slot.weapon == lastWeapon_ &&
+                (pickup <= lastPickup_ || pickup - lastPickup_ < 2)) return false;
+            lastWeapon_ = next.slot.weapon;
+            lastPickup_ = pickup;
         }
         state_ = next.slot;
         return true;
