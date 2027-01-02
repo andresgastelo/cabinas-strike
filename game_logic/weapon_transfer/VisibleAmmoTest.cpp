@@ -19,10 +19,34 @@ int main() {
                            WeaponTransfer::AmmoEvent::Shot)==Transfer::Applied);
     const auto shot = WeaponSnapshot::Capture(12,*gun);
     assert(gun->Drop(slot,2,true,true)==Transfer::Applied);
+    const SlotSnapshot releasedSlot{life,slot};
     assert(!slot.pickupRevision && !gun->PickupRevision());
     assert(gun->Pickup(slot,3,clear)==Transfer::Applied);
     const SlotSnapshot second{life,slot};
     const auto again = WeaponSnapshot::Capture(12,*gun);
+    // A newer slot version must not resurrect the previous pickup's HUD.
+    for (bool receivedDrop : {false,true}) {
+        SlotReplica view(life,1);
+        WeaponReplica delayed(12,7);
+        assert(view.Accept(first) && delayed.Accept(full));
+        if (receivedDrop) assert(view.Accept(releasedSlot));
+        auto mixedSlot = second;
+        mixedSlot.slot.pickupRevision = first.slot.pickupRevision;
+        assert(!view.Accept(mixedSlot));
+        assert(!receivedDrop || !view.VisibleAmmo(delayed));
+        ++mixedSlot.slot.pickupRevision; // no room for release and pickup
+        assert(!view.Accept(mixedSlot));
+        assert(view.Accept(second));
+        assert(!view.VisibleAmmo(delayed));
+        assert(delayed.Accept(again));
+        assert(view.VisibleAmmo(delayed)->loaded == 2);
+        auto legacySlot = second;
+        legacySlot.slot.version += 2;
+        legacySlot.slot.pickupRevision = 0;
+        assert(view.Accept(legacySlot));
+        mixedSlot.slot.version = legacySlot.slot.version + 2;
+        assert(!view.Accept(mixedSlot));
+    }
 
     for (bool slotFirst : {false,true}) {
         SlotReplica inventory(life,1);
