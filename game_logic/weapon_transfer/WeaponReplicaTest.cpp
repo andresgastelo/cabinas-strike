@@ -25,6 +25,24 @@ int main() {
     auto dropped = WeaponSnapshot::Capture(11,gun);
     assert(gun.Pickup(b,3,{true,true,true}) == Transfer::Applied);
     auto current = WeaponSnapshot::Capture(11,gun);
+    // A legacy owner change still needs both release and pickup revisions.
+    for (bool legacyStart : {false,true}) {
+        WeaponReplica stream(11,7);
+        auto start = shot;
+        if (legacyStart) start.pickupRevision = 0;
+        assert(stream.Accept(start));
+        auto swapped = current;
+        swapped.pickupRevision = 0;
+        swapped.revision = dropped.revision;
+        assert(!stream.Accept(swapped));
+        assert(stream.State()->owner == a.player && stream.State()->revision == shot.revision);
+        assert(stream.Accept(dropped)); // corrected packet at the same revision
+        assert(stream.Accept(current));
+        WeaponReplica skipped(11,7);
+        assert(skipped.Accept(start));
+        swapped.revision = current.revision;
+        assert(skipped.Accept(swapped)); // release packet lost
+    }
     for (auto client : {&first,&late}) {
         assert(client->Accept(current));
         for (auto old : {dropped,ground,shot,held,current})
