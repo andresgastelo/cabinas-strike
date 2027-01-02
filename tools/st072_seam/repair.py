@@ -25,7 +25,8 @@ def obscured(key, pair, half):
                for i in range(start, end+1))
 
 
-def compare_repair(paths, half, step, drift, *, shift=None, local_details=False, max_slope=None):
+def compare_repair(paths, half, step, drift, *, shift=None, local_details=False, max_slope=None,
+                   local_changes=False):
     if local_details and shift is None:
         raise ValueError("Local shift details require a displacement threshold")
     if shift is not None and (not math.isfinite(shift) or shift < 0):
@@ -47,11 +48,23 @@ def compare_repair(paths, half, step, drift, *, shift=None, local_details=False,
     points = slope_points(reference[0], half, max_slope)
     old = findings(before, half, step, drift, points, max_slope)
     new = findings(after, half, step, drift, points, max_slope)
-    hidden = sum(obscured(key, after, half) for key in old - new)
-    revealed = sum(obscured(key, before, half) for key in new - old)
-    report = dict(persistent=len(old & new), cleared=len(old-new)-hidden,
-                obscured=hidden, introduced=len(new-old)-revealed,
-                newly_observable=revealed, remaining=len(new))
+    report = dict(persistent=0, cleared=0, obscured=0, introduced=0,
+                  newly_observable=0, remaining=len(new))
+    if local_changes:
+        report["changes"] = []
+    keys = old | new
+    for key in sorted(keys) if local_changes else keys:
+        if key in old and key in new:
+            status = "persistent"
+        elif key in old:
+            status = "obscured" if obscured(key, after, half) else "cleared"
+        else:
+            status = "newly_observable" if obscured(key, before, half) else "introduced"
+        report[status] += 1
+        if local_changes:
+            kind, start, end, passes = key
+            report["changes"].append(dict(kind=kind, start=start, end=end,
+                                          approach=passes[0], status=status))
     if shift is not None:
         report["shifted_stations"] = 0
         report["unmeasured_approaches"] = 0
@@ -87,13 +100,15 @@ if __name__ == "__main__":
                         help="Flag vertical changes between paired before/after hits")
     parser.add_argument("--local-details", action="store_true",
                         help="Include private station indices and signed changes per approach")
+    parser.add_argument("--local-changes", action="store_true",
+                        help="Include private finding locations, approaches and repair status")
     args = parser.parse_args()
     if args.local_details and args.max_shift_cm is None:
         parser.error("--local-details requires --max-shift-cm")
     try:
         report = compare_repair(args.captures, args.half, args.step_cm, args.drift_cm,
                                 shift=args.max_shift_cm, local_details=args.local_details,
-                                max_slope=args.max_slope_deg)
+                                max_slope=args.max_slope_deg, local_changes=args.local_changes)
     except (OSError, ValueError, csv.Error):
         parser.error("Expected four distinct matched captures and valid thresholds")
     print(json.dumps(report))

@@ -146,3 +146,39 @@ class Repair(unittest.TestCase):
                     "--max-slope-deg", str(limit)]
             run = subprocess.run(args, capture_output=True)
             self.assertEqual(run.returncode, expected, run.stderr)
+
+    def test_local_changes_track_moved_slope(self):
+        self.run_pair(step, flat, flat, step)
+        result = compare_repair(self.paths, 2, 5, 5, max_slope=45, local_changes=True)
+        self.assertEqual(result.pop("changes"), [
+            dict(kind="steep_intervals", start=-1, end=0, approach="forward", status="cleared"),
+            dict(kind="steep_intervals", start=-1, end=0, approach="reverse", status="introduced"),
+        ])
+        self.assertEqual(result, compare_repair(self.paths, 2, 5, 5, max_slope=45))
+
+    def test_local_changes_visibility(self):
+        for before, after, status in [(step,gap,"obscured"), (gap,step,"newly_observable")]:
+            counts = self.run_pair(before, step, after, step)
+            result = compare_repair(self.paths, 2, 3, 1, local_changes=True)
+            changes = result.pop("changes")
+            self.assertEqual(result, counts)
+            intervals = {c["approach"]: c["status"] for c in changes
+                         if c["kind"] == "step_intervals"}
+            self.assertEqual(intervals, {"forward":status, "reverse":"persistent"})
+
+    def test_local_changes_cli(self):
+        import json
+        import subprocess
+        import sys
+        public = self.run_pair(flat, flat, flat, [2]*5)
+        command = [sys.executable, "-B", str(Path(__file__).with_name("repair.py")),
+                   *self.paths, "--half","2","--step-cm","3","--drift-cm","1"]
+        for flags in ([], ["--local-changes"]):
+            run = subprocess.run(command + flags, capture_output=True)
+            self.assertEqual(run.returncode, 1)
+            result = json.loads(run.stdout)
+            if flags:
+                rows = result.pop("changes")
+                self.assertEqual([r["start"] for r in rows], list(range(-2,3)))
+                self.assertTrue(all(r["approach"] == "both" for r in rows))
+            self.assertEqual(result, public)
