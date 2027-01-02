@@ -27,7 +27,13 @@ public:
             next.context.match != context_.match || next.context.life != context_.life ||
             next.slot.player != player_) return false;
         if (!next.slot.weapon && next.slot.pickupRevision) return false;
-        if (state_ && next.slot.version <= state_->version) return false;
+        if (state_) {
+            if (next.slot.version <= state_->version) return false;
+            // Only pickups and releases advance the slot version.
+            const auto gap = next.slot.version - state_->version;
+            const bool changed = bool(next.slot.weapon) != bool(state_->weapon);
+            if (changed != bool(gap % 2)) return false;
+        }
         state_ = next.slot;
         return true;
     }
