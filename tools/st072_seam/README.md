@@ -187,3 +187,13 @@ scratch copy. Use V only on EL-ROBLE. It checks 72 cases across three
 lines, two directions, three positions and four hit outcomes. Each case
 compares the combined report with all three single-line reviews and
 independent expected counts. The synthetic limits are test fixtures only.
+
+### Oblique floor planes
+
+Use `--max-plane-slope-deg` in [0, 90) to check inclines between sampled
+directions. For each approach and each center-to-edge cell, support.py
+fits a plane through each set of three valid corners. Either side can
+flag steep_plane_intervals once per interval. Equality passes. Missing
+corners still count as missing support. This conservative screen covers
+both possible triangulations. Confirm flagged slopes against actual
+collision geometry before deciding on repairs.
