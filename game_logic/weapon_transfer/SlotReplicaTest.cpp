@@ -36,6 +36,30 @@ int main() {
     assert(target.TryPickup(slot,life,fresh.command,fresh.observedSlotVersion,clear)
            ==Transfer::Applied);
     const std::array<SlotSnapshot,4> history{empty,occupied,released,{life,slot}};
+    // Each successful pickup or release toggles occupancy exactly once.
+    SlotReplica corrected(life,7);
+    assert(corrected.Accept(occupied));
+    assert(!corrected.Accept({life,{7,22,2,1}}));
+    assert(corrected.State()->weapon == 11);
+    assert(corrected.Accept(released));
+    assert(!corrected.Accept({life,{7,0,3}}));
+    assert(corrected.ObservePickup(22,0)->observedSlotVersion == 2);
+    assert(corrected.Accept(history.back()));
+
+    // Check relative version gaps, including first contact mid-life.
+    for (const auto& start : {empty,occupied}) {
+        for (unsigned gap = 1; gap <= 16; ++gap) {
+            SlotReplica stream(life,7);
+            assert(stream.Accept(start));
+            const auto version = start.slot.version + gap;
+            const bool busy = bool(start.slot.weapon) != bool(gap % 2);
+            const WeaponSlot freeSlot{7,0,version};
+            const WeaponSlot heldSlot{7,22,version,1};
+            assert(!stream.Accept({life,busy ? freeSlot : heldSlot}));
+            assert(stream.State()->version == start.slot.version);
+            assert(stream.Accept({life,busy ? heldSlot : freeSlot}));
+        }
+    }
     std::array<unsigned,4> order{0,1,2,3};
     do {
         SlotReplica receiver(life,7);
