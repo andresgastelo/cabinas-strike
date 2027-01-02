@@ -137,8 +137,34 @@ class Support(unittest.TestCase):
                 *self.paths, "--half", "1", "--offset-cm", "5", "--spread-cm", "0",
                 "--drift-cm", "0", "--max-cross-slope-deg", "45",
                 "--max-diagonal-slope-deg", "45"]
-        for flags, code in [([],0), (["--step-cm","5"],1),
+        for flags, code in [(["--max-plane-slope-deg","45"],1), (["--max-plane-slope-deg","90"],2),
+                            ([],0), (["--step-cm","5"],1),
                             (["--step-cm","6","--max-slope-deg","45"],1),
                             (["--max-slope-deg","45"],2), (["--step-cm","nan"],2)]:
             run = subprocess.run(args + flags, capture_output=True)
             self.assertEqual(run.returncode, code, run.stderr)
+
+    def test_oblique_plane(self):
+        # Rise 5 along and 1 across per 5 cm. Both diagonals stay below 45.
+        for i in range(6):
+            z = (0, 1, -1)[i//2]
+            self.save(i, [z-5, z, z+5])
+        options = dict(step=5, max_slope=45, max_cross_slope=45, max_diagonal_slope=45)
+        self.assertFalse(any(support(self.paths,1,5,2,0,**options).values()))
+        for limit, expected in [(45,2), (47,0)]:
+            result = support(self.paths,1,5,2,0,max_plane_slope=limit,**options)
+            self.assertEqual(result["steep_plane_intervals"], expected)
+
+    def test_plane_boundary(self):
+        for i in range(6):
+            self.save(i, [-5,0,5])
+        self.assertEqual(support(self.paths,1,5,0,0,max_plane_slope=45)["steep_plane_intervals"], 0)
+
+    def test_plane_missing_corner(self):
+        self.save(5, ["MISS",6,0])
+        result = support(self.paths,1,5,6,6,max_plane_slope=45)
+        self.assertEqual(result["missing_stations"], 1)
+        self.assertEqual(result["steep_plane_intervals"], 2)
+        for limit in (-1, 90, float("nan")):
+            with self.assertRaises(ValueError):
+                support(self.paths,1,5,6,6,max_plane_slope=limit)

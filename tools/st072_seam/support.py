@@ -27,8 +27,33 @@ def steep_diagonal(lines, grids, index, limit):
     return False
 
 
+def steep_plane(lines, grids, index, limit):
+    """Check all three-corner planes without assuming a mesh diagonal."""
+    for side in (1, 2):
+        corners = [(line, i) for line in (0, side) for i in (index, index + 1)]
+        for triangle in combinations(corners, 3):
+            (x, y), (p, q), (r, s) = (grids[line][i][1] for line, i in triangle)
+            dx, dy, ex, ey = p-x, q-y, r-x, s-y
+            area = dx*ey - dy*ex
+            if not math.isfinite(area) or not area:
+                raise ValueError
+            for direction in (0, 1):
+                a, b, c = (lines[2*line + direction][i] for line, i in triangle)
+                if None in (a, b, c):
+                    continue
+                # Horizontal and vertical components of the triangle normal.
+                horizontal = math.hypot(dy*(c-a) - ey*(b-a), ex*(b-a) - dx*(c-a))
+                if not math.isfinite(horizontal):
+                    raise ValueError
+                if math.degrees(math.atan2(horizontal, abs(area))) > limit:
+                    return True
+    return False
+
+
 def support(paths, half, offset, spread, drift, *, max_cross_slope=None,
-            max_diagonal_slope=None, step=None, max_slope=None):
+            max_plane_slope=None, max_diagonal_slope=None, step=None, max_slope=None):
+    if max_plane_slope is not None and not 0 <= max_plane_slope < 90:
+        raise ValueError
     if step is not None and (not math.isfinite(step) or step < 0):
         raise ValueError
     if max_slope is not None and (step is None or not 0 <= max_slope < 90):
@@ -101,6 +126,9 @@ def support(paths, half, offset, spread, drift, *, max_cross_slope=None,
             if hits and max(hits) - min(hits) > spread:
                 counts["uneven_stations"] += 1
                 break
+    if max_plane_slope is not None:
+        counts["steep_plane_intervals"] = sum(
+            steep_plane(lines, grids, i, max_plane_slope) for i in range(2 * half))
     if max_diagonal_slope is not None:
         counts["steep_diagonal_intervals"] = sum(
             steep_diagonal(lines, grids, i, max_diagonal_slope)
@@ -127,6 +155,8 @@ if __name__ == "__main__":
                         help="Maximum absolute center-to-edge incline in degrees")
     parser.add_argument("--max-diagonal-slope-deg", type=float,
                         help="Maximum sampled incline across adjacent center and edge marks")
+    parser.add_argument("--max-plane-slope-deg", type=float,
+                        help="Maximum incline of sampled three-corner planes")
     parser.add_argument("--step-cm", type=float,
                         help="Also check longitudinal steps on all three lines")
     parser.add_argument("--max-slope-deg", type=float,
@@ -138,7 +168,7 @@ if __name__ == "__main__":
         result = support(args.captures, args.half, args.offset_cm, args.spread_cm, args.drift_cm,
                          max_cross_slope=args.max_cross_slope_deg,
                          max_diagonal_slope=args.max_diagonal_slope_deg,
-                         step=args.step_cm, max_slope=args.max_slope_deg)
+                         max_plane_slope=args.max_plane_slope_deg, step=args.step_cm, max_slope=args.max_slope_deg)
     except (ValueError, OSError, csv.Error):
         parser.error("Expected six aligned captures and valid limits")
     print(json.dumps(result))
