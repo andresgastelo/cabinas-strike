@@ -203,3 +203,13 @@ review on V. The plane_findings list gives signed station indices, side,
 approach and the steepest flagged triangle angle in degrees for each
 affected side and approach. Multiple entries can describe one interval.
 Keep this output local. Omit the flag for shareable counts.
+
+### Reviewing repair changes locally
+
+Add `--local-changes` to repair.py for a private list of findings by
+kind, signed station range, approach and repair status. A slope moving
+between approaches appears as cleared on one and introduced on the other.
+A missing endpoint can obscure a prior failure without proving a repair.
+Disagreements use both approaches. This option works independently of the
+shift threshold and leaves exit codes unchanged. Keep details on V and
+omit both local flags when sharing counts.
