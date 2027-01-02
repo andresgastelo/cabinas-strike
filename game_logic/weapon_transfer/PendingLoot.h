@@ -25,6 +25,7 @@ public:
         if (!slot.CanAdvance() || !held || !active.life || death.life!=active.life ||
             !slot.player || death.player!=slot.player || held->Owner()!=slot.player ||
             !slot.weapon || death.weapon!=slot.weapon || held->Id()!=slot.weapon ||
+            slot.pickupRevision != held->PickupRevision() ||
             death.revision!=held->Revision() ||
             death.revision==(std::numeric_limits<EntityId>::max)()) return false;
         return true;

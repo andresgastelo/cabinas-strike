@@ -5,6 +5,28 @@
 #endif
 using namespace Cabinas;
 int main() {
+    // Same player and weapon, but a slot copy from the previous acquisition.
+    {
+        WeaponSlot current{7,0};
+        auto gun = std::make_unique<WeaponTransfer>(11);
+        assert(gun->InitializeAmmo({10,5,0}));
+        constexpr PickupChecks ready{true,true,true};
+        assert(gun->Pickup(current,0,ready)==Transfer::Applied);
+        auto old = current;
+        assert(gun->Drop(current,1,true,true)==Transfer::Applied);
+        assert(gun->Pickup(current,2,ready)==Transfer::Applied);
+        const WeaponCommand cmd{12,{7,1,11,3}};
+        using Event = WeaponTransfer::AmmoEvent;
+        assert(gun->CommitAmmo(old,{12,1},cmd,true,Event::Shot)==Transfer::Stale);
+        assert(gun->TryDrop(old,{12,1},cmd,true,true)==Transfer::Stale);
+        assert(gun->DeathLoot(old,3,true)==Transfer::Stale);
+        PendingLoot pending;
+        assert(!pending.Capture(cmd,{12,1},old,gun));
+        assert(old.weapon==11 && old.version==1 && !pending.Pending());
+        assert(gun && gun->Revision()==3 && gun->Ammo()->loaded==5);
+        assert(gun->CommitAmmo(current,{12,1},cmd,true,Event::Shot)==Transfer::Applied);
+        assert(pending.Capture({12,{7,1,11,4}},{12,1},current,gun));
+    }
     PendingLoot loot;
     WeaponSlot live{7,0};
     auto held=std::make_unique<WeaponTransfer>(11);
