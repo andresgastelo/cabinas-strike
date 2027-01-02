@@ -45,6 +45,9 @@ public:
         if (state_) {
             if (next.revision <= state_->revision ||
                 next.ammo.has_value() != state_->ammo.has_value()) return false;
+            // Legacy packets omit pickup IDs but cannot skip a required release.
+            if (state_->owner && next.owner && state_->owner != next.owner &&
+                next.revision - state_->revision < 2) return false;
             if (next.pickupRevision) {
                 const Possession recent{state_->owner, state_->revision, state_->pickupRevision};
                 if (!Consistent(recent, next) ||
