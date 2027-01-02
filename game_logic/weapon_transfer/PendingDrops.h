@@ -33,6 +33,12 @@ public:
 
     // Call once per retry tick. Copy before any adapter placement callbacks.
     std::vector<WeaponCommand> RetryBatch(EntityId activeMatch, std::size_t budget) {
+        if (retryRunning_) return {};
+        return SelectBatch(activeMatch, budget);
+    }
+
+private:
+    std::vector<WeaponCommand> SelectBatch(EntityId activeMatch, std::size_t budget) {
         std::vector<WeaponCommand> batch;
         if (!activeMatch || activeMatch != match_) return batch;
         const auto count = budget < queue_.size() ? budget : queue_.size();
@@ -44,6 +50,7 @@ public:
         return batch;
     }
 
+public:
     CaptureResult Capture(WeaponCommand event, WeaponContext active,
                           WeaponSlot& slot, std::unique_ptr<WeaponTransfer>& held) {
         const auto id = event.request.weapon;
