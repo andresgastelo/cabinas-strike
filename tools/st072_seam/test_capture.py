@@ -120,3 +120,24 @@ class Capture(unittest.TestCase):
         for i, call in enumerate(calls):
             self.assertIs(call.args[1], endpoints[2*i])
             self.assertIs(call.args[2], endpoints[2*i+1])
+
+    def test_hit_must_be_inside_requested_and_converted_ray(self):
+        from ctypes import c_float
+        from types import SimpleNamespace
+
+        def narrow(x, y, z):
+            return SimpleNamespace(x=x, y=y, z=c_float(z).value)
+
+        edge = 2**24
+        for reverse in (False, True):
+            for sign in (-1, 1):
+                for delta, outside in ((1, edge + 1), (3, edge + 4)):
+                    limit = edge + delta
+                    with self.subTest(reverse=reverse, sign=sign, delta=delta):
+                        with self.assertRaises(ValueError):
+                            sample((0,0), (1,0), 1, limit, -limit, reverse,
+                                   lambda *_: sign * outside, vector=narrow)
+                        boundary = sign * min(limit, c_float(limit).value)
+                        rows = sample((0,0), (1,0), 1, limit, -limit, reverse,
+                                      lambda *_: boundary, vector=narrow)
+                        self.assertEqual([z for _, z in rows], [boundary] * 3)
