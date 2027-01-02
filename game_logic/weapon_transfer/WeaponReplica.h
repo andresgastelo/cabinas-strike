@@ -54,6 +54,11 @@ public:
                     (lastKnown_ && !Consistent(*lastKnown_, next))) return false;
             }
             if (next.ammo && next.ammo->capacity != state_->ammo->capacity) return false;
+            // Ownership changes consume a revision. A gap may hide ammo events.
+            if (next.ammo && next.owner != state_->owner &&
+                next.revision - state_->revision == 1 &&
+                (next.ammo->loaded != state_->ammo->loaded ||
+                 next.ammo->reserve != state_->ammo->reserve)) return false;
         }
         // Legacy held snapshots omit the pickup ID. Preserve the last
         // verified boundary without using it to display unverified ammo.
