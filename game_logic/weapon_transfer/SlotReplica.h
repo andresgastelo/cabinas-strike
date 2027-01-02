@@ -1,5 +1,6 @@
 #pragma once
 #include "WeaponReplica.h"
+#include <map>
 
 namespace Cabinas {
 
@@ -18,9 +19,8 @@ class SlotReplica {
     const WeaponContext context_;
     const EntityId player_;
     std::optional<WeaponSlot> state_;
-    // Keep one verified acquisition across empty and legacy updates.
-    EntityId lastWeapon_ = 0;
-    std::uint64_t lastPickup_ = 0;
+    // One revision per verified weapon for this player life.
+    std::map<EntityId, std::uint64_t> pickups_;
 public:
     SlotReplica(WeaponContext context, EntityId player)
         : context_(context), player_(player) {}
@@ -39,10 +39,12 @@ public:
         }
         if (next.slot.pickupRevision) {
             const auto pickup = next.slot.pickupRevision;
-            if (next.slot.weapon == lastWeapon_ &&
-                (pickup <= lastPickup_ || pickup - lastPickup_ < 2)) return false;
-            lastWeapon_ = next.slot.weapon;
-            lastPickup_ = pickup;
+            auto [entry, inserted] = pickups_.try_emplace(next.slot.weapon, pickup);
+            if (!inserted) {
+                const auto prior = entry->second;
+                if (pickup <= prior || pickup - prior < 2) return false;
+                entry->second = pickup;
+            }
         }
         state_ = next.slot;
         return true;
