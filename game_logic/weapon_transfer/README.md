@@ -175,3 +175,12 @@ ActiveMatch must be noexcept. Publish must accept ownership without
 failure. Complete fallible setup inside Reserve. Keep the original
 PendingDrops and world adapter alive during nested callbacks. Use this
 helper on the server thread only, after any asynchronous work finishes.
+
+### Server retry dispatch
+
+Keep one DropRetry per match queue and pass a monotonic server tick ID
+to Tick. Route scheduled retries through this same instance, including
+callbacks. Tick returns successful placements. Duplicate or older ticks
+and nested calls do no work. The configured budget bounds selected
+commands per tick. Direct TryPlaceDrop calls outside the dispatcher do
+not share its budget. Keep the dispatcher and queue alive until Tick exits.

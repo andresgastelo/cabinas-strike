@@ -24,6 +24,7 @@ public:
     PendingDrops(EntityId match, std::size_t capacity)
         : match_(match), capacity_(capacity) {}
     std::size_t Size() const { return drops_.size(); }
+    bool ForMatch(EntityId match) const { return match && match == match_; }
 
     // Call once per retry tick. Copy before any adapter placement callbacks.
     std::vector<WeaponCommand> RetryBatch(EntityId activeMatch, std::size_t budget) {
