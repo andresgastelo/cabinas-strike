@@ -134,3 +134,13 @@ A held update without a pickup ID still hides ammo. The receiver retains
 the last identified pickup or ground revision separately, so subsequent
 packets cannot revive a possession that predates that boundary. This
 cannot reconstruct transfers that were never observed.
+
+### Overlapping death drops
+
+Use one PendingDrops per match on the authoritative game thread with a
+configured capacity. Retain the original death command for every retry.
+Only Stored transfers the item out of the live slot. On Full preserve the
+dead inventory and command before reusing the slot, then retry after a
+placement frees capacity. Never discard an older drop to make room.
+A blocked placement does not prevent another weapon from being placed.
+After successful placement publish the reserved actor exactly once.
