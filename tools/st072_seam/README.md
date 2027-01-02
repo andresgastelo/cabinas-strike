@@ -197,3 +197,9 @@ flag steep_plane_intervals once per interval. Equality passes. Missing
 corners still count as missing support. This conservative screen covers
 both possible triangulations. Confirm flagged slopes against actual
 collision geometry before deciding on repairs.
+
+With `--max-plane-slope-deg`, add `--local-plane-details` only for private
+review on V. The plane_findings list gives signed station indices, side,
+approach and the steepest flagged triangle angle in degrees for each
+affected side and approach. Multiple entries can describe one interval.
+Keep this output local. Omit the flag for shareable counts.
