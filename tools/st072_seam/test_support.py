@@ -168,3 +168,37 @@ class Support(unittest.TestCase):
         for limit in (-1, 90, float("nan")):
             with self.assertRaises(ValueError):
                 support(self.paths,1,5,6,6,max_plane_slope=limit)
+
+    def test_plane_localization(self):
+        import math
+        self.save(5, ["MISS",6,0])
+        details = []
+        report = support(self.paths,1,5,6,6,max_plane_slope=45,plane_details=details)
+        self.assertEqual(report, support(self.paths,1,5,6,6,max_plane_slope=45))
+        self.assertEqual([(d["start"],d["end"],d["side"],d["approach"]) for d in details],
+                         [(-1,0,"negative","reverse"), (0,1,"negative","reverse")])
+        self.assertAlmostEqual(details[0]["peak_deg"], math.degrees(math.atan(6/5)))
+        self.assertAlmostEqual(details[1]["peak_deg"], math.degrees(math.atan(math.hypot(6,6)/5)))
+
+    def test_private_plane_cli(self):
+        import json
+        import subprocess
+        import sys
+        cmd = [sys.executable, "-B", str(Path(__file__).with_name("support.py")),
+               *self.paths, "--half","1","--offset-cm","5","--spread-cm","10","--drift-cm","0"]
+        flag = ["--local-plane-details"]
+        self.assertEqual(subprocess.run(cmd+flag, capture_output=True).returncode, 2)
+        cmd += ["--max-plane-slope-deg","45"]
+        self.assertEqual(json.loads(subprocess.check_output(cmd+flag))["plane_findings"], [])
+        for i in range(6):
+            self.save(i, [0,6,6])
+        public = subprocess.run(cmd, capture_output=True)
+        private = subprocess.run(cmd+flag, capture_output=True)
+        self.assertEqual((public.returncode, private.returncode), (1,1))
+        report = json.loads(private.stdout)
+        findings = report.pop("plane_findings")
+        self.assertEqual(report, json.loads(public.stdout))
+        self.assertEqual(report["steep_plane_intervals"], 1)
+        self.assertEqual(len(findings), 4)
+        for finding in findings:
+            self.assertEqual(set(finding), {"start","end","side","approach","peak_deg"})

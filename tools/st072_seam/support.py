@@ -27,8 +27,9 @@ def steep_diagonal(lines, grids, index, limit):
     return False
 
 
-def steep_plane(lines, grids, index, limit):
+def steep_plane(lines, grids, index, limit, details=None):
     """Check all three-corner planes without assuming a mesh diagonal."""
+    peaks = {}
     for side in (1, 2):
         corners = [(line, i) for line in (0, side) for i in (index, index + 1)]
         for triangle in combinations(corners, 3):
@@ -45,13 +46,24 @@ def steep_plane(lines, grids, index, limit):
                 horizontal = math.hypot(dy*(c-a) - ey*(b-a), ex*(b-a) - dx*(c-a))
                 if not math.isfinite(horizontal):
                     raise ValueError
-                if math.degrees(math.atan2(horizontal, abs(area))) > limit:
-                    return True
-    return False
+                angle = math.degrees(math.atan2(horizontal, abs(area)))
+                if angle > limit:
+                    key = (side, direction)
+                    peaks[key] = max(angle, peaks.get(key, 0))
+    if details is not None:
+        start = grids[0][index][0]
+        for (side, direction), angle in sorted(peaks.items()):
+            details.append(dict(start=start, end=start+1,
+                                side=("positive", "negative")[side-1],
+                                approach=("forward", "reverse")[direction],
+                                peak_deg=angle))
+    return bool(peaks)
 
 
 def support(paths, half, offset, spread, drift, *, max_cross_slope=None,
-            max_plane_slope=None, max_diagonal_slope=None, step=None, max_slope=None):
+            max_plane_slope=None, plane_details=None, max_diagonal_slope=None, step=None, max_slope=None):
+    if plane_details is not None and max_plane_slope is None:
+        raise ValueError
     if max_plane_slope is not None and not 0 <= max_plane_slope < 90:
         raise ValueError
     if step is not None and (not math.isfinite(step) or step < 0):
@@ -128,7 +140,7 @@ def support(paths, half, offset, spread, drift, *, max_cross_slope=None,
                 break
     if max_plane_slope is not None:
         counts["steep_plane_intervals"] = sum(
-            steep_plane(lines, grids, i, max_plane_slope) for i in range(2 * half))
+            steep_plane(lines, grids, i, max_plane_slope, plane_details) for i in range(2 * half))
     if max_diagonal_slope is not None:
         counts["steep_diagonal_intervals"] = sum(
             steep_diagonal(lines, grids, i, max_diagonal_slope)
@@ -161,15 +173,19 @@ if __name__ == "__main__":
                         help="Also check longitudinal steps on all three lines")
     parser.add_argument("--max-slope-deg", type=float,
                         help="Longitudinal incline limit, requires --step-cm")
+    parser.add_argument("--local-plane-details", action="store_true",
+                        help="Include private interval indices and peak inclines per side and approach")
     args = parser.parse_args()
+    details = [] if args.local_plane_details else None
     if args.max_slope_deg is not None and args.step_cm is None:
         parser.error("--max-slope-deg requires --step-cm")
     try:
         result = support(args.captures, args.half, args.offset_cm, args.spread_cm, args.drift_cm,
                          max_cross_slope=args.max_cross_slope_deg,
                          max_diagonal_slope=args.max_diagonal_slope_deg,
-                         max_plane_slope=args.max_plane_slope_deg, step=args.step_cm, max_slope=args.max_slope_deg)
+                         max_plane_slope=args.max_plane_slope_deg, plane_details=details,
+                         step=args.step_cm, max_slope=args.max_slope_deg)
     except (ValueError, OSError, csv.Error):
         parser.error("Expected six aligned captures and valid limits")
-    print(json.dumps(result))
+    print(json.dumps(result if details is None else dict(result, plane_findings=details)))
     raise SystemExit(int(any(result.values())))
