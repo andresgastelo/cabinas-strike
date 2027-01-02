@@ -25,7 +25,7 @@ public:
         if (!drops_.ForMatch(match)) return 0;
         lastTick = tick;
         std::size_t placed = 0;
-        for (const auto& event : drops_.RetryBatch(match, drops_.retryBudget_)) {
+        for (const auto& event : drops_.SelectBatch(match, drops_.retryBudget_)) {
             if (world.ActiveMatch() != match) break;
             if (TryPlaceDrop(drops_, event, world) == Transfer::Applied) ++placed;
         }

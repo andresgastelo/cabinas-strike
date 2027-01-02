@@ -185,3 +185,6 @@ the budget and tick history, including during nested callbacks. Tick returns suc
 and nested calls do no work. The configured budget bounds selected
 commands per tick. Direct TryPlaceDrop calls outside the dispatcher do
 not share its budget. Keep the dispatcher and queue alive until Tick exits.
+
+During Tick, manual RetryBatch calls return an empty batch so placement
+callbacks cannot rotate the queue past weapons awaiting their turn.

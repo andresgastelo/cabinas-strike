@@ -8,12 +8,14 @@ using namespace Cabinas;
 
 struct World {
     DropRetry& retry;
+    PendingDrops& queue;
     EntityId match = 11;
     unsigned attempts = 0, published = 0, released = 0;
     bool restart = false;
     EntityId ActiveMatch() const noexcept { return match; }
     std::optional<EntityId> Reserve(WeaponCommand event) {
         ++attempts;
+        assert(queue.RetryBatch(match,1).empty());
         assert(retry.Tick(999,*this)==0);
         if (event.request.weapon==1) return std::nullopt;
         if (restart) ++match;
@@ -33,7 +35,7 @@ struct World {
 int main() {
     PendingDrops drops(12,4,2);
     DropRetry retry(drops);
-    World world{retry};
+    World world{retry,drops};
     for (EntityId id=1; id<=4; ++id) {
         WeaponSlot slot{id,0};
         auto gun = std::make_unique<WeaponTransfer>(id);
@@ -67,7 +69,7 @@ int main() {
     assert(independent.Capture({12,{9,1,1,1}},{12,1},slot,gun)
            ==PendingDrops::CaptureResult::Stored);
     DropRetry second(independent);
-    World other{second};
+    World other{second,independent};
     other.match = 12;
     assert(second.Tick(4,other)==0 && other.attempts==1);
 }
