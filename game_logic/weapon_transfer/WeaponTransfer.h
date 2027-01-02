@@ -78,6 +78,7 @@ class WeaponTransfer {
 
     Transfer Release(WeaponSlot& slot, bool placementReady) {
         if (owner_ != slot.player || slot.weapon != id_) return Transfer::NotOwner;
+        if (slot.pickupRevision != pickupRevision_) return Transfer::Stale;
         if (!placementReady) return Transfer::Blocked;
         if (!slot.CanAdvance()) return Transfer::Stale;
         slot.weapon = 0;
@@ -115,6 +116,7 @@ public:
         const auto status=Match(slot,current,command);
         if (status!=Transfer::Applied) return status;
         if (owner_!=slot.player || slot.weapon!=id_) return Transfer::NotOwner;
+        if (slot.pickupRevision != pickupRevision_) return Transfer::Stale;
         if (!alive || !ammo_) return Transfer::Blocked;
         auto& a=*ammo_;
         if (event==AmmoEvent::Shot) {
