@@ -158,3 +158,9 @@ captures join the tail. Selection does not release ownership. Resolve a
 fresh reservation and call Place for each returned command. Release unused
 reservations on failure, including stale callbacks. Keep these operations
 on the server game thread. No production tick interval or budget is assumed.
+
+Check IsPending with the original retry command and the current server
+match before a deferred sweep or actor reservation. A weapon can return
+to the queue after a different death. A matching weapon ID alone does
+not establish that the old callback is current. IsPending is advisory.
+Place checks again at commit. Release any unused reservation on rejection.
