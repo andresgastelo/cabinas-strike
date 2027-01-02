@@ -164,3 +164,14 @@ match before a deferred sweep or actor reservation. A weapon can return
 to the queue after a different death. A matching weapon ID alone does
 not establish that the old callback is current. IsPending is advisory.
 Place checks again at commit. Release any unused reservation on rejection.
+
+### Synchronous ground reservations
+
+TryPlaceDrop checks the original command before and after World::Reserve.
+Reserve returns an optional exclusive token for a fully prepared unpublished
+actor. Empty means no resources remain reserved. Keep the actor valid
+until Release or Publish consumes that token. Both operations and
+ActiveMatch must be noexcept. Publish must accept ownership without
+failure. Complete fallible setup inside Reserve. Keep the original
+PendingDrops and world adapter alive during nested callbacks. Use this
+helper on the server thread only, after any asynchronous work finishes.
