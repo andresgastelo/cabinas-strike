@@ -25,6 +25,32 @@ int main() {
     auto dropped = WeaponSnapshot::Capture(11,gun);
     assert(gun.Pickup(b,3,{true,true,true}) == Transfer::Applied);
     auto current = WeaponSnapshot::Capture(11,gun);
+    // An adjacent pickup or release cannot also fire or reload the weapon.
+    for (bool legacy : {false,true}) {
+        WeaponReplica stream(11,7);
+        assert(stream.Accept(ground));
+        auto pickup = held;
+        if (legacy) pickup.pickupRevision = 0;
+        auto mixed = pickup;
+        mixed.ammo = shot.ammo;
+        assert(!stream.Accept(mixed));
+        assert(stream.State()->revision == ground.revision);
+        assert(stream.Accept(pickup));
+        assert(stream.Accept(shot));
+        mixed = dropped;
+        --mixed.ammo->reserve;
+        assert(!stream.Accept(mixed));
+        assert(stream.State()->owner == a.player);
+        assert(stream.Accept(dropped));
+        assert(stream.Accept(current));
+
+        WeaponReplica loss(11,7);
+        assert(loss.Accept(ground));
+        assert(loss.Accept(shot)); // missing pickup
+        WeaponReplica missedShot(11,7);
+        assert(missedShot.Accept(pickup));
+        assert(missedShot.Accept(dropped)); // missing shot
+    }
     // A legacy owner change still needs both release and pickup revisions.
     for (bool legacyStart : {false,true}) {
         WeaponReplica stream(11,7);
